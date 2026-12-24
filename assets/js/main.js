@@ -35,13 +35,16 @@
 
   /* ---------------- 侧栏 ---------------- */
 
+  var currentActiveKey = null;
+
   function renderSidebar(activeKey) {
+    currentActiveKey = activeKey;
     var D = W.STD_DATA;
     var sidebar = document.getElementById('sidebar');
     if (!sidebar) return;
     var counts = D.catCounts();
     var totalLearned = W.STD_STORE.learnedCount();
-    var favCount = W.STD_STORE.getFavs().length;
+    var favCount = W.STD_STORE.totalFavCount ? W.STD_STORE.totalFavCount() : W.STD_STORE.getFavs().length;
 
     var html =
       '<p class="side-label">个人</p><nav class="side-list">' +
@@ -110,27 +113,87 @@
 
   /* ---------------- 搜索下拉 ---------------- */
 
-  var SEARCH_MAX = 10;
-
-  function renderPop(items, query) {
+  function renderPop(res, query) {
     var pop = document.getElementById('searchPop');
     if (!pop) return;
     if (!query) { closePop(); return; }
 
-    if (!items.length) {
+    var counts = res && res.counts ? res.counts : { total: 0 };
+    if (!counts.total) {
       pop.innerHTML =
         '<div class="search-empty">没有直接匹配，按 <kbd>Enter</kbd> 进入全文搜索页</div>';
     } else {
-      pop.innerHTML =
-        '<p class="search-group-label">最佳匹配</p>' +
-        items.map(function (r, i) {
+      var parts = [];
+      var first = true;
+      function cls() {
+        var c = first ? ' active' : '';
+        first = false;
+        return c;
+      }
+
+      if (res.terms && res.terms.length) {
+        parts.push('<p class="search-group-label">词条</p>');
+        res.terms.forEach(function (r) {
           var t = r.term, cat = W.STD_DATA.getCategory(t.cat);
-          return '<div class="search-item' + (i === 0 ? ' active' : '') + '" role="option" data-id="' + esc(t.id) + '">' +
-            '<span class="t-zh">' + W.STD_SEARCH.highlight(t.zh, query) + '</span>' +
-            '<span class="t-en">' + W.STD_SEARCH.highlight(t.en, query) + '</span>' +
-            '<span class="t-sum">' + esc(cat ? cat.name : '') + '</span>' +
-          '</div>';
-        }).join('');
+          parts.push(
+            '<div class="search-item' + cls() + '" role="option" data-href="#/t/' + esc(encodeURIComponent(t.id)) + '">' +
+              '<span class="t-zh">' + W.STD_SEARCH.highlight(t.zh, query) + '</span>' +
+              '<span class="t-en">' + W.STD_SEARCH.highlight(t.en, query) + '</span>' +
+              '<span class="t-sum">' + esc(cat ? cat.name : '') + '</span>' +
+            '</div>'
+          );
+        });
+      }
+
+      if (res.visuals && res.visuals.length) {
+        parts.push('<p class="search-group-label">前端元素图鉴</p>');
+        res.visuals.forEach(function (r) {
+          var href = '#/visuals/' + encodeURIComponent(r.group.id) + '/' + encodeURIComponent(r.item.id);
+          parts.push(
+            '<div class="search-item' + cls() + '" role="option" data-href="' + esc(href) + '">' +
+              '<span class="t-zh">' + W.STD_SEARCH.highlight(r.item.name, query) + '</span>' +
+              '<span class="t-en">' + W.STD_SEARCH.highlight(r.item.en, query) + '</span>' +
+              '<span class="t-sum">' + esc(r.group.name) + '</span>' +
+            '</div>'
+          );
+        });
+      }
+
+      if (res.styles && res.styles.length) {
+        parts.push('<p class="search-group-label">UI 风格图鉴</p>');
+        res.styles.forEach(function (r) {
+          var href = '#/styles/' + encodeURIComponent(r.style.id);
+          parts.push(
+            '<div class="search-item' + cls() + '" role="option" data-href="' + esc(href) + '">' +
+              '<span class="t-zh">' + W.STD_SEARCH.highlight(r.style.name, query) + '</span>' +
+              '<span class="t-en">' + W.STD_SEARCH.highlight(r.style.en, query) + '</span>' +
+              '<span class="t-sum">风格</span>' +
+            '</div>'
+          );
+        });
+      }
+
+      if (res.libs && res.libs.length) {
+        parts.push('<p class="search-group-label">UI 库图鉴</p>');
+        res.libs.forEach(function (r) {
+          var href = '#/libs/' + encodeURIComponent(r.lib.id);
+          parts.push(
+            '<div class="search-item' + cls() + '" role="option" data-href="' + esc(href) + '">' +
+              '<span class="t-zh">' + W.STD_SEARCH.highlight(r.lib.name, query) + '</span>' +
+              '<span class="t-en">' + W.STD_SEARCH.highlight((r.lib.ecosystems || []).join(' / '), query) + '</span>' +
+              '<span class="t-sum">' + esc(r.lib.scenario || '组件库') + '</span>' +
+            '</div>'
+          );
+        });
+      }
+
+      parts.push(
+        '<div class="search-item search-item-all" role="option" data-href="#/s/' + esc(encodeURIComponent(query)) + '">' +
+          '查看全部 ' + counts.total + ' 条搜索结果 →' +
+        '</div>'
+      );
+
+      pop.innerHTML = parts.join('');
     }
     pop.classList.add('open');
     document.getElementById('searchInput').setAttribute('aria-expanded', 'true');
@@ -162,7 +225,7 @@
     var onType = debounce(function () {
       var q = input.value.trim();
       if (!q) { closePop(); return; }
-      renderPop(W.STD_SEARCH.search(q).slice(0, SEARCH_MAX), q);
+      renderPop(W.STD_SEARCH.searchAll(q), q);
     }, 120);
 
     input.addEventListener('input', onType);
@@ -177,8 +240,9 @@
         var q = input.value.trim();
         if (!q) return;
         var active = open && pop.querySelector('.search-item.active');
-        if (active && active.getAttribute('data-id')) {
-          W.location.hash = '#/t/' + active.getAttribute('data-id');
+        var href = active && active.getAttribute('data-href');
+        if (href) {
+          W.location.hash = href;
         } else {
           W.location.hash = '#/s/' + encodeURIComponent(q);
         }
@@ -198,7 +262,8 @@
         var item = e.target.closest('.search-item');
         if (!item) return;
         e.preventDefault(); // 避免 input blur 先触发
-        W.location.hash = '#/t/' + item.getAttribute('data-id');
+        var href = item.getAttribute('data-href');
+        if (href) W.location.hash = href;
         input.value = '';
         closePop();
       });
@@ -209,8 +274,14 @@
       if (!e.target.closest('.header-search')) closePop();
     });
 
-    /* 全局 “/” 聚焦搜索 */
+    /* 全局 “/” 与 Ctrl+K / Cmd+K 聚焦搜索 */
     document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && String(e.key || '').toLowerCase() === 'k') {
+        e.preventDefault();
+        input.focus();
+        input.select();
+        return;
+      }
       var tag = (e.target.tagName || '').toLowerCase();
       var typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
       if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -258,6 +329,10 @@
       renderSidebar(activeKey);
     });
   }
+
+  W.STD_APP = {
+    refreshSidebar: function () { renderSidebar(currentActiveKey); }
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

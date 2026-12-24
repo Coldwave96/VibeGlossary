@@ -77,6 +77,7 @@ function load(rel) {
   .concat(fs.readdirSync(path.join(ROOT, 'assets/js/data'))
     .filter(f => /^terms\..+\.js$/.test(f)).sort()
     .map(f => 'assets/js/data/' + f))
+  .concat(['assets/js/data/custom.terms.js', 'assets/js/data/custom.overrides.js'])
   .concat(['assets/js/data/visual-elements.js', 'assets/js/visual-demos.js',
            'assets/js/data/ui-styles.js', 'assets/js/ui-style-demos.js', 'assets/js/data/ui-libs.js',
            'assets/js/visuals.js', 'assets/js/anims.js', 'assets/js/data.js', 'assets/js/search.js',
@@ -346,6 +347,92 @@ try {
   assert((els.view._html || '').includes('分类浏览'), '首页视图恢复正常');
   assert((els.view._html || '').includes('图鉴速查'), '首页含图鉴速查入口');
   assert((els.view._html || '').includes('UI 库图鉴'), '首页含库图鉴入口');
+
+  /* ---------- 第一批升级回归断言 ---------- */
+  console.log('  --- 升级回归断言 ---');
+  assert(W.STD_SEARCH.search('http-cache-headers').some(r => r.term.id === 'http-cache-headers'), 'ID 检索 http-cache-headers 命中');
+  const sa = W.STD_SEARCH.searchAll('毛玻璃');
+  assert(sa.visuals.length >= 1 && sa.styles.length >= 1 && sa.counts.total >= 2, 'searchAll「毛玻璃」同时命中图鉴与风格');
+
+  assert(W.STD_VIEWS.term('closure').html.includes('act-copy-ai'), '词条详情含「复制给 AI」按钮');
+  assert(W.STD_VIEWS.style('glassmorphism').html.includes('act-copy-ai'), '风格详情含「复制给 AI」按钮');
+  assert(W.STD_VIEWS.lib('shadcn-ui').html.includes('act-copy-ai'), '库详情含「复制给 AI」按钮');
+
+  assert(W.STD_VIEWS.category('frontend').html.includes('cat-filter-panel'), '前端分类页含多维组合筛选条');
+  assert(W.STD_VIEWS.libs().html.includes('lib-view'), '库图鉴列表含独立事件容器 .lib-view');
+  const aboutHtml = W.STD_VIEWS.about().html;
+  assert(aboutHtml.includes('5 条循序渐进的路径') && aboutHtml.includes('galleries.json'), '关于页更新路线数量与 galleries.json 说明');
+
+  // 三类收藏与 Prompt 组装台
+  W.STD_STORE.toggleFav('closure');
+  W.STD_STORE.toggleFavStyle('glassmorphism');
+  W.STD_STORE.toggleFavLib('shadcn-ui');
+  assert(W.STD_STORE.totalFavCount() === 3, '三类收藏总计数 totalFavCount = 3');
+  const favPromptHtml = W.STD_VIEWS.favs().html;
+  assert(favPromptHtml.includes('favCopyPrompt') && favPromptHtml.includes('收藏的词条') &&
+         favPromptHtml.includes('收藏的 UI 风格') && favPromptHtml.includes('收藏的 UI 组件库'),
+         '收藏页渲染三类分区与 Prompt 组装台');
+
+  // router cleanup 生命周期校验
+  let cleaned = 0;
+  const origHome = W.STD_VIEWS.home;
+  W.STD_VIEWS.home = function () {
+    return { title: 't', html: '<p>x</p>', mount: function () { return function () { cleaned++; }; } };
+  };
+  W.location.hash = '';
+  W.STD_ROUTER.refresh();
+  W.STD_VIEWS.home = origHome;
+  W.location.hash = '#/about';
+  W.STD_ROUTER.refresh();
+  assert(cleaned === 1, 'router 切换视图时调用上一视图 cleanup');
+
+  /* ---------- 第二批升级回归断言 ---------- */
+  console.log('  --- 第二批升级回归断言 ---');
+  assert(['vibe-coding', 'context-engineering', 'agent-skills', 'git-worktree', 'subagent']
+    .every(id => W.STD_DATA.termMap.has(id)), '自定义扩展词条已全部注册');
+  assert(W.STD_SEARCH.search('上下文工程').some(r => r.term.id === 'context-engineering'), '搜索「上下文工程」命中扩展词条');
+  assert(['llm', 'mcp', 'component'].every(id => W.STD_DATA.termMap.get(id).talk.good.length >= 2),
+    'custom.overrides.js 已为 llm / mcp / component 补厚 talk.good');
+
+  // 双向反向关联
+  assert(typeof W.STD_DATA.backlinksOf === 'function', 'STD_DATA.backlinksOf 已导出');
+  const blSample = W.STD_TERMS.find(t => (t.related || []).length < 6 && W.STD_DATA.backlinksOf(t).length > 0);
+  assert(!!blSample && W.STD_DATA.relatedOf(blSample).length > (blSample.related || []).length,
+    'relatedOf 自动用反向关联补全词条关联');
+
+  // 备份导出 / 导入
+  const exported = W.STD_STORE.exportData();
+  assert(exported && exported.schema === 'vibeglossary-backup' && Array.isArray(exported.favs), 'store.exportData 结构合法');
+  assert(W.STD_STORE.importData({ bad: 1 }).ok === false, 'store.importData 拒绝非法备份');
+  const imported = W.STD_STORE.importData({
+    schema: 'vibeglossary-backup',
+    learned: { 'vibe-coding': Date.now() },
+    favs: ['vibe-coding'],
+    favStyles: ['bento-grid'],
+    favLibs: ['ant-design']
+  }, 'merge');
+  assert(imported.ok && W.STD_STORE.isLearned('vibe-coding') &&
+         W.STD_STORE.isFav('vibe-coding') && W.STD_STORE.isFavStyle('bento-grid') &&
+         W.STD_STORE.isFavLib('ant-design'), 'store.importData merge 模式恢复成功');
+
+  // 并排对比按钮与备份条
+  const styleListHtml = W.STD_VIEWS.styles().html;
+  assert((styleListHtml.match(/data-cmp-id="/g) || []).length === 18, '风格列表含 18 个并排对比按钮');
+  const libListHtml = W.STD_VIEWS.libs().html;
+  assert((libListHtml.match(/data-cmp-id="/g) || []).length === 19, '库列表含 19 个并排对比按钮');
+  const favViewHtml = W.STD_VIEWS.favs().html;
+  assert(favViewHtml.includes('storeExportBtn') && favViewHtml.includes('storeImportInput'), '收藏页含 JSON 备份导出/导入控件');
+
+  // 学习路线完整性
+  assert(Array.isArray(W.STD_PATHS) && W.STD_PATHS.length >= 5 &&
+         W.STD_PATHS.every(p => p.steps.every(sid => W.STD_DATA.termMap.has(sid))),
+         'STD_PATHS 学习路线所有步骤均可解析');
+
+  // index.html 资源与 OG 元信息
+  assert(indexHtml.includes('theme-vibe.css') && indexHtml.includes('vibe-ext.css') &&
+         indexHtml.includes('custom.terms.js') && indexHtml.includes('custom.overrides.js') &&
+         indexHtml.includes('og:title'),
+         'index.html 已引入新主题、扩展样式、扩展数据与 OG 元标签');
 } catch (e) {
   failures++;
   console.log('  FAIL - 启动链路异常: ' + e.message);

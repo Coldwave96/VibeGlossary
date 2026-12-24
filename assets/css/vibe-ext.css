@@ -1,0 +1,413 @@
+/* ============================================================
+   vibe-ext.css · VibeGlossary 扩展交互样式
+   集中存放相对上游新增的样式，保持上游 CSS 文件零冲突。
+   仅复用 tokens.css 变量，自动兼容浅色 / 深色主题。
+   ============================================================ */
+
+/* ---------- 全域搜索下拉底部「查看全部」 ---------- */
+
+.search-item-all {
+  margin-top: var(--s1);
+  padding: var(--s2) var(--s3);
+  border-top: 1px dashed var(--line-strong);
+  border-radius: 0 0 var(--r-md) var(--r-md);
+  justify-content: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.search-item-all:hover,
+.search-item-all.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* ---------- 分类页组合筛选面板 ---------- */
+
+.cat-filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: var(--s4) 0;
+  padding: var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.cat-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.cat-filter-row--tags {
+  align-items: flex-start;
+}
+
+.cat-filter-label {
+  flex-shrink: 0;
+  min-width: 48px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.cat-filter-row--tags .cat-filter-label {
+  padding-top: 4px;
+}
+
+.cat-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.cat-filter-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.cat-filter-panel .cat-tags {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-tags.is-collapsed .tag-extra {
+  display: none;
+}
+
+.cat-tags-toggle {
+  border-style: dashed;
+  color: var(--accent-strong);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+}
+.cat-tags-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.tag-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* ---------- 收藏页 AI 需求上下文组装台 ---------- */
+
+.fav-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: var(--s4) 0 var(--s2);
+  padding: var(--s4);
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+  border-radius: var(--r-lg);
+}
+
+.fav-prompt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fav-prompt-meta strong {
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.fav-prompt-meta span {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.fav-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.fav-item--selectable .term-card {
+  padding-left: calc(var(--s4) + 26px);
+  padding-right: calc(var(--s4) + 24px);
+}
+
+.fav-check {
+  position: absolute;
+  top: var(--s3);
+  left: var(--s3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+.fav-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---------- 详情页操作按钮换行友好 & 快捷键提示 ---------- */
+
+.term-actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.kbd-hints {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.kbd-hints kbd {
+  padding: 0 5px;
+  font-size: 11px;
+}
+
+/* ---------- 收藏页备份条 ---------- */
+
+.fav-backup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: var(--s4) 0 var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.fav-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* ---------- UI 风格 / 组件库 并排对比 ---------- */
+
+.sty-card-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.sty-card-wrap .sty-card {
+  flex: 1;
+  padding-bottom: calc(var(--s4) + 34px);
+}
+.sty-card-wrap .cmp-toggle-btn {
+  position: absolute;
+  right: var(--s3);
+  bottom: var(--s3);
+  z-index: 2;
+}
+
+.lib-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-top: auto;
+}
+
+.cmp-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-full);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  transition: border-color var(--t-fast), background var(--t-fast), color var(--t-fast);
+}
+.cmp-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.cmp-toggle-btn.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.cmp-bar {
+  position: fixed;
+  left: 50%;
+  bottom: var(--s5);
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  max-width: calc(100vw - 32px);
+  padding: var(--s2) var(--s3) var(--s2) var(--s4);
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-3);
+}
+.cmp-bar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--s2);
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.cmp-chip button {
+  color: var(--accent-strong);
+  font-size: 14px;
+  line-height: 1;
+}
+.cmp-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.cmp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s5);
+  background: rgba(10, 14, 24, 0.58);
+  backdrop-filter: blur(4px);
+}
+.cmp-dialog {
+  width: 100%;
+  max-width: 1120px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+}
+.cmp-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+.cmp-dialog-head h2 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cmp-cols, 2), minmax(0, 1fr));
+  gap: var(--s4);
+  padding: var(--s5);
+  overflow-y: auto;
+}
+.cmp-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  min-width: 0;
+}
+.cmp-col-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cmp-col-head strong {
+  font-size: var(--fs-md);
+}
+.cmp-col-head span {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.cmp-stage {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.cmp-stage .stl-kit {
+  max-width: 100%;
+  border-radius: 0;
+}
+.cmp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-sm);
+}
+.cmp-row p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.6;
+}
+.cmp-k {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ---------- 响应式微调 ---------- */
+
+@media (max-width: 820px) {
+  .cmp-grid {
+    grid-template-columns: 1fr;
+  }
+  .cmp-bar {
+    border-radius: var(--r-lg);
+    bottom: var(--s3);
+  }
+}
+
+@media (max-width: 720px) {
+  .kbd-hints {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cat-filter-count {
+    margin-left: 0;
+    width: 100%;
+  }
+  .fav-prompt-bar,
+  .fav-backup-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fav-prompt-actions .btn,
+  .fav-backup-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

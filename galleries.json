@@ -1,0 +1,2498 @@
+{
+  "site": {
+    "name": "VibeGlossary",
+    "tagline": "把技术黑话讲成人话",
+    "url": "https://terms.110910.xyz",
+    "repo": "https://github.com/Coldwave96/VibeGlossary",
+    "upstream": "https://github.com/Shrbuz/JargonBuster",
+    "contentLicense": "CC BY-SA 4.0（署名：Shrbuz (2026)）"
+  },
+  "counts": {
+    "visualGroups": 10,
+    "visualElements": 74,
+    "uiStyles": 18,
+    "uiLibs": 19
+  },
+  "visualGroups": [
+    {
+      "id": "basics",
+      "name": "基础",
+      "en": "Basics",
+      "desc": "几乎所有界面都会出现的原子组件，先认全它们，看任何设计稿都不发怵。",
+      "items": [
+        {
+          "id": "button",
+          "name": "按钮",
+          "en": "Button",
+          "aliases": [
+            "主要按钮",
+            "次要按钮",
+            "幽灵按钮"
+          ],
+          "desc": "触发一个立即动作的可点击块。一个区域通常只有一个主按钮（实心强调色），其余用次要（描边）或幽灵（无框）按钮弱化层级。",
+          "term": "button"
+        },
+        {
+          "id": "icon-button",
+          "name": "图标按钮",
+          "en": "Icon Button",
+          "aliases": [
+            "方形按钮",
+            "工具按钮"
+          ],
+          "desc": "只放图标不放文字的按钮，常用于工具栏：搜索、刷新、更多。必须配 title 或 aria-label 说明用途。",
+          "term": "icon-button"
+        },
+        {
+          "id": "fab",
+          "name": "悬浮按钮",
+          "en": "Floating Action Button",
+          "aliases": [
+            "FAB",
+            "浮动按钮",
+            "悬浮操作按钮"
+          ],
+          "desc": "悬浮在内容之上、常驻屏幕右下角的圆形主操作按钮，App 里多代表「新建」。一屏只放一个；它是动作不是导航，别拿来当返回或菜单用。",
+          "term": null
+        },
+        {
+          "id": "tag",
+          "name": "标签",
+          "en": "Tag / Chip",
+          "aliases": [
+            "Chip",
+            "标签纸"
+          ],
+          "desc": "标记内容属性的小色块，如分类、状态、关键词。可点击筛选，可带 × 删除；胶囊形是常见变体。",
+          "term": "tag-chip"
+        },
+        {
+          "id": "badge",
+          "name": "徽标",
+          "en": "Badge",
+          "aliases": [
+            "红点",
+            "角标",
+            "计数徽标"
+          ],
+          "desc": "附着在图标或按钮角上的小指示物：红点表示「有新内容」，数字表示未读数量，99+ 是溢出显示约定。",
+          "term": "badge"
+        },
+        {
+          "id": "avatar",
+          "name": "头像",
+          "en": "Avatar",
+          "aliases": [
+            "用户图",
+            "首字母头像"
+          ],
+          "desc": "代表用户或团队的圆形/圆角方图。没有图片时用首字母或图标兜底；多头像可叠放，常配在线状态点。",
+          "term": null
+        },
+        {
+          "id": "divider",
+          "name": "分割线",
+          "en": "Divider",
+          "aliases": [
+            "分隔线",
+            "区隔线"
+          ],
+          "desc": "划分内容区域的细分隔：实线、虚线，或带文字的标题分割线。能留白解决的别加线。",
+          "term": "divider"
+        },
+        {
+          "id": "accordion",
+          "name": "折叠面板",
+          "en": "Accordion / Collapse",
+          "aliases": [
+            "手风琴",
+            "折叠"
+          ],
+          "desc": "点击标题展开/收起内容的面板组，用于把长内容收进短版面，如 FAQ、设置分组。同一时刻展开一项还是多项要约定。",
+          "term": "accordion"
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "name": "表单",
+      "en": "Forms",
+      "desc": "收集用户输入的全套控件。表单是业务系统出现率最高的界面，控件的每个状态都值得认识。",
+      "items": [
+        {
+          "id": "text-input",
+          "name": "文本输入框",
+          "en": "Text Input",
+          "aliases": [
+            "输入框",
+            "文本框"
+          ],
+          "desc": "单行文本录入。完整状态含：占位文案（placeholder）、聚焦态、错误态（红框+提示）、禁用态、前后置图标。",
+          "term": "text-input"
+        },
+        {
+          "id": "search-input",
+          "name": "搜索框",
+          "en": "Search Input",
+          "aliases": [
+            "搜索栏",
+            "Search Bar",
+            "检索框"
+          ],
+          "desc": "带放大镜图标的输入框，常配清除按钮与实时联想下拉。页内过滤用小框、独立搜索页用大框；输入即过滤还是回车再搜，要提前约定。",
+          "term": "search-input"
+        },
+        {
+          "id": "textarea",
+          "name": "多行文本框",
+          "en": "Textarea",
+          "aliases": [
+            "文本域",
+            "留言框"
+          ],
+          "desc": "多行输入，用于长文本：备注、简介、反馈。右下角字数统计是常见配套。",
+          "term": null
+        },
+        {
+          "id": "select",
+          "name": "下拉选择",
+          "en": "Select",
+          "aliases": [
+            "下拉框",
+            "选择器"
+          ],
+          "desc": "从预设选项中选一个（或多个）。选项多于 5 个或空间紧张时优于单选按钮组。",
+          "term": "select-dropdown"
+        },
+        {
+          "id": "tag-input",
+          "name": "标签输入框",
+          "en": "Tag Input / Input Chips",
+          "aliases": [
+            "输入框chip",
+            "输入框 Chip",
+            "Input Chip",
+            "标签选择器",
+            "收件人输入框"
+          ],
+          "desc": "在输入框里把一段段输入固化成可删除的小胶囊：收件人、话题标签、筛选条件回显。本质是多选的回显形态——回车确认生成、× 单独移除、退格删末尾。",
+          "term": "tag-chip"
+        },
+        {
+          "id": "checkbox",
+          "name": "复选框",
+          "en": "Checkbox",
+          "aliases": [
+            "多选框",
+            "勾选框"
+          ],
+          "desc": "可多选的勾选控件，「全选」常配半选（indeterminate）状态。与开关的区别：勾选用于「提交的选择」，开关用于「立即生效的切换」。",
+          "term": null
+        },
+        {
+          "id": "radio",
+          "name": "单选组",
+          "en": "Radio Group",
+          "aliases": [
+            "单选按钮",
+            "Radio"
+          ],
+          "desc": "互斥选择：一组里只能选一个，且选定后不能取消（只能换选）。选项 2-5 个且需要全部可见时优于下拉。",
+          "term": "radio-group"
+        },
+        {
+          "id": "switch",
+          "name": "开关",
+          "en": "Switch / Toggle",
+          "aliases": [
+            "切换开关",
+            "Toggle"
+          ],
+          "desc": "拨动后立即生效的二元状态控件：开/关。典型如「接受通知」。操作型设置用开关，表单提交型选择用复选框。",
+          "term": "switch-toggle"
+        },
+        {
+          "id": "slider",
+          "name": "滑块",
+          "en": "Slider",
+          "aliases": [
+            "滑动条",
+            "拖动条"
+          ],
+          "desc": "在一个连续区间内拖动取值，如音量、价格范围。可带刻度与当前值气泡；精细输入应配数字框。",
+          "term": null
+        },
+        {
+          "id": "date-picker",
+          "name": "日期选择器",
+          "en": "Date Picker",
+          "aliases": [
+            "日历选择",
+            "日期控件"
+          ],
+          "desc": "从日历面板选日期或区间。变体：范围选择、月份选择、快捷选项（近 7 天）。也常见纯文本输入 + 格式校验的轻量形态。",
+          "term": null
+        },
+        {
+          "id": "rate",
+          "name": "评分",
+          "en": "Rate / Rating",
+          "aliases": [
+            "星级评分",
+            "打星",
+            "Rating"
+          ],
+          "desc": "用星级或分数表达评价：可交互选择，也可只读展示。支持半星与清零；只读展示要去掉悬停态，只留静态星色。",
+          "term": "star-rating"
+        },
+        {
+          "id": "input-number",
+          "name": "数字输入框",
+          "en": "Input Number",
+          "aliases": [
+            "数字输入",
+            "步进器",
+            "Stepper"
+          ],
+          "desc": "只能输入数字的输入框，常配 +/- 步进按钮，可限定最小值、最大值与步长。数量、份数等精确取值用它，感受区间用滑块。",
+          "term": null
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "name": "导航",
+      "en": "Navigation",
+      "desc": "告诉用户「我在哪、能去哪」的结构性组件，是任何多页面产品的骨架。",
+      "items": [
+        {
+          "id": "breadcrumb",
+          "name": "面包屑",
+          "en": "Breadcrumb",
+          "aliases": [
+            "层级路径",
+            "当前位置"
+          ],
+          "desc": "显示页面在层级结构中的路径：首页 / 分类 / 详情，逐级可回跳，当前级为纯文本。层级深的后台与电商必备。",
+          "term": "breadcrumb"
+        },
+        {
+          "id": "navbar",
+          "name": "顶部导航栏",
+          "en": "Navbar",
+          "aliases": [
+            "顶栏",
+            "页头"
+          ],
+          "desc": "页面顶部通栏：品牌、一级菜单、搜索与用户区。常吸顶（滚动保持可见），窄屏收进汉堡菜单。",
+          "term": "navbar"
+        },
+        {
+          "id": "sidebar",
+          "name": "侧边导航",
+          "en": "Sidebar",
+          "aliases": [
+            "侧栏菜单",
+            "侧边栏"
+          ],
+          "desc": "左侧竖向菜单，放得下一二级入口，是后台系统默认形态。可折叠成只显图标的窄栏，当前项高亮。",
+          "term": "sidebar"
+        },
+        {
+          "id": "tabs",
+          "name": "标签页",
+          "en": "Tabs",
+          "aliases": [
+            "页签",
+            "选项卡"
+          ],
+          "desc": "在同一页面内切换多块平级内容，一次只显示一块。标签文案要短；内容需要对比时可考虑分栏代替。",
+          "term": "tabs"
+        },
+        {
+          "id": "pagination",
+          "name": "分页",
+          "en": "Pagination",
+          "aliases": [
+            "页码",
+            "翻页器"
+          ],
+          "desc": "把大量数据切页展示：页码、上/下一页、总条数、跳页。当前页高亮不可点；超长页码用省略号收缩。",
+          "term": "pagination"
+        },
+        {
+          "id": "steps",
+          "name": "步骤条",
+          "en": "Steps",
+          "aliases": [
+            "流程步骤",
+            "向导步骤"
+          ],
+          "desc": "横向展示多步流程进度：已完成打勾、进行中高亮、未执行置灰。表达「未来的流程规划」，别和记录历史的时间线混用。",
+          "term": "steps"
+        },
+        {
+          "id": "tab-bar",
+          "name": "底部标签栏",
+          "en": "Tab Bar",
+          "aliases": [
+            "底部导航",
+            "Bottom Navigation",
+            "底部选项卡"
+          ],
+          "desc": "App 底部的一排平级入口，一般 3-5 个，图标配文字，当前项高亮。它是 App 的第一导航；更深的层级收进「我的」页，别往栏里硬塞。",
+          "term": null
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "数据展示",
+      "en": "Data Display",
+      "desc": "把结构化信息组织给人看的组件。选对容器，信息密度和可读性天差地别。",
+      "items": [
+        {
+          "id": "card",
+          "name": "卡片",
+          "en": "Card",
+          "aliases": [
+            "内容卡",
+            "面板"
+          ],
+          "desc": "一块圆角、带边框或微阴影的独立内容容器，是现代 UI 的通用积木：商品卡、文章卡、设置分组卡。",
+          "term": "card"
+        },
+        {
+          "id": "table",
+          "name": "表格",
+          "en": "Table",
+          "aliases": [
+            "数据表格",
+            "列表格"
+          ],
+          "desc": "行列结构化数据：表头、行悬停、斑马纹、排序箭头、固定列。后台数据管理的主力展示形态。",
+          "term": "table"
+        },
+        {
+          "id": "list",
+          "name": "列表",
+          "en": "List / List Item",
+          "aliases": [
+            "列表项",
+            "条目"
+          ],
+          "desc": "纵向排列的同类条目：头像+文字+元信息+操作。比表格更适合移动端，每行信息层级要克制。",
+          "term": "list-view"
+        },
+        {
+          "id": "progress",
+          "name": "进度条",
+          "en": "Progress",
+          "aliases": [
+            "进度环",
+            "加载进度"
+          ],
+          "desc": "展示任务的完成比例：条形、环形、带百分比文字。用于已知时长的等待；未知时长用加载动画。",
+          "term": "progress-bar"
+        },
+        {
+          "id": "timeline",
+          "name": "时间线",
+          "en": "Timeline",
+          "aliases": [
+            "时间轴",
+            "活动记录"
+          ],
+          "desc": "按时间顺序展示已发生的事件流：节点+时间+描述。与步骤条的区别：这里是历史记录，不是未来规划。",
+          "term": "timeline"
+        },
+        {
+          "id": "tree",
+          "name": "树形控件",
+          "en": "Tree View",
+          "aliases": [
+            "目录树",
+            "层级树"
+          ],
+          "desc": "展示有父子层级的数据：文件夹、组织架构、分类目录。可展开收起、可选中、可多选勾选。",
+          "term": "tree-view"
+        },
+        {
+          "id": "statistic",
+          "name": "数值统计",
+          "en": "Statistic",
+          "aliases": [
+            "指标卡",
+            "KPI 数字"
+          ],
+          "desc": "突出展示一个关键数字：大号数值+标题+环比变化。仪表盘的基本单元，变化方向用涨跌色。",
+          "term": null
+        },
+        {
+          "id": "masonry",
+          "name": "瀑布流",
+          "en": "Masonry / Waterfall",
+          "aliases": [
+            "瀑布流布局",
+            "卡片流"
+          ],
+          "desc": "列宽固定、卡片高度不定的多列布局，新卡片总是填进最短的列，图片高矮不一时也不会出现大片空洞。图片社区与电商推荐流的标配。",
+          "term": null
+        },
+        {
+          "id": "social-proof",
+          "name": "社会证明",
+          "en": "Social Proof",
+          "aliases": [
+            "用户评价",
+            "口碑区",
+            "信任背书"
+          ],
+          "desc": "用「别人都信它」说服访客的版块族：用户数、客户 Logo 墙、星级与真实好评卡。官网落地页的标配；数字必须真实可查，编出来的信任感塌得更快。",
+          "term": null
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "name": "反馈",
+      "en": "Feedback",
+      "desc": "系统对用户操作做出的回应。反馈设计的好坏，直接决定用户慌不慌。",
+      "items": [
+        {
+          "id": "alert",
+          "name": "提示条",
+          "en": "Alert / Banner",
+          "aliases": [
+            "警告条",
+            "信息条"
+          ],
+          "desc": "页面内就地的状态提示：成功绿、信息蓝、警告橙、危险红四色语义，可带图标与关闭按钮，不自动消失。",
+          "term": "alert-banner"
+        },
+        {
+          "id": "toast",
+          "name": "轻提示",
+          "en": "Toast",
+          "aliases": [
+            "Snackbar",
+            "浮出提示"
+          ],
+          "desc": "屏幕角落短暂浮现、自动消失的轻量消息：保存成功、已复制。不打断操作；重要事件应该用通知或提示条。",
+          "term": "toast"
+        },
+        {
+          "id": "loading",
+          "name": "加载动画",
+          "en": "Loading / Spinner",
+          "aliases": [
+            "转圈",
+            "加载中"
+          ],
+          "desc": "表示「正在干活」的旋转指示：整页居中、局部按钮内、区块内三种常见位置。配合文案让人知道在等什么。",
+          "term": "spinner"
+        },
+        {
+          "id": "skeleton",
+          "name": "骨架屏",
+          "en": "Skeleton Screen",
+          "aliases": [
+            "占位加载",
+            "灰块"
+          ],
+          "desc": "数据到达前用灰色占位块预演页面结构，加载完成后原地替换，避免布局跳动。优于居中转圈的体验。",
+          "term": "skeleton-screen"
+        },
+        {
+          "id": "empty",
+          "name": "空状态",
+          "en": "Empty State",
+          "aliases": [
+            "无数据",
+            "空页面"
+          ],
+          "desc": "没有数据时的正式页面：插画/图标+一句人话说明+可选行动按钮。纯白屏会让用户以为页面坏了。",
+          "term": "empty-state"
+        },
+        {
+          "id": "tooltip",
+          "name": "文字提示",
+          "en": "Tooltip",
+          "aliases": [
+            "悬浮提示",
+            "气泡提示"
+          ],
+          "desc": "悬停/聚焦时浮现的小黑气泡，补充简短说明。内容要一句话以内；需要点击交互的应该用气泡卡片（Popover）。",
+          "term": "tooltip"
+        },
+        {
+          "id": "popover",
+          "name": "气泡卡片",
+          "en": "Popover",
+          "aliases": [
+            "弹出卡片",
+            "气泡卡",
+            "浮层卡"
+          ],
+          "desc": "点击触发、带小箭头指向触发器的卡片，里面能放按钮、链接等可操作内容。与文字提示的区别：Tooltip 悬停即现只放一句话，Popover 要点击且能交互。",
+          "term": "popover"
+        },
+        {
+          "id": "notification",
+          "name": "通知提醒",
+          "en": "Notification",
+          "aliases": [
+            "通知横幅",
+            "消息通知"
+          ],
+          "desc": "从屏幕角落推入、要求用户看到的消息：标题、正文、关闭按钮，不操作就不消失（或停留较久）。与轻提示的分工：Toast 不打扰，通知必须被看到。",
+          "term": "notification"
+        },
+        {
+          "id": "result",
+          "name": "结果页",
+          "en": "Result Page",
+          "aliases": [
+            "成功页",
+            "失败页",
+            "404 页面"
+          ],
+          "desc": "整页呈现操作结果的页面：大图标 + 结果一句话 + 补充说明 + 行动按钮（返回首页、重试）。支付完成、提交成功、404 都属于这一族。",
+          "term": "result-page"
+        }
+      ]
+    },
+    {
+      "id": "overlay",
+      "name": "浮层",
+      "en": "Overlays",
+      "desc": "浮在页面之上、暂时接管注意力的层级。用得克制是体验，用得泛滥是灾难。",
+      "items": [
+        {
+          "id": "overlay",
+          "name": "遮罩层",
+          "en": "Overlay / Scrim",
+          "aliases": [
+            "蒙层",
+            "遮罩",
+            "幕布"
+          ],
+          "desc": "盖在页面上的半透明暗层，负责把注意力「压」给浮层：它一出现，下面的内容就暂时失焦。点遮罩能否关闭、遮罩压得多深，是每个弹窗都要回答的两个问题。",
+          "term": null
+        },
+        {
+          "id": "modal",
+          "name": "模态框",
+          "en": "Modal / Dialog",
+          "aliases": [
+            "弹窗",
+            "对话框"
+          ],
+          "desc": "带遮罩、居中、强制用户先处理的浮层：确认危险操作、完成必填小流程。加遮罩不可透点，Esc/点遮罩可关闭。",
+          "term": "modal"
+        },
+        {
+          "id": "confirm-dialog",
+          "name": "确认框",
+          "en": "Confirm Dialog",
+          "aliases": [
+            "二次确认",
+            "确认弹窗"
+          ],
+          "desc": "模态框的特例：标题问一句、正文讲后果、主按钮执行（危险时红色）、次按钮取消。删除等不可逆操作前必须出现。",
+          "term": "confirm-dialog"
+        },
+        {
+          "id": "drawer",
+          "name": "抽屉",
+          "en": "Drawer",
+          "aliases": [
+            "侧滑面板",
+            "滑出层"
+          ],
+          "desc": "从屏幕边缘（常为右侧）滑出的面板，适合承载「比弹窗重、比页面轻」的内容：详情、设置、表单。",
+          "term": "drawer"
+        },
+        {
+          "id": "dropdown-menu",
+          "name": "下拉菜单",
+          "en": "Dropdown Menu",
+          "aliases": [
+            "下拉列表",
+            "操作菜单"
+          ],
+          "desc": "点击触发器后向下展开的操作列表：用户菜单、更多操作。与下拉选择的区别：这是执行动作，不是选值。",
+          "term": "dropdown-menu"
+        },
+        {
+          "id": "carousel",
+          "name": "轮播",
+          "en": "Carousel",
+          "aliases": [
+            "走马灯",
+            "幻灯片"
+          ],
+          "desc": "横向循环切换的多张内容卡：首页 Banner、推荐位。自动播放要可在悬停时暂停，配指示点与切换箭头。",
+          "term": "carousel"
+        },
+        {
+          "id": "marquee",
+          "name": "跑马灯",
+          "en": "Marquee",
+          "aliases": [
+            "滚动字幕",
+            "无缝滚动",
+            "滚动公告"
+          ],
+          "desc": "内容沿一个方向匀速滚动、首尾无缝衔接的长条：公告栏、弹幕、股票行情。与轮播的区别：轮播一屏一张定时切换，跑马灯永不停滑也不聚焦——重要公告别用它，用户来不及读。",
+          "term": "marquee"
+        },
+        {
+          "id": "bottom-sheet",
+          "name": "底部动作面板",
+          "en": "Bottom Sheet / Action Sheet",
+          "aliases": [
+            "底部弹层",
+            "动作面板",
+            "半屏弹窗"
+          ],
+          "desc": "从屏幕底部升起的面板：一列动作选项（取消惯例单独一行、加粗），或承载半屏内容。移动端用它替代桌面上的下拉菜单和右键菜单。",
+          "term": null
+        },
+        {
+          "id": "command-palette",
+          "name": "命令面板",
+          "en": "Command Palette",
+          "aliases": [
+            "快捷指令面板",
+            "Spotlight",
+            "全局搜索",
+            "⌘K"
+          ],
+          "desc": "Ctrl/⌘ + K 唤出的全局操作框：输入即过滤页面、动作与设置，方向键选择、回车执行。效率工具、文档站与新式后台的标配入口。",
+          "term": null
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "媒体",
+      "en": "Media",
+      "desc": "图片、视频、图标等富媒体元素的呈现规范，占位与比例是关键细节。",
+      "items": [
+        {
+          "id": "image",
+          "name": "图片",
+          "en": "Image / Figure",
+          "aliases": [
+            "图片占位",
+            "配图"
+          ],
+          "desc": "图片展示需约定宽高比（如 16:9）、圆角、加载失败兜底与 alt 描述文字；懒加载是标配。",
+          "term": null
+        },
+        {
+          "id": "icons",
+          "name": "图标",
+          "en": "Icons",
+          "aliases": [
+            "图标库",
+            "线性图标"
+          ],
+          "desc": "小尺寸矢量图形，统一线条粗细与圆角才有体系感。装饰性图标要 aria-hidden，功能图标必须配文字或标签。",
+          "term": null
+        },
+        {
+          "id": "video",
+          "name": "视频播放器",
+          "en": "Video Player",
+          "aliases": [
+            "播放器",
+            "视频占位"
+          ],
+          "desc": "视频区域：播放按钮、进度条、时长、音量与全屏控制。封面图 + 大播放键是最常见的静止形态。",
+          "term": null
+        },
+        {
+          "id": "upload",
+          "name": "文件上传",
+          "en": "Upload",
+          "aliases": [
+            "拖拽上传",
+            "附件上传"
+          ],
+          "desc": "上传交互三件套：拖拽/点击选择区、已上传文件行（名称+大小+删除）、上传中进度。要约定格式与大小限制。",
+          "term": "file-upload"
+        },
+        {
+          "id": "favicon",
+          "name": "网站图标",
+          "en": "Favicon",
+          "aliases": [
+            "站点图标",
+            "标签页图标",
+            "收藏夹图标"
+          ],
+          "desc": "浏览器标签页、收藏夹、历史记录里代表网站的方寸小图。16px 里也要认得出，只留最简图形或首字母；没有它，一堆标签页里你的网站就是灰色地球一枚。",
+          "term": "favicon"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "name": "布局",
+      "en": "Layout",
+      "desc": "决定元素「怎么排」的底层手法。组件是砖，布局是砌法——砌法说清楚，页面骨架就不会歪。",
+      "items": [
+        {
+          "id": "flexbox",
+          "name": "弹性布局",
+          "en": "Flexbox",
+          "aliases": [
+            "弹性盒",
+            "flex",
+            "伸缩布局"
+          ],
+          "desc": "一维排布的总管：一行（或一列）里怎么分、怎么对齐、怎么换行都由它决定。说「这几个均匀分布」「按钮靠右」，就是在要 flex。只管一个方向，横竖同时对齐请用 Grid。",
+          "term": "flex-grid"
+        },
+        {
+          "id": "grid",
+          "name": "网格布局",
+          "en": "Grid Layout",
+          "aliases": [
+            "网格",
+            "栅格",
+            "grid"
+          ],
+          "desc": "二维布局手法：先划好行与列，再把内容填进格子，还能整行整列地跨。仪表盘、图片墙这类「横竖都要对齐」的版面用它。与 Flexbox 分工：一维用 flex，二维用 grid。",
+          "term": "flex-grid"
+        },
+        {
+          "id": "whitespace",
+          "name": "留白",
+          "en": "Whitespace",
+          "aliases": [
+            "负空间",
+            "间距",
+            "呼吸感"
+          ],
+          "desc": "元素之间与四周的空。留白不是浪费，是阅读的节奏：内容太挤 = 全都在喊 = 什么都听不清。「多留点白」「加点呼吸感」，指的就是放大间距、减少密度。",
+          "term": null
+        },
+        {
+          "id": "responsive",
+          "name": "响应式",
+          "en": "Responsive",
+          "aliases": [
+            "自适应",
+            "响应式布局",
+            "多端适配"
+          ],
+          "desc": "同一页面随屏幕宽度自动换形态：宽屏三栏、平板两栏、手机单栏。切换的宽度阈值叫断点，768 / 1024 是常用档位。给 AI 说清设计稿基准与断点，适配才不会跑偏。",
+          "term": "responsive-design"
+        },
+        {
+          "id": "sticky",
+          "name": "吸顶与固定定位",
+          "en": "Sticky / Fixed",
+          "aliases": [
+            "吸顶",
+            "固定定位",
+            "粘性定位"
+          ],
+          "desc": "滚动时钉住不走的元素：导航滚过一段才钉住是 sticky，返回顶部按钮常驻角落是 fixed。两者都浮在内容之上，记得给被挡住的区域留出补偿。",
+          "term": "position"
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "name": "视觉技法",
+      "en": "Visual Effects",
+      "desc": "给界面上质感的涂料与工艺。名字对上了，想要的那口「气质」才调得出来。",
+      "items": [
+        {
+          "id": "gradient",
+          "name": "渐变",
+          "en": "Gradient",
+          "aliases": [
+            "线性渐变",
+            "径向渐变",
+            "锥形渐变",
+            "渐变色",
+            "渐变文字"
+          ],
+          "desc": "颜色之间的平滑过渡：线性沿一个方向、径向从中心晕开、锥形绕轴旋转；用在背景、按钮、文字上都行。说「加个渐变」务必带上方向和两端颜色，否则 AI 只能自由发挥。",
+          "term": "gradient"
+        },
+        {
+          "id": "gradient-overlay",
+          "name": "渐变遮罩",
+          "en": "Gradient Overlay",
+          "aliases": [
+            "压字渐变",
+            "蒙版",
+            "暗角",
+            "边缘羽化"
+          ],
+          "desc": "压在图片上的一层渐变：底部压深渐变保白字可读是最常见用法；四周压暗叫暗角，边缘渐隐叫羽化——同一技法的三种用法。图上配字看不清，就加它。",
+          "term": null
+        },
+        {
+          "id": "glassmorphism",
+          "name": "毛玻璃",
+          "en": "Glassmorphism",
+          "aliases": [
+            "磨砂玻璃",
+            "玻璃拟态",
+            "frosted glass"
+          ],
+          "desc": "半透明底加背景模糊的玻璃质感（backdrop-filter: blur），iOS 控制中心同款。花哨背景上要保可读，它是首选；模糊有渲染成本，点缀用，别整页铺。",
+          "term": null
+        },
+        {
+          "id": "opacity",
+          "name": "透明度",
+          "en": "Opacity",
+          "aliases": [
+            "不透明度",
+            "半透明",
+            "alpha",
+            "rgba"
+          ],
+          "desc": "元素的透与不透：100% 全实、70% 微透、40% 明显退后。禁用态置灰、遮罩压暗、阴影过渡都靠它。想让内容「退后但不消失」，调这个。",
+          "term": "opacity"
+        },
+        {
+          "id": "accent-color",
+          "name": "强调色",
+          "en": "Accent Color",
+          "aliases": [
+            "主题色",
+            "主色",
+            "品牌色"
+          ],
+          "desc": "界面里出现最频繁、代表身份的那种颜色：主按钮、选中态、链接都用它，是整套配色的锚。一屏一个强调色足够，处处强调等于没有强调。",
+          "term": null
+        },
+        {
+          "id": "dark-mode",
+          "name": "暗色模式",
+          "en": "Dark Mode",
+          "aliases": [
+            "深色模式",
+            "夜间模式",
+            "暗黑模式"
+          ],
+          "desc": "整套配色的夜间形态。不是把背景翻黑：底色分层、文字降灰、阴影加深、主色提亮都要重校。页头的主题开关就是活例子——切过去看看这个图鉴的变化。",
+          "term": "dark-mode"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "name": "动效",
+      "en": "Motion",
+      "desc": "让界面「动起来」的四种基本手法。动效是反馈不是炫技：快、克制、可关闭。",
+      "items": [
+        {
+          "id": "hover-effect",
+          "name": "悬停效果",
+          "en": "Hover Effect",
+          "aliases": [
+            "悬停态",
+            "hover 态",
+            "悬浮效果"
+          ],
+          "desc": "鼠标悬停时的即时变化：变色、抬升、阴影加深，告诉用户「这个可以点」。桌面端标配；移动端没有 hover，别把关键信息只放在悬停里。",
+          "term": "interactive-states"
+        },
+        {
+          "id": "transition",
+          "name": "过渡",
+          "en": "Transition",
+          "aliases": [
+            "过渡动画",
+            "缓动",
+            "补间"
+          ],
+          "desc": "状态 A 到 B 之间的平滑过程，150-250ms 为宜。没有过渡，变化生硬像出了 bug；过渡太长，页面拖沓。说「加个过渡别太生硬」，就是在要它。",
+          "term": "css-transition"
+        },
+        {
+          "id": "entrance-animation",
+          "name": "入场动画",
+          "en": "Entrance Animation",
+          "aliases": [
+            "进场动画",
+            "浮现动画",
+            "入场动效"
+          ],
+          "desc": "内容出现时的登场方式：淡入、上浮、依次错峰出现，让页面是「布置好」的而不是「糊一脸」的。时长克制、只进不弹；本页元素滚动到眼前时依次浮现，用的就是它。",
+          "term": null
+        },
+        {
+          "id": "pulse-animation",
+          "name": "脉冲动画",
+          "en": "Pulse Animation",
+          "aliases": [
+            "呼吸灯",
+            "呼吸点",
+            "脉冲点"
+          ],
+          "desc": "向外扩散波纹的呼吸循环：直播 LIVE 点、录制中、在线状态都靠它传递「活着」的信号。一页放两三处是氛围，处处都闪就成了警报器。",
+          "term": null
+        }
+      ]
+    }
+  ],
+  "uiStyles": [
+    {
+      "id": "skeuomorphism",
+      "name": "拟物化",
+      "en": "Skeuomorphism",
+      "aliases": [
+        "拟物",
+        "拟物风格",
+        "写实风格",
+        "仿真 UI"
+      ],
+      "era": "2007–2013",
+      "represents": [
+        "iOS 6 及之前",
+        "早期 macOS"
+      ],
+      "features": [
+        "真实材质质感（皮革 / 木纹 / 金属）",
+        "高光与阴影营造立体",
+        "控件看起来「可以按」",
+        "细节多、装饰性强"
+      ],
+      "cssHint": "多层 box-shadow 高光 + 暗部、渐变模拟材质、大圆角、纹理背景",
+      "summary": "把屏幕控件画成现实物件的模样：按钮像按键、记事本像皮面本。信息直觉好，但视觉噪音大，后被扁平化取代。",
+      "aiTalk": {
+        "good": [
+          "按钮做成拟物风格：深棕色皮革质感背景 + 顶部内高光 + 底部 2px 暗色投影，看起来像实体按键",
+          "开关做成拟物化拨杆：金属边框 + 玻璃反光高光，拨到 ON 有下压效果"
+        ],
+        "bad": [
+          {
+            "say": "做得逼真一点、质感好一点",
+            "why": "这不是明确的风格指令，AI 大概率只加个阴影糊弄过去；要直接点名拟物化，并指出材质与光影手段"
+          }
+        ]
+      },
+      "related": [
+        "flat-design",
+        "neumorphism",
+        "button"
+      ]
+    },
+    {
+      "id": "flat-design",
+      "name": "扁平化",
+      "en": "Flat Design",
+      "aliases": [
+        "扁平风格",
+        "扁平设计",
+        "纯扁平",
+        "Flat UI"
+      ],
+      "era": "2013–",
+      "represents": [
+        "iOS 7",
+        "Windows Metro"
+      ],
+      "features": [
+        "去掉高光 / 阴影 / 渐变",
+        "纯色块 + 简单几何",
+        "层级靠颜色深浅与留白",
+        "图标单色或双色"
+      ],
+      "cssHint": "纯色背景、无阴影或极浅阴影、平色边框，层级用明度差表达",
+      "summary": "把拟物的「皮」全部剥掉，只留颜色、形状和排版。至今仍是界面设计的基本盘，也是多数风格的基底。",
+      "aiTalk": {
+        "good": [
+          "整体走扁平化：纯色块、无渐变无阴影，卡片层级靠背景明度差和留白区分",
+          "图标用扁平风格：单色几何面性，2px 圆角，不加立体效果和长投影"
+        ],
+        "bad": [
+          {
+            "say": "界面太单调了，加点效果",
+            "why": "不说明要在扁平框架内加层次，AI 容易把渐变和高光全加回来，扁平语言直接被破坏；应改为「保留扁平，用明度/留白增强层级」"
+          }
+        ]
+      },
+      "related": [
+        "skeuomorphism",
+        "neumorphism",
+        "dark-mode"
+      ]
+    },
+    {
+      "id": "material-design",
+      "name": "Material Design",
+      "en": "Material Design",
+      "aliases": [
+        "谷歌 Material",
+        "MD 风格",
+        "质感设计",
+        "Material You"
+      ],
+      "era": "2014–",
+      "represents": [
+        "Google 全家桶",
+        "Android 系统应用"
+      ],
+      "features": [
+        "海拔（elevation）阴影分层",
+        "悬浮按钮 FAB",
+        "涟漪点击反馈",
+        "纸片隐喻 + 规范化动效曲线"
+      ],
+      "cssHint": "分层 box-shadow（如 0 1px 3px rgba(0,0,0,.12)）、12~16px 圆角、primary/on-primary 主题色对",
+      "summary": "Google 的开源设计规范：用「海拔」组织层级，用规范约束交互与动效。企业后台与 Android 生态的通用语言。",
+      "aiTalk": {
+        "good": [
+          "按 Material Design 3 规范：卡片用 elevation-1 阴影 + 12px 圆角，主色 #6750A4，按钮按下带涟漪反馈",
+          "页面结构用 Material 风格：顶部 AppBar + 右下角 FAB + 操作后 Snackbar 提示"
+        ],
+        "bad": [
+          {
+            "say": "用谷歌那种风格",
+            "why": "Google 的视觉横跨十年多代产品，AI 可能混搭出「四不像」；要点名 Material Design 并指定版本（M2 / M3）"
+          }
+        ]
+      },
+      "related": [
+        "accent-color",
+        "interactive-states",
+        "glassmorphism"
+      ]
+    },
+    {
+      "id": "liquid-glass",
+      "name": "Liquid Glass",
+      "en": "Liquid Glass",
+      "aliases": [
+        "液态玻璃",
+        "苹果液态玻璃",
+        "Apple 2025 设计"
+      ],
+      "era": "2025–",
+      "represents": [
+        "iOS 26",
+        "Apple 全平台新设计语言"
+      ],
+      "features": [
+        "高折射感透明玻璃",
+        "边缘折射高光",
+        "随背景流动形变",
+        "比玻璃拟态更透、更亮"
+      ],
+      "cssHint": "backdrop-filter: blur + saturate 增强、内侧多层白色高光渐变、大圆角胶囊造型",
+      "summary": "苹果 2025 年发布的设计语言：玻璃从「磨砂面板」变成「透镜」，能折射、有流动感。注意与玻璃拟态区分——更透明、高光更强。",
+      "aiTalk": {
+        "good": [
+          "导航栏用 Liquid Glass 质感：透明玻璃胶囊 + backdrop-filter blur(20px) saturate(1.6) + 顶部 1px 白色高光内描边，浮在内容之上",
+          "控件组做成 Apple Liquid Glass：通透表面带液态高光，边缘有轻微折射感（CSS 可退化为 blur + saturate + 双层内高光）"
+        ],
+        "bad": [
+          {
+            "say": "做成毛玻璃",
+            "why": "毛玻璃≈玻璃拟态：磨砂重、透明度低；Liquid Glass 更透更亮、强调边缘折射与高光。混用会得到两种风格掺在一起的产物"
+          }
+        ]
+      },
+      "related": [
+        "glassmorphism"
+      ]
+    },
+    {
+      "id": "neumorphism",
+      "name": "新拟物化",
+      "en": "Neumorphism",
+      "aliases": [
+        "新拟物",
+        "Soft UI",
+        "软 UI",
+        "柔和拟物"
+      ],
+      "era": "2019–2021",
+      "represents": [
+        "Dribbble 概念稿",
+        "极简音乐播放器"
+      ],
+      "features": [
+        "与背景同色的凸起 / 凹陷",
+        "双光源软阴影",
+        "低对比、极简配色",
+        "控件像从背景里「挤」出来"
+      ],
+      "cssHint": "背景与控件同色；凸起 box-shadow: 8px 8px 16px 暗部, -8px -8px 16px 亮部；凹陷用 inset",
+      "summary": "拟物与扁平的折中实验：不画材质，只靠同色双影表现「凸与凹」。观感细腻但对比度低，可用性差，适合局部点缀。",
+      "aiTalk": {
+        "good": [
+          "新拟物风格：卡片与页面同底色 #E0E5EC，外阴影 8px 8px 16px rgba(163,177,198,.6) + 内侧 -8px -8px 16px 白色高光做出凸起，按下时切换为 inset 内凹",
+          "音量旋钮用新拟物：同色圆形 + 双向柔影，滑槽做内凹效果"
+        ],
+        "bad": [
+          {
+            "say": "做立体感强一点的按钮",
+            "why": "新拟物的核心是「同色双影」而非立体装饰；不点名的话 AI 常做成拟物或普通投影按钮"
+          }
+        ]
+      },
+      "related": [
+        "skeuomorphism",
+        "flat-design",
+        "claymorphism"
+      ]
+    },
+    {
+      "id": "glassmorphism",
+      "name": "玻璃拟态",
+      "en": "Glassmorphism",
+      "aliases": [
+        "磨砂玻璃",
+        "玻璃风",
+        "毛玻璃 UI",
+        "frosted glass"
+      ],
+      "era": "2020–",
+      "represents": [
+        "macOS Big Sur",
+        "iOS 控制中心"
+      ],
+      "features": [
+        "半透明面板",
+        "背景模糊 backdrop-filter",
+        "1px 高光描边",
+        "悬浮在彩色背景之上"
+      ],
+      "cssHint": "rgba 白 8%~20% 底 + backdrop-filter: blur(12px) + 1px rgba(255,255,255,.25) 内描边",
+      "summary": "让面板像磨砂玻璃：透出背景、模糊细节、边缘描一圈高光。需要彩色 / 渐变背景衬托，纯白背景下没有效果。",
+      "aiTalk": {
+        "good": [
+          "卡片用玻璃拟态：半透明白 10% 底 + backdrop-filter blur(12px) + 1px 内描边 rgba(255,255,255,0.25)，浮在彩色渐变背景上",
+          "登录卡做成磨砂玻璃效果，透出并模糊背后背景；不支持 backdrop-filter 时降级为 85% 不透明实底"
+        ],
+        "bad": [
+          {
+            "say": "做得高级一点、通透一点",
+            "why": "「高级」「通透」不是风格关键词，AI 会自由发挥、出稿风格随机；直接点名玻璃拟态并给出透明度 / 模糊 / 描边参数"
+          }
+        ]
+      },
+      "related": [
+        "liquid-glass",
+        "term:glassmorphism",
+        "visual:effects/glassmorphism",
+        "gradient"
+      ]
+    },
+    {
+      "id": "neubrutalism",
+      "name": "新粗野主义",
+      "en": "Neubrutalism",
+      "aliases": [
+        "新粗野",
+        "新野蛮主义",
+        "Neubrutalism 风格",
+        "硬边框风"
+      ],
+      "era": "2021–",
+      "represents": [
+        "Gumroad",
+        "Figma 社区模板"
+      ],
+      "features": [
+        "粗黑描边",
+        "实色硬阴影（无模糊）",
+        "高饱和撞色",
+        "直角或小圆角、粗野直接"
+      ],
+      "cssHint": "border: 2px solid #000 + box-shadow: 4px 4px 0 #000，hover 位移到阴影位置模拟按压",
+      "summary": "用最直接的元素说话：黑描边、实心阴影、撞色，拒绝精致圆滑。个性强烈，适合品牌营销页与创作者站点。",
+      "aiTalk": {
+        "good": [
+          "新粗野主义卡片：白底 + 2px 黑描边 + 右下 6px 6px 0 实心黑阴影（无模糊），hover 时卡片位移 2px 露出阴影",
+          "配色用新粗野常见撞色：#FF6B6B 珊瑚红 + #FFD93D 柠檬黄 + 纯黑描边，按钮按下往阴影方向位移"
+        ],
+        "bad": [
+          {
+            "say": "粗野主义风格",
+            "why": "经典 Brutalism 指「裸 HTML」感：系统默认字体与样式；新粗野主义是精致的撞色 + 硬阴影。漏掉「新」字，AI 可能给你 90 年代素页面"
+          }
+        ]
+      },
+      "related": [
+        "swiss-style",
+        "acid-design"
+      ]
+    },
+    {
+      "id": "swiss-style",
+      "name": "瑞士国际主义",
+      "en": "Swiss / International Typographic Style",
+      "aliases": [
+        "瑞士风格",
+        "瑞士设计",
+        "国际主义排版",
+        "Swiss Design"
+      ],
+      "era": "1950s 起 · Web 持续流行",
+      "represents": [
+        "瑞士平面设计学派",
+        "Vercel / Linear 等现代官网"
+      ],
+      "features": [
+        "严格网格系统",
+        "无衬线字体主导",
+        "大量留白 + 非对称版式",
+        "黑白灰 + 单一强调色"
+      ],
+      "cssHint": "12 列网格对齐、Inter/Helvetica、超大标题与极小正文强对比、只用一个强调色",
+      "summary": "网格、字体、留白三件套：信息本身即装饰。技术官网与开发者产品的默认审美，也与本站气质同源。",
+      "aiTalk": {
+        "good": [
+          "瑞士国际主义排版：12 列网格对齐、字体只用 Inter，超大号标题（clamp 48~96px）与小号正文形成对比，全站只有黑白灰和一个红色强调色，装饰元素为零",
+          "用瑞士风格重排这个页面：左对齐、非对称布局、细分隔线代替卡片边框"
+        ],
+        "bad": [
+          {
+            "say": "简约风格",
+            "why": "「简约」会被 AI 理解成泛泛的极简或 Material 简化版；瑞士风特指网格 + 字体驱动的版式系统，要点名并描述网格与配色约束"
+          }
+        ]
+      },
+      "related": [
+        "minimalism",
+        "whitespace"
+      ]
+    },
+    {
+      "id": "japanese-editorial",
+      "name": "日系编辑美学",
+      "en": "Japanese Editorial",
+      "aliases": [
+        "日系排版",
+        "日式编辑设计",
+        "杂志风",
+        "日系杂志排版"
+      ],
+      "era": "长期流行",
+      "represents": [
+        "无印良品",
+        "日系杂志与书籍装帧"
+      ],
+      "features": [
+        "大面积留白",
+        "小字号细字重",
+        "竖排文字点缀",
+        "低饱和灰调 + 细线框"
+      ],
+      "cssHint": "font-weight 300/400 + letter-spacing 放宽、writing-mode: vertical-rl 点缀、米白灰调配色",
+      "summary": "像排一本安静的书：字小而轻、留白慷慨、偶尔一条竖排短句。适合作品集、品牌故事与内容型站点。",
+      "aiTalk": {
+        "good": [
+          "日系编辑风：大面积留白、13px 小字配 300 字重、标题旁放一条竖排短句（writing-mode: vertical-rl）、米白底 + 灰调配色 + 1px 细线框",
+          "用日系杂志排版组织这篇内容：段落之间留白至少 48px，图片做旧灰调处理，编号用「一、二、三」"
+        ],
+        "bad": [
+          {
+            "say": "日式简约风",
+            "why": "「日式」不是有效的风格指令，AI 大概率输出普通极简页面；要描述竖排点缀、低饱和、细字重、留白尺度这些具体特征"
+          }
+        ]
+      },
+      "related": [
+        "swiss-style",
+        "minimalism",
+        "whitespace"
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "终端 / CLI 美学",
+      "en": "Terminal / CLI Aesthetic",
+      "aliases": [
+        "终端风",
+        "命令行风格",
+        "CLI 风",
+        "TUI 风格",
+        "黑客终端风"
+      ],
+      "era": "长期 · 近年复古回潮",
+      "represents": [
+        "开发者工具官网",
+        "btop / TUI 应用"
+      ],
+      "features": [
+        "等宽字体",
+        "深底 + 荧光字（绿 / 琥珀）",
+        "ASCII 与框线字符边框",
+        "闪烁光标、扫描线点缀"
+      ],
+      "cssHint": "ui-monospace 字族、#0D1117 底 + #3FB950 字、1px 边框面板、$ 前缀与闪烁光标动画",
+      "summary": "把界面做成一台终端：等宽字、框线面板、命令行提示符。开发者受众里信任感极强，文档与工具站常用。",
+      "aiTalk": {
+        "good": [
+          "终端风界面：等宽字体、黑底 #0D1117 绿字 #3FB950、面板用 1px 边框模拟 TUI 窗口，文本行前缀 $ 或 >，光标做闪烁动画",
+          "Hero 区做成 CLI 演示窗口：标题栏三个圆点 + 命令行逐行输出安装命令（纯 CSS 动画即可）"
+        ],
+        "bad": [
+          {
+            "say": "科技感、黑客风",
+            "why": "AI 常输出蓝紫渐变 + 霓虹发光的「赛博」风，而不是真正的终端美学；要给足等宽字体、具体配色、框线元素等约束"
+          }
+        ]
+      },
+      "related": [
+        "y2k"
+      ]
+    },
+    {
+      "id": "voxel",
+      "name": "体素美学",
+      "en": "Voxel",
+      "aliases": [
+        "体素风",
+        "立方块风",
+        "Voxel Art"
+      ],
+      "era": "2010s–",
+      "represents": [
+        "Minecraft",
+        "Crossy Road"
+      ],
+      "features": [
+        "立方体块面拼组",
+        "阶梯状像素边缘",
+        "三面三明度的平涂着色",
+        "直角无抗锯齿"
+      ],
+      "cssHint": "方块用纯色平涂，顶面 / 侧面 / 暗面三档明度，直角 0 圆角，忌用渐变与模糊",
+      "summary": "3D 的像素化：用大小一致的立方块拼出世界。游戏感强、辨识度高，营销活动与游戏产品页的常客。",
+      "aiTalk": {
+        "good": [
+          "插画用体素风：立方体块面组合，每个方块三个面用同一色相的三档明度平涂（顶面最亮、侧面次之、背光面最暗），直角无圆角",
+          "图标区做成 Voxel 场景：角色与道具全部由小立方块拼成，配合等轴测视角"
+        ],
+        "bad": [
+          {
+            "say": "像素风",
+            "why": "像素风（Pixel Art）是 2D 平面点阵；体素是 3D 块面。混说会拿到 2D 像素图而非立体块面效果"
+          }
+        ]
+      },
+      "related": [
+        "3d-illustration"
+      ]
+    },
+    {
+      "id": "3d-illustration",
+      "name": "3D / 插画风格",
+      "en": "3D / Illustration",
+      "aliases": [
+        "3D 风",
+        "插画风",
+        "3D 图标",
+        "C4D 风格",
+        "三维插画"
+      ],
+      "era": "2019–",
+      "represents": [
+        "Notion 插画",
+        "各家官网头图与空态"
+      ],
+      "features": [
+        "3D 渲染素材（C4D / Blender 质感）",
+        "柔和渐变光照",
+        "插画替代照片与图标",
+        "圆润亲和的气质"
+      ],
+      "cssHint": "站内以图片 / SVG 素材为主；CSS 用柔和渐变底 + 大圆角 + 柔光阴影承托素材",
+      "summary": "用 3D 元素和插画替掉图标与照片：亲和、现代、有品牌记忆点。空态、引导页、营销头图的高频选择。",
+      "aiTalk": {
+        "good": [
+          "空态配 3D 插画素材（我会上传）：卡片用柔和天蓝渐变底 + 24px 圆角承托，插画风格与 Notion 类产品的圆润插画风一致",
+          "营销头图用 3D 渲染风格：磨砂玻璃质感球体 + 柔光，背景紫蓝渐变，文字压在左侧留白区"
+        ],
+        "bad": [
+          {
+            "say": "加点好看的图",
+            "why": "没有风格约束时 AI 会随机配图库照片或 emoji，与整体气质脱节；要指定插画流派（3D / 扁平插画 / 手绘）与使用位置"
+          }
+        ]
+      },
+      "related": [
+        "voxel",
+        "claymorphism"
+      ]
+    },
+    {
+      "id": "claymorphism",
+      "name": "粘土拟态",
+      "en": "Claymorphism",
+      "aliases": [
+        "粘土风",
+        "软萌立体风",
+        "充气风",
+        "Clay 风"
+      ],
+      "era": "2022–",
+      "represents": [
+        "3D 图标包",
+        "订阅按钮与儿童产品"
+      ],
+      "features": [
+        "大圆角 + 膨胀感",
+        "外投色影 + 内双层高光",
+        "像充气粘土的柔软体量",
+        "明快马卡龙配色"
+      ],
+      "cssHint": "border-radius 16~24px + box-shadow 三件套：外 0 10px 20px 色影、inset 0 6px 12px 亮部、inset 0 -6px 12px 暗部",
+      "summary": "新拟物的可爱版：把控件吹成软软的粘土，靠内高光和彩色外影撑起体量感。适合轻产品、儿童与营销场景。",
+      "aiTalk": {
+        "good": [
+          "粘土拟态按钮：#A78BFA 底、20px 圆角、外阴影 0 10px 20px rgba(167,139,250,.45) + inset 双层高光/暗部，做出充气粘土的膨胀感",
+          "图标卡片用 Claymorphism：马卡龙配色 + 奶油色内高光 + 同色系外投影，圆润无锐角"
+        ],
+        "bad": [
+          {
+            "say": "可爱一点的立体按钮",
+            "why": "AI 可能给出拟物、卡通描边或普通立体按钮；粘土拟态的核心是「内高光 + 同色外影 + 大圆角」三件套，要描述到位"
+          }
+        ]
+      },
+      "related": [
+        "neumorphism",
+        "3d-illustration"
+      ]
+    },
+    {
+      "id": "minimalism",
+      "name": "极简主义",
+      "en": "Minimalism",
+      "aliases": [
+        "极简风",
+        "简约设计",
+        "少即是多",
+        "Minimal Design"
+      ],
+      "era": "长期流行",
+      "represents": [
+        "Apple 官网",
+        "Notion"
+      ],
+      "features": [
+        "只保留必要元素",
+        "色彩克制（黑白 + 少量强调色）",
+        "充足留白",
+        "隐藏复杂度、单列聚焦"
+      ],
+      "cssHint": "做减法：元素数量、颜色数（≤3）、边框全部最小化；留白按 2 的幂放大（32/64/128px）",
+      "summary": "一种「做减法」的原则：删到不能再删。注意与瑞士风格的边界——瑞士是网格与字体系统，极简是减法原则，两者常一起用。",
+      "aiTalk": {
+        "good": [
+          "极简处理：这个页面只保留标题、一句话说明和一个主按钮，去掉所有边框和次要信息，区块留白至少 64px",
+          "导航极简化：只留 3 个入口，其余收进「更多」；配色只用黑白灰加一个强调色"
+        ],
+        "bad": [
+          {
+            "say": "简单点",
+            "why": "「简单」会被理解成交互简单或实现简单；极简是视觉与信息层面的减法，要明确指出删什么、留什么"
+          }
+        ]
+      },
+      "related": [
+        "swiss-style",
+        "japanese-editorial",
+        "whitespace"
+      ]
+    },
+    {
+      "id": "bento-grid",
+      "name": "Bento Grid",
+      "en": "Bento Grid",
+      "aliases": [
+        "便当盒布局",
+        "便当格",
+        "Bento 布局",
+        "拼贴网格"
+      ],
+      "era": "2023–",
+      "represents": [
+        "Apple 发布会官网",
+        "Vercel / Linear 官网"
+      ],
+      "features": [
+        "大小不一的圆角矩形拼贴",
+        "每格一个焦点信息",
+        "网格严丝合缝",
+        "常配图标 / 小样 / 大字数据"
+      ],
+      "cssHint": "display:grid + grid-template-areas 拼格子；格子圆角 16~24px、gap 12~16px、每格内容居中聚焦",
+      "summary": "像便当盒一样分格盛放特性：大格讲主打、小格放细节，一眼扫完产品全貌。AI 圈官网的顶流布局热词。",
+      "aiTalk": {
+        "good": [
+          "特性区用 Bento Grid：4 列网格、跨行跨列组合大小格子，每格一个特性配图标 + 短说明，格子圆角 20px、gap 16px",
+          "首屏下方做 Bento 布局：一大格放产品动图，四小格分别放「隐私 / 速度 / 价格 / 客户评价」"
+        ],
+        "bad": [
+          {
+            "say": "卡片网格布局",
+            "why": "普通 card grid 等大等距；Bento 的灵魂是「大小不一的组合节奏」。不说 Bento，AI 会输出均分三栏的普通卡片"
+          }
+        ]
+      },
+      "related": [
+        "minimalism",
+        "swiss-style"
+      ]
+    },
+    {
+      "id": "memphis",
+      "name": "孟菲斯",
+      "en": "Memphis",
+      "aliases": [
+        "孟菲斯风格",
+        "Memphis 风",
+        "几何涂鸦风",
+        "孟菲斯设计"
+      ],
+      "era": "1980s · 活动页常青回潮",
+      "represents": [
+        "Memphis Milano 设计集团",
+        "电商大促活动页"
+      ],
+      "features": [
+        "几何涂鸦（波浪线 / 圆点 / 三角）",
+        "高饱和撞色",
+        "图案散布与平铺",
+        "元素带俏皮旋转"
+      ],
+      "cssHint": "#FF5757 / #00C2FF / #FFD166 撞色 + 黑色几何图案散布，元素 rotate 3~5°，SVG 图案做背景平铺",
+      "summary": "反功能主义的快乐设计：波浪线、圆点、撞色贴纸散满画面。转化型活动页的气氛担当，日常产品页慎用。",
+      "aiTalk": {
+        "good": [
+          "活动头图用孟菲斯风：亮黄底 + 黑色波浪线、圆点、三角形贴纸散布，主色 #FF5757 与 #00C2FF 撞色，装饰元素带 3~5° 旋转",
+          "优惠券卡片做孟菲斯风：粗黑描边 + 几何图案边框 + 高饱和底色，按钮微微倾斜"
+        ],
+        "bad": [
+          {
+            "say": "活泼一点、年轻一点",
+            "why": "AI 会加几个 emoji 或浅色插画完事；孟菲斯有明确的几何图案语言与撞色系统，要点名并给出配色"
+          }
+        ]
+      },
+      "related": [
+        "acid-design",
+        "y2k"
+      ]
+    },
+    {
+      "id": "y2k",
+      "name": "Y2K / 千禧复古",
+      "en": "Y2K",
+      "aliases": [
+        "Y2K 风",
+        "千禧风",
+        "千禧复古",
+        "Y2K 美学",
+        "复古未来"
+      ],
+      "era": "1997–2005 · 2020s 复兴",
+      "represents": [
+        "iMac G3",
+        "复古未来主义海报"
+      ],
+      "features": [
+        "铬金属渐变光泽",
+        "半透明糖果色外壳",
+        "气泡字体与圆弧造型",
+        "乐观的复古科技元素"
+      ],
+      "cssHint": "银-蓝-紫多段 linear-gradient + background-clip:text 做金属字；半透明糖果色面板、大圆弧造型",
+      "summary": "千禧年前后对「未来」的想象：铬金属、糖果色、气泡造型。品牌联名与潮流营销页的复古老客气。",
+      "aiTalk": {
+        "good": [
+          "Y2K 风横幅：铬金属渐变文字（银-蓝-紫多段 linear-gradient + background-clip: text）、半透明糖果色气泡面板、整体圆弧造型",
+          "配色按 Y2K：亮银 + 冰蓝 + 淡紫 + 一点荧光橙，面板半透明带高光边"
+        ],
+        "bad": [
+          {
+            "say": "复古风",
+            "why": "复古可能是 80s 像素、90s 报刊、千禧科技等多种方向；要指出 Y2K 的铬金属与糖果色特征，别让 AI 自选年代"
+          }
+        ]
+      },
+      "related": [
+        "terminal",
+        "memphis"
+      ]
+    },
+    {
+      "id": "acid-design",
+      "name": "酸性设计",
+      "en": "Acid Graphics",
+      "aliases": [
+        "酸性风",
+        "Acid 风",
+        "酸性感",
+        "锐利酸性"
+      ],
+      "era": "2010s 末–",
+      "represents": [
+        "音乐节海报",
+        "潮牌视觉与实验性网页"
+      ],
+      "features": [
+        "高饱和荧光撞色",
+        "液态金属 / 铬质感字体",
+        "扭曲变形的图形与文字",
+        "危险条纹、噪点纹理"
+      ],
+      "cssHint": "#CCFF00 / #FF00E5 荧光撞色 + 金属渐变字 + SVG feTurbulence 扭曲；正文区保持高可读",
+      "summary": "刺激、锋利、带一点危险感：荧光色 + 液态铬 + 扭曲字。海报式营销页的风格武器，正文与表单区要主动降躁。",
+      "aiTalk": {
+        "good": [
+          "海报式 hero 用酸性设计：#CCFF00 荧光绿底、铬金属扭曲标题字、黑色危险条纹边框、噪点纹理叠加；正文区域保持白底黑字确保可读",
+          "标题字做酸性感：金属渐变填充 + 轻微 skew 与液化扭曲（SVG filter feTurbulence），配荧光描边"
+        ],
+        "bad": [
+          {
+            "say": "酷炫一点、带点赛博朋克",
+            "why": "赛博朋克偏霓虹夜景与 HUD 界面；酸性设计的核心是荧光撞色 + 液态扭曲。不约束的话 AI 极易跑成普通发光渐变落地页"
+          }
+        ]
+      },
+      "related": [
+        "memphis",
+        "y2k",
+        "neubrutalism"
+      ]
+    }
+  ],
+  "uiLibs": [
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui",
+      "aliases": [
+        "shadcn",
+        "shadcn-vue"
+      ],
+      "ecosystems": [
+        "React",
+        "Vue(社区)",
+        "Next.js"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "vue"
+        ],
+        "scene": [
+          "admin",
+          "saas"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、官网、SaaS",
+      "designLanguage": "现代、极简、无固定设计语言",
+      "tags": [
+        "热门",
+        "可定制",
+        "源码复制",
+        "Tailwind"
+      ],
+      "site": "https://ui.shadcn.com",
+      "summary": "源码分发而非 npm 依赖：组件代码直接生成进项目，想怎么改都没有黑盒。",
+      "note": "实为源码分发集合；Vue 生态走社区维护的 shadcn-vue。",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "用 shadcn/ui + Tailwind 搭登录页：先 npx shadcn@latest init 初始化，再 add button card input，组件源码直接生成到项目里",
+          "表格页用 shadcn/ui 的 DataTable 配 TanStack Table 做排序筛选，样式保持项目现有 Tailwind 令牌",
+          "弹窗用 shadcn/ui 的 Dialog（底层 Radix），焦点陷阱和 ESC 关闭行为不用自己写"
+        ],
+        "bad": [
+          {
+            "say": "npm install shadcn-ui",
+            "why": "它不是传统 npm 组件包，没有这种安装方式；正确说法是「用 shadcn CLI 把组件源码加进项目」"
+          },
+          {
+            "say": "把 shadcn 升级到最新版",
+            "why": "组件源码已在项目里，没有整包升级的概念；应该说「把某个组件重新拉取最新源码，再和本地版本比对差异」"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mui",
+      "name": "MUI",
+      "aliases": [
+        "Material UI",
+        "Material-UI"
+      ],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "freemium",
+      "scenario": "中后台、企业级",
+      "designLanguage": "Material Design",
+      "tags": [
+        "组件最全",
+        "付费模板",
+        "生态成熟"
+      ],
+      "site": "https://mui.com",
+      "summary": "React 生态最老牌的 Material 组件库，组件覆盖面与社区资料都是天花板。",
+      "note": "",
+      "styleRef": "material-design",
+      "aiTalk": {
+        "good": [
+          "后台用 MUI (Material UI)：DataGrid 做表格，sx 属性覆盖样式，主题用 createTheme 定制主色",
+          "表单用 MUI 的 TextField 配 react-hook-form，受控组件用 Controller 桥接"
+        ],
+        "bad": [
+          {
+            "say": "用 MUI 但不要 Material 风格",
+            "why": "MUI 与 Material 语言深度绑定，彻底换风格成本很高；想要自由风格应该选 shadcn 或无头库"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ant-design",
+      "name": "Ant Design",
+      "aliases": [
+        "AntD",
+        "antd"
+      ],
+      "ecosystems": [
+        "React",
+        "Vue",
+        "Angular(ng-zorro)"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "vue",
+          "angular"
+        ],
+        "scene": [
+          "admin",
+          "data"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、数据密集",
+      "designLanguage": "企业级、中式规范",
+      "tags": [
+        "热门",
+        "表格强",
+        "表单强",
+        "中文友好"
+      ],
+      "site": "https://ant.design",
+      "summary": "国内中后台的事实标准：表格、表单、大批量数据场景的成熟度最高。",
+      "note": "",
+      "styleRef": "swiss-style",
+      "aiTalk": {
+        "good": [
+          "中后台用 Ant Design 5：表格页直接说「ProTable 一套配齐筛选区 + 表格 + 分页」，主题用 ConfigProvider 的 token 定制",
+          "复杂表单用 antd Form：rules 校验 + Form.List 动态增减行，不要手写表单状态"
+        ],
+        "bad": [
+          {
+            "say": "用 Ant Design 写官网营销首页",
+            "why": "antd 的企业后台气质与营销页诉求不符，出稿会「后台味」很重；营销页更适合定制样式或纯 Tailwind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mantine",
+      "name": "Mantine",
+      "aliases": [],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "admin",
+          "saas"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、SaaS、工具",
+      "designLanguage": "现代、紧凑、暗色主题",
+      "tags": [
+        "组件最全",
+        "生态成熟"
+      ],
+      "site": "https://mantine.dev",
+      "summary": "组件与 hooks 数量都极多、自带完整主题方案，适合不想拼装第三方库的团队。",
+      "note": "",
+      "styleRef": "flat-design",
+      "aiTalk": {
+        "good": [
+          "用 Mantine 7 搭管理后台：AppShell 布局 + 重组件优先用官方包（@mantine/dates、@mantine/tiptap），不再引第三方",
+          "暗色主题走 CSS 变量与 data-mantine-color-scheme，不做运行时样式切换"
+        ],
+        "bad": [
+          {
+            "say": "Mantine 像 MUI 一样用 sx 属性覆盖样式",
+            "why": "Mantine 7 用 CSS Modules + CSS 变量，没有 sx prop；混着说 AI 会写出跑不起来的代码"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chakra-ui",
+      "name": "Chakra UI",
+      "aliases": [],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "admin",
+          "saas"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、官网、原型",
+      "designLanguage": "现代、柔和、高可访问",
+      "tags": [
+        "可访问性",
+        "轻量"
+      ],
+      "site": "https://chakra-ui.com",
+      "summary": "以 Props 控样式、以可访问性著称，原型与内部工具做起来顺手。",
+      "note": "",
+      "styleRef": "claymorphism",
+      "aiTalk": {
+        "good": [
+          "用 Chakra UI 3 搭原型：variant 控制按钮形态，colorPalette 一键换色，布局用 Stack/HStack",
+          "弹窗与抽屉用 Chakra 的 Dialog/Drawer 组件，焦点管理与 aria 属性开箱即得"
+        ],
+        "bad": [
+          {
+            "say": "Chakra 2 的写法直接用在 Chakra 3 项目",
+            "why": "v3 重构了组件 API（如 colorScheme 变 colorPalette），旧文档句式会让 AI 生成不兼容代码"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heroui",
+      "name": "HeroUI",
+      "aliases": [
+        "NextUI"
+      ],
+      "ecosystems": [
+        "React (Next.js 优先)"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "saas"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "现代 SaaS、官网、作品集",
+      "designLanguage": "极简、时尚、类 Vercel",
+      "tags": [
+        "热门",
+        "轻量",
+        "Tailwind"
+      ],
+      "site": "https://www.heroui.com",
+      "summary": "原 NextUI，2025 年更名 HeroUI：动效细腻、默认样式高颜值的 Tailwind 组件库。",
+      "note": "2025 年由 NextUI 更名 HeroUI（heroui.com）；旧教程里的 @nextui-org 包名已迁移为 @heroui。",
+      "styleRef": "glassmorphism",
+      "aiTalk": {
+        "good": [
+          "官网用 HeroUI + Tailwind：Hero 组件配 Navbar 做首屏，玻璃质感背景自己加，不再引其他 UI 库",
+          "注意包名：新版从 @heroui/react 安装，旧的 @nextui-org/react 已停更"
+        ],
+        "bad": [
+          {
+            "say": "npm install @nextui-org/react",
+            "why": "项目 2025 年已更名 HeroUI，旧包名不再更新；按旧名安装会拿到停更版本"
+          }
+        ]
+      }
+    },
+    {
+      "id": "element-plus",
+      "name": "Element Plus",
+      "aliases": [],
+      "ecosystems": [
+        "Vue 3"
+      ],
+      "cats": {
+        "eco": [
+          "vue"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、企业级",
+      "designLanguage": "简洁、商务",
+      "tags": [
+        "热门",
+        "中文友好",
+        "生态成熟"
+      ],
+      "site": "https://element-plus.org",
+      "summary": "Vue 3 中后台的默认答案之一，文档与社区资料对中文开发者极其友好。",
+      "note": "",
+      "styleRef": "flat-design",
+      "aiTalk": {
+        "good": [
+          "Vue 3 后台用 Element Plus：el-table + el-form + el-dialog 组合，表单校验走 el-form 的 rules",
+          "主题定制用 CSS 变量（--el-color-primary 一族），不要覆盖源码样式"
+        ],
+        "bad": [
+          {
+            "say": "Vue 3 项目安装 element-ui",
+            "why": "element-ui 是 Vue 2 维护期老库，Vue 3 必须用 element-plus；包名说错 AI 会装错"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vuetify",
+      "name": "Vuetify",
+      "aliases": [],
+      "ecosystems": [
+        "Vue 2 / Vue 3"
+      ],
+      "cats": {
+        "eco": [
+          "vue"
+        ],
+        "scene": [
+          "admin",
+          "saas"
+        ]
+      },
+      "pricing": "freemium",
+      "scenario": "中后台、移动适配",
+      "designLanguage": "Material Design",
+      "tags": [
+        "付费模板",
+        "生态成熟"
+      ],
+      "site": "https://vuetifyjs.com",
+      "summary": "Vue 生态的 Material 实现标杆，组件密度与规范性高，模板市场成熟。",
+      "note": "",
+      "styleRef": "material-design",
+      "aiTalk": {
+        "good": [
+          "用 Vuetify 3（Vue 3）：v-data-table 做数据列表，v-app/v-main 搭骨架，主题在 createVuetify 里配",
+          "栅格用 v-row/v-col 的 12 列体系，断点命名跟 Material（sm/md/lg/xl）"
+        ],
+        "bad": [
+          {
+            "say": "把 Vuetify 2 的用法用在 Vue 3 项目",
+            "why": "v2 与 v3 组件 API 差异大（多处组件重构），旧句式会生成不兼容代码"
+          }
+        ]
+      }
+    },
+    {
+      "id": "naive-ui",
+      "name": "Naive UI",
+      "aliases": [],
+      "ecosystems": [
+        "Vue 3"
+      ],
+      "cats": {
+        "eco": [
+          "vue"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、工具",
+      "designLanguage": "现代、明亮、轻快",
+      "tags": [
+        "中文友好",
+        "轻量"
+      ],
+      "site": "https://www.naiveui.com",
+      "summary": "TypeScript 全量编写的 Vue 3 组件库，主题定制粒度细，API 设计清爽。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "Vue 3 + TS 项目用 Naive UI：n-config-provider 包全局主题，n-data-table 复杂列用 TSX 写渲染函数",
+          "暗色模式把 darkTheme 传给主题配置，配 useOsTheme 跟随系统"
+        ],
+        "bad": [
+          {
+            "say": "Naive UI 的表单校验和 Element Plus 完全一样",
+            "why": "两者都基于 async-validator 但组件属性名有差异；混写两边示例会直接报错"
+          }
+        ]
+      }
+    },
+    {
+      "id": "prime",
+      "name": "PrimeVue / PrimeNG",
+      "aliases": [
+        "PrimeVue",
+        "PrimeNG",
+        "PrimeReact",
+        "PrimeFaces"
+      ],
+      "ecosystems": [
+        "Vue",
+        "Angular",
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "vue",
+          "angular",
+          "react"
+        ],
+        "scene": [
+          "data",
+          "admin"
+        ]
+      },
+      "pricing": "freemium",
+      "scenario": "数据密集、后台管理",
+      "designLanguage": "传统、商务",
+      "tags": [
+        "表格强",
+        "表单强",
+        "付费模板",
+        "多框架"
+      ],
+      "site": "https://www.primevue.org",
+      "summary": "一套设计语言跨 Vue / Angular / React 三框架，以重表格、重表单的复杂组件著称。",
+      "note": "按一条收录（决议 #4）：筛选生态时 React / Vue / Angular 各自命中。",
+      "styleRef": "flat-design",
+      "aiTalk": {
+        "good": [
+          "Vue 数据密集后台用 PrimeVue：DataTable 的懒加载 + 行编辑 + 列虚拟滚动一套配齐",
+          "Angular 项目对应用 PrimeNG，组件 API 与 PrimeVue 同源，用法可互相参考"
+        ],
+        "bad": [
+          {
+            "say": "npm install primeng 装到 Vue 项目",
+            "why": "PrimeNG 只服务 Angular；Vue 要装 primevue，React 是 primereact，包名装错直接不能用"
+          }
+        ]
+      }
+    },
+    {
+      "id": "radix-ui",
+      "name": "Radix UI",
+      "aliases": [],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "headless"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "设计系统基础设施",
+      "designLanguage": "无样式（无头）",
+      "tags": [
+        "无头",
+        "可访问性",
+        "热门"
+      ],
+      "site": "https://www.radix-ui.com",
+      "summary": "只管行为与可访问性、不带样式的无头组件，shadcn/ui 的底层引擎。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "用 Radix UI 的 Dialog/Popover 管交互行为，样式完全自己写，配 Tailwind 不带默认皮肤",
+          "下拉菜单用 Radix DropdownMenu：键盘导航、焦点陷阱、aria 属性开箱即得"
+        ],
+        "bad": [
+          {
+            "say": "用 Radix 做一个好看的按钮",
+            "why": "Radix 基本不提供成品视觉，连按钮都要自己包；要现成好看的组件应该用 shadcn 或全量组件库"
+          }
+        ]
+      }
+    },
+    {
+      "id": "base-ui",
+      "name": "Base UI",
+      "aliases": [],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "headless"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "设计系统基础设施",
+      "designLanguage": "无样式（无头）",
+      "tags": [
+        "无头"
+      ],
+      "site": "https://base-ui.com",
+      "summary": "MUI 团队与 Radix 作者联手的新一代无头库，新项目选型值得优先看。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "新 React 项目选无头库用 Base UI（@base-ui-components/react），Dialog/Menu/Tooltip 先行组件已够用",
+          "Base UI 用法与 Radix 相近但包名和部分 prop 不同，示例代码按 base-ui.com 官方文档写"
+        ],
+        "bad": [
+          {
+            "say": "Base UI 就是 MUI 的无样式模式",
+            "why": "Base UI 是独立包独立仓库，不是 @mui/base 的别名；训练数据早期多提 @mui/base，AI 容易给错包名"
+          }
+        ]
+      }
+    },
+    {
+      "id": "headless-ui",
+      "name": "Headless UI",
+      "aliases": [
+        "headlessui"
+      ],
+      "ecosystems": [
+        "React",
+        "Vue"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "vue",
+          "headless"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "设计系统基础设施",
+      "designLanguage": "无样式（无头）",
+      "tags": [
+        "无头",
+        "Tailwind"
+      ],
+      "site": "https://headlessui.com",
+      "summary": "Tailwind 官方出品的无头组件：组件少而精，与 Tailwind 天然契合。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "Tailwind 项目里用 Headless UI 的 Menu + Dialog，样式全部用 Tailwind class 写",
+          "可搜索下拉用 Headless UI 的 Combobox，普通选择用 Listbox"
+        ],
+        "bad": [
+          {
+            "say": "用 Headless UI 搭整个后台的组件体系",
+            "why": "它只有十来个无头组件，没有表格 / 图表 / 表单栅格；成体系的后台应选全量组件库"
+          }
+        ]
+      }
+    },
+    {
+      "id": "react-aria",
+      "name": "React Aria",
+      "aliases": [
+        "Adobe React Spectrum"
+      ],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "headless"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "企业级设计系统",
+      "designLanguage": "无样式（Hooks）",
+      "tags": [
+        "无头",
+        "可访问性",
+        "大厂出品"
+      ],
+      "site": "https://react-spectrum.adobe.com/react-aria",
+      "summary": "Adobe 出品的无头 Hooks 集：把交互行为、键盘、屏幕阅读器支持做成可组合函数。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "自研组件库用 React Aria 的 useButton/useDialog/useSelect 等 hooks 承担行为与无障碍，视觉自己实现",
+          "多语言项目用 I18nProvider + useLocale 处理 RTL 与文案方向"
+        ],
+        "bad": [
+          {
+            "say": "React Aria 是组件库，直接 import 它的 Button",
+            "why": "它是 hooks 与行为层，不含成品视觉组件；直接要组件应该用 React Spectrum 或其他库"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tailwind-css",
+      "name": "Tailwind CSS",
+      "aliases": [
+        "TW",
+        "tailwind"
+      ],
+      "ecosystems": [
+        "全框架（CSS 工具）"
+      ],
+      "cats": {
+        "eco": [
+          "all-framework",
+          "css-tool"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "全场景（样式层）",
+      "designLanguage": "原子化 CSS（无预设）",
+      "tags": [
+        "热门",
+        "生态成熟"
+      ],
+      "site": "https://tailwindcss.com",
+      "summary": "原子化 CSS 工具类方案：不是组件库，而是现代 UI 生态的公共样式层。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "项目样式用 Tailwind CSS 4：工具类直接写在标记上，主题令牌用 @theme 定义 CSS 变量",
+          "组件逻辑用 React/Vue，样式全走 Tailwind class，不再另写自定义 CSS 文件"
+        ],
+        "bad": [
+          {
+            "say": "用 Tailwind 写一个按钮组件",
+            "why": "Tailwind 只提供样式工具类，没有组件；应该说「用 Tailwind 的类组合出按钮样式」并把结构说清楚"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap",
+      "aliases": [],
+      "ecosystems": [
+        "全框架（CSS 工具）"
+      ],
+      "cats": {
+        "eco": [
+          "all-framework",
+          "css-tool"
+        ],
+        "scene": [
+          "saas",
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "官网、快速原型、传统后台",
+      "designLanguage": "经典、通用、响应式",
+      "tags": [
+        "经典老牌",
+        "多框架"
+      ],
+      "site": "https://getbootstrap.com",
+      "summary": "最经典的 HTML/CSS 框架：栅格 + 预设组件，贴上 class 即用，原型速度极快。",
+      "note": "",
+      "styleRef": "flat-design",
+      "aiTalk": {
+        "good": [
+          "快速原型用 Bootstrap 5：container/row/col 栅格 + btn/card/navbar 预设类，零构建直接引",
+          "Bootstrap 5 已不依赖 jQuery，JS 组件用 data-bs-* 属性或 import 方式启用"
+        ],
+        "bad": [
+          {
+            "say": "把 Bootstrap 4 的 class 写进 5 的项目",
+            "why": "v5 改名了一批类（如 .badge-* 变 .bg-*、移除 .form-row），旧类名会静默失效而不报错"
+          }
+        ]
+      }
+    },
+    {
+      "id": "daisyui",
+      "name": "daisyUI",
+      "aliases": [],
+      "ecosystems": [
+        "全框架（Tailwind 插件）"
+      ],
+      "cats": {
+        "eco": [
+          "all-framework",
+          "css-tool"
+        ],
+        "scene": [
+          "saas"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "官网、SaaS、快速开发",
+      "designLanguage": "语义化、美观、预设样式",
+      "tags": [
+        "Tailwind",
+        "轻量"
+      ],
+      "site": "https://daisyui.com",
+      "summary": "Tailwind 的语义化组件类插件：btn/card 一个类名出成品样式，补齐 TW 没有预设组件的短板。",
+      "note": "",
+      "styleRef": "claymorphism",
+      "aiTalk": {
+        "good": [
+          "Tailwind 项目加 daisyUI：btn btn-primary、card 这类语义类直接出成品样式，主题用 data-theme 切换",
+          "daisyUI 只补组件层，布局与微调仍用 Tailwind 工具类，两层配合不打架"
+        ],
+        "bad": [
+          {
+            "say": "daisyUI 单独用在没装 Tailwind 的项目",
+            "why": "它是 Tailwind 插件，脱离 Tailwind 无法工作；按独立 CSS 框架引 CDN 会配置错误"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tdesign",
+      "name": "TDesign",
+      "aliases": [
+        "腾讯 TDesign"
+      ],
+      "ecosystems": [
+        "React",
+        "Vue",
+        "小程序"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "vue"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、企业级",
+      "designLanguage": "腾讯设计规范",
+      "tags": [
+        "大厂出品",
+        "小程序",
+        "中文友好"
+      ],
+      "site": "https://tdesign.tencent.com",
+      "summary": "腾讯开源的企业级设计体系，React / Vue / 小程序多端实现齐全。",
+      "note": "",
+      "styleRef": "flat-design",
+      "aiTalk": {
+        "good": [
+          "小程序端用 TDesign 小程序组件库（t- 前缀），与 Web 端视觉统一",
+          "Vue 3 后台用 TDesign Vue Next：t-table + t-form，主题用 CSS 令牌覆盖"
+        ],
+        "bad": [
+          {
+            "say": "TDesign 和 Element Plus 组件名通用",
+            "why": "前缀不同（t- 与 el-），部分 API 命名也有差异；混用两家的示例会直接编译报错"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arco-design",
+      "name": "ArcoDesign",
+      "aliases": [
+        "字节 Arco",
+        "arco"
+      ],
+      "ecosystems": [
+        "React",
+        "Vue"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "vue"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "中后台、企业级",
+      "designLanguage": "字节设计规范",
+      "tags": [
+        "大厂出品",
+        "中文友好"
+      ],
+      "site": "https://arco.design",
+      "summary": "字节跳动开源的企业级设计系统，设计资源（图标 / 插画 / Sketch 件）齐全。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "React 中后台用 Arco Design：Table 支持虚拟滚动与树形展示，ConfigProvider 整体换主题",
+          "需要设计资源时用 Arco 官方图标库与 Figma/Sketch 资源，和组件视觉一一对应"
+        ],
+        "bad": [
+          {
+            "say": "Arco React 版的组件 API 照搬到 Vue 版",
+            "why": "@arco-design/web-react 与 web-vue 由不同团队维护，属性命名有差异；示例要分开写"
+          }
+        ]
+      }
+    }
+  ]
+}

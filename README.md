@@ -1,6 +1,6 @@
 # VibeGlossary · Standard Term（Fork）
 
-把技术黑话讲成人话。**466 条技术术语 / 10 大分类 / 74 个前端元素图鉴 / UI 风格与 UI 库图鉴 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
+把技术黑话讲成人话。**476 条技术术语（上游 466 + 原创扩展 10）/ 10 大分类 / 74 个前端元素图鉴 / 18 种 UI 风格 / 19 个 UI 组件库 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
 
 本仓库基于 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster) 二次开发（Fork），保留上游全部词条与图解，并做了面向「个人长期维护 + 给 AI Agent 直接消费」的改造。
 
@@ -13,16 +13,19 @@
 | 访问统计 | 自托管 `/feedback/stats`（需服务端进程） | 已移除，纯静态无后端依赖 |
 | 反馈表单 | 右下角悬浮按钮，POST `/feedback/` | 已移除（无服务端时形同死链） |
 | 作者个人外链 | 页脚 4 个 | 已清理 |
-| 机器可读接口 | 无 | `terms.json` / `llms.txt` / `llms-full.txt`（`node tools/export-agent.js`） |
+| 机器可读接口 | 无 | `terms.json` / `galleries.json` / `llms.txt` / `llms-full.txt`（`node tools/export-agent.js`）+ `node tools/lookup.js` 按需检索 + `skills/vibeglossary/SKILL.md` |
 | 品牌与署名守护 | 无 | `tools/smoke.js` 内置断言：不含作者外链、保留 `Shrbuz (2026)` 与 CC BY-SA 4.0 声明 |
 | 服务器部署脚本 | `deploy/` 目录 | 已删除 |
+| 视觉与扩展架构 | 固定主题、直接改词条 | 独立 `theme-vibe.css`（深靛蓝/靛青主题）、`vibe-ext.css`、`custom.terms.js`、`custom.overrides.js` 零冲突扩展层，上游词条零改动 |
+| 互动与协作 | 单句复制、仅词条收藏 | 全域分组搜索（`Ctrl/Cmd+K`）、分类组合筛选、三类收藏与 Prompt 组装台、风格/库并排对比（最多 3 项）、学习进度 JSON 导入导出、详情页快捷键（`[`/`]`/`f`/`m`） |
+| 发布目录 | 上传整个仓库 | Actions 装配干净 `_site/` 发布目录 + `robots.txt`，不暴露 `tools/` 等开发文件 |
 
 词条内容、图解动画、图鉴模块、路由与搜索保持上游实现不变，便于持续同步上游更新。
 
 ## 本地预览
 
 ```bash
-node tools/serve.js          # → http://localhost:8080
+node tools/serve.js          # → http://localhost:4173
 # 也可以直接双击 index.html（file:// 同样可用）
 ```
 
@@ -31,7 +34,15 @@ node tools/serve.js          # → http://localhost:8080
 ```bash
 node tools/validate.js        # 字段 / ID 唯一 / related 引用 / 文案规范
 node tools/smoke.js           # 运行时冒烟：搜索、路由、图鉴挂载、品牌与署名断言
-node tools/export-agent.js    # 重新生成 terms.json / llms.txt / llms-full.txt
+node tools/export-agent.js    # 重新生成 terms.json / galleries.json / llms.txt / llms-full.txt
+```
+
+给 AI Agent 或终端按需检索：
+
+```bash
+node tools/lookup.js "毛玻璃"                             # 跨模块搜索
+node tools/lookup.js --id shadcn-ui --json                # 精确获取单条完整 JSON
+node tools/lookup.js --prompt shadcn-ui,glassmorphism,modal # 组装可粘贴的 AI 上下文
 ```
 
 ## 目录结构
@@ -40,11 +51,13 @@ node tools/export-agent.js    # 重新生成 terms.json / llms.txt / llms-full.t
 VibeGlossary/
 ├── index.html                      # 唯一页面（hash 路由 #/t/<id>、#/c/<cat>、#/visuals ...）
 ├── assets/
-│   ├── css/                        # tokens / base / views / detail / visual-page / ui-extra / anims
+│   ├── css/                        # tokens / theme-vibe / base / views / detail / visual-page / ui-extra / anims / vibe-ext
 │   └── js/
 │       ├── site.js                 # ★ 站点品牌配置（名称、标语、仓库地址）
 │       ├── data/categories.js      # 10 个分类
-│       ├── data/terms.*.js         # 10 个词条文件（466 条，唯一内容源）
+│       ├── data/terms.*.js         # 上游 10 个词条文件（466 条，保持原样便于合并上游）
+│       ├── data/custom.terms.js    # ★ 本站原创扩展词条（10 条 Vibe Coding / AI 工程词条）
+│       ├── data/custom.overrides.js # ★ 上游词条非侵入式覆写补丁（追加 talk.good / aliases）
 │       ├── data/visual-elements.js # 前端元素图鉴数据
 │       ├── data/ui-styles.js|ui-libs.js  # UI 风格 / UI 库图鉴数据
 │       ├── visuals.js|anims.js     # 27 张 SVG 图解 / 20 个动画注册表
@@ -54,10 +67,13 @@ VibeGlossary/
 ├── tools/
 │   ├── validate.js                 # 数据校验（零依赖）
 │   ├── smoke.js                    # 运行时冒烟（零依赖，Node 内模拟 DOM）
-│   ├── export-agent.js             # 生成 terms.json / llms.txt / llms-full.txt
+│   ├── export-agent.js             # 生成 terms.json / galleries.json / llms.txt / llms-full.txt
+│   ├── lookup.js                   # 零依赖按需检索 CLI（供 Agent 与终端调用）
 │   └── serve.js                    # 本地预览
-├── .github/workflows/deploy.yml    # 校验 → 冒烟 → 导出检查 → Pages 部署
-├── terms.json / llms.txt / llms-full.txt   # 机器可读产物（由 export-agent.js 生成，需提交）
+├── skills/vibeglossary/SKILL.md    # 面向编程智能体的 Skill 模板
+├── robots.txt                      # 爬虫规则与 Agent 索引提示
+├── .github/workflows/deploy.yml    # 校验 → 冒烟 → 导出检查 → 装配 _site → Pages 部署
+├── terms.json / galleries.json / llms.txt / llms-full.txt   # 机器可读产物（由 export-agent.js 生成，需提交）
 ├── AGENTS.md                       # 给编程智能体的改稿约定
 ├── LICENSE                         # 代码 MIT
 ├── LICENSE-content                 # 内容 CC BY-SA 4.0（上游原件，勿删）

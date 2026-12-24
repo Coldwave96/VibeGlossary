@@ -1,18 +1,21 @@
 # VibeGlossary
 
-> 把技术黑话讲成人话。共 466 条技术术语，每条含一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的准确与含糊说法、常见误解。
+> 把技术黑话讲成人话。共 476 条技术术语、74 个前端元素、18 种 UI 风格、19 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
 
 ## 机器可读接口
 
+- `node tools/lookup.js <关键词>`：本地按需检索（推荐 Agent 优先调用，支持 `--id <id> --json` 与 `--prompt <id1,id2,...>`）
 - `terms.json`：全量结构化词条（推荐优先读取）
+- `galleries.json`：三大图鉴结构化数据（前端元素 / UI 风格 / UI 组件库，含 `cssHint` 与 `aiTalk`）
 - `llms-full.txt`：全量正文纯文本，适合直接放进上下文
 - `llms.txt`：本索引
 
 ## 给 AI Agent 的使用约定
 
-1. 回答或澄清技术需求前，先按下方索引定位 `id`，再读取 `terms.json` 中的对应条目。
-2. 向用户转述需求时，优先复用 `talk.good` 的句式（对象 + 约束 + 可验证结果），不要复述 `talk.bad`。
-3. 索引未收录的概念直接说明「本站未收录」，不要编造本站条目。
+1. 本地环境优先使用 `node tools/lookup.js` 精确检索，避免直接读取整份 `llms-full.txt` 消耗上下文。
+2. 回答或澄清技术需求前，先按下方索引定位 `id`，再读取 `terms.json` 或 `galleries.json` 中的对应条目。
+3. 向用户转述需求时，优先复用 `talk.good` / `aiTalk.good` 的句式（对象 + 约束 + 可验证结果），不要复述 `bad`。
+4. 索引未收录的概念直接说明「本站未收录」，不要编造本站条目。
 
 ## 分类
 
@@ -22,10 +25,10 @@
 - `backend` 后端（38 条）
 - `database` 数据库（34 条）
 - `network` 网络协议（35 条）
-- `git` Git 协作（32 条）
-- `engineering` 工程实践（36 条）
+- `git` Git 协作（33 条）
+- `engineering` 工程实践（37 条）
 - `architecture` 架构设计（34 条）
-- `ai` AI 与大模型（36 条）
+- `ai` AI 与大模型（44 条）
 
 ## 词条索引
 
@@ -409,6 +412,7 @@
 - `git-merge-strategy` 合并策略 / Merge Strategies —— 合分支三选一：merge 留合并点、squash 压成一个提交、rebase 线性化——看团队要什么历史。
 - `git-detached-head` 分离 HEAD / Detached HEAD —— HEAD 没指着任何分支、只指某个提交就是「分离头」：此时提交会成孤儿，记得先建分支。
 - `git-submodule` 子模块 / Git Submodules —— 在一个仓库里引用另一个仓库的特定版本：适合共享组件，但 clone 和更新要额外命令。
+- `git-worktree` Git 多工作树 / Git Worktree —— 让同一个 Git 仓库同时检出多个分支到不同目录、共享历史对象而不必反复切分支。
 
 ### 工程实践 / Engineering Practices
 
@@ -448,6 +452,7 @@
 - `documentation-as-code` 文档即代码 / Documentation as Code —— 文档和代码同库、同版本、同 review 流程：改代码时顺手改文档，不会过期。
 - `feature-flag` 功能开关 / Feature Flags —— 代码先上线、功能用开关控制：没写完也能合并、按用户按比例放量、随时一键关掉。
 - `observability` 可观测性 / Observability (Logs/Metrics/Traces) —— 出了事能不能「问出来」靠三支柱：日志看事件、指标看趋势、链路追踪串起一次请求。
+- `spec-driven-dev` 规约驱动开发 / Spec-Driven Development —— 先写清目标、接口契约与验收标准，再以此驱动人工或 AI 编码与验证的开发方式。
 
 ### 架构设计 / Architecture & Design
 
@@ -524,3 +529,160 @@
 - `model-quantization` 模型量化与部署 / Model Quantization —— 把模型权重从高精度压成低精度（如 Q4）：显存省一大半、推理变快，只损失一点点精度。
 - `rag-chunking` RAG 分块策略 / RAG Chunking & Retrieval —— 文档切块的大小和方式直接决定检索质量：块太小没上下文、太大噪音多，要按语义边界切。
 - `ai-safety-alignment` AI 对齐与安全 / AI Safety & Alignment —— 对齐是让模型行为符合人类意图和价值观：训练阶段调、使用阶段还要加防护和人工兜底。
+- `vibe-coding` 氛围编程 / Vibe Coding —— 用自然语言描述目标和约束，由 AI 编写并迭代代码、人负责验收的协作模式。
+- `context-engineering` 上下文工程 / Context Engineering —— 系统性地筛选、裁剪、组织输入给模型的信息，提升任务准确率的工程实践。
+- `agent-skills` 智能体技能包 / Agent Skills —— 把特定任务的流程说明、脚本与参考资料打包，供智能体按需加载复用的扩展单元。
+- `coding-agent` 编程智能体 / Coding Agent —— 能自主读写仓库文件、运行终端命令并依据报错循环修复的 AI 开发智能体。
+- `reasoning-model` 推理模型 / Reasoning Model —— 在给出最终答案前先进行多步内部思考与自我验证，擅长复杂推理的模型类型。
+- `tool-use-loop` 工具调用循环 / Tool-Use Loop —— 智能体反复执行思考、调用工具、观察结果并决定下一步，直到完成任务的运行闭环。
+- `subagent` 子智能体 / Subagent —— 由主智能体派发独立任务与隔离上下文、完成后仅回传摘要结果的辅助智能体。
+- `llms-txt` llms.txt 索引规范 / llms.txt —— 放在站点根目录、以精简 Markdown 向 AI 暴露内容索引与读取入口的约定文件。
+
+## 前端元素图鉴索引
+
+### 基础 / Basics（8 项）
+
+- `button` 按钮 / Button（别名：主要按钮 / 次要按钮 / 幽灵按钮）
+- `icon-button` 图标按钮 / Icon Button（别名：方形按钮 / 工具按钮）
+- `fab` 悬浮按钮 / Floating Action Button（别名：FAB / 浮动按钮 / 悬浮操作按钮）
+- `tag` 标签 / Tag / Chip（别名：Chip / 标签纸）
+- `badge` 徽标 / Badge（别名：红点 / 角标 / 计数徽标）
+- `avatar` 头像 / Avatar（别名：用户图 / 首字母头像）
+- `divider` 分割线 / Divider（别名：分隔线 / 区隔线）
+- `accordion` 折叠面板 / Accordion / Collapse（别名：手风琴 / 折叠）
+
+### 表单 / Forms（12 项）
+
+- `text-input` 文本输入框 / Text Input（别名：输入框 / 文本框）
+- `search-input` 搜索框 / Search Input（别名：搜索栏 / Search Bar / 检索框）
+- `textarea` 多行文本框 / Textarea（别名：文本域 / 留言框）
+- `select` 下拉选择 / Select（别名：下拉框 / 选择器）
+- `tag-input` 标签输入框 / Tag Input / Input Chips（别名：输入框chip / 输入框 Chip / Input Chip / 标签选择器 / 收件人输入框）
+- `checkbox` 复选框 / Checkbox（别名：多选框 / 勾选框）
+- `radio` 单选组 / Radio Group（别名：单选按钮 / Radio）
+- `switch` 开关 / Switch / Toggle（别名：切换开关 / Toggle）
+- `slider` 滑块 / Slider（别名：滑动条 / 拖动条）
+- `date-picker` 日期选择器 / Date Picker（别名：日历选择 / 日期控件）
+- `rate` 评分 / Rate / Rating（别名：星级评分 / 打星 / Rating）
+- `input-number` 数字输入框 / Input Number（别名：数字输入 / 步进器 / Stepper）
+
+### 导航 / Navigation（7 项）
+
+- `breadcrumb` 面包屑 / Breadcrumb（别名：层级路径 / 当前位置）
+- `navbar` 顶部导航栏 / Navbar（别名：顶栏 / 页头）
+- `sidebar` 侧边导航 / Sidebar（别名：侧栏菜单 / 侧边栏）
+- `tabs` 标签页 / Tabs（别名：页签 / 选项卡）
+- `pagination` 分页 / Pagination（别名：页码 / 翻页器）
+- `steps` 步骤条 / Steps（别名：流程步骤 / 向导步骤）
+- `tab-bar` 底部标签栏 / Tab Bar（别名：底部导航 / Bottom Navigation / 底部选项卡）
+
+### 数据展示 / Data Display（9 项）
+
+- `card` 卡片 / Card（别名：内容卡 / 面板）
+- `table` 表格 / Table（别名：数据表格 / 列表格）
+- `list` 列表 / List / List Item（别名：列表项 / 条目）
+- `progress` 进度条 / Progress（别名：进度环 / 加载进度）
+- `timeline` 时间线 / Timeline（别名：时间轴 / 活动记录）
+- `tree` 树形控件 / Tree View（别名：目录树 / 层级树）
+- `statistic` 数值统计 / Statistic（别名：指标卡 / KPI 数字）
+- `masonry` 瀑布流 / Masonry / Waterfall（别名：瀑布流布局 / 卡片流）
+- `social-proof` 社会证明 / Social Proof（别名：用户评价 / 口碑区 / 信任背书）
+
+### 反馈 / Feedback（9 项）
+
+- `alert` 提示条 / Alert / Banner（别名：警告条 / 信息条）
+- `toast` 轻提示 / Toast（别名：Snackbar / 浮出提示）
+- `loading` 加载动画 / Loading / Spinner（别名：转圈 / 加载中）
+- `skeleton` 骨架屏 / Skeleton Screen（别名：占位加载 / 灰块）
+- `empty` 空状态 / Empty State（别名：无数据 / 空页面）
+- `tooltip` 文字提示 / Tooltip（别名：悬浮提示 / 气泡提示）
+- `popover` 气泡卡片 / Popover（别名：弹出卡片 / 气泡卡 / 浮层卡）
+- `notification` 通知提醒 / Notification（别名：通知横幅 / 消息通知）
+- `result` 结果页 / Result Page（别名：成功页 / 失败页 / 404 页面）
+
+### 浮层 / Overlays（9 项）
+
+- `overlay` 遮罩层 / Overlay / Scrim（别名：蒙层 / 遮罩 / 幕布）
+- `modal` 模态框 / Modal / Dialog（别名：弹窗 / 对话框）
+- `confirm-dialog` 确认框 / Confirm Dialog（别名：二次确认 / 确认弹窗）
+- `drawer` 抽屉 / Drawer（别名：侧滑面板 / 滑出层）
+- `dropdown-menu` 下拉菜单 / Dropdown Menu（别名：下拉列表 / 操作菜单）
+- `carousel` 轮播 / Carousel（别名：走马灯 / 幻灯片）
+- `marquee` 跑马灯 / Marquee（别名：滚动字幕 / 无缝滚动 / 滚动公告）
+- `bottom-sheet` 底部动作面板 / Bottom Sheet / Action Sheet（别名：底部弹层 / 动作面板 / 半屏弹窗）
+- `command-palette` 命令面板 / Command Palette（别名：快捷指令面板 / Spotlight / 全局搜索 / ⌘K）
+
+### 媒体 / Media（5 项）
+
+- `image` 图片 / Image / Figure（别名：图片占位 / 配图）
+- `icons` 图标 / Icons（别名：图标库 / 线性图标）
+- `video` 视频播放器 / Video Player（别名：播放器 / 视频占位）
+- `upload` 文件上传 / Upload（别名：拖拽上传 / 附件上传）
+- `favicon` 网站图标 / Favicon（别名：站点图标 / 标签页图标 / 收藏夹图标）
+
+### 布局 / Layout（5 项）
+
+- `flexbox` 弹性布局 / Flexbox（别名：弹性盒 / flex / 伸缩布局）
+- `grid` 网格布局 / Grid Layout（别名：网格 / 栅格 / grid）
+- `whitespace` 留白 / Whitespace（别名：负空间 / 间距 / 呼吸感）
+- `responsive` 响应式 / Responsive（别名：自适应 / 响应式布局 / 多端适配）
+- `sticky` 吸顶与固定定位 / Sticky / Fixed（别名：吸顶 / 固定定位 / 粘性定位）
+
+### 视觉技法 / Visual Effects（6 项）
+
+- `gradient` 渐变 / Gradient（别名：线性渐变 / 径向渐变 / 锥形渐变 / 渐变色 / 渐变文字）
+- `gradient-overlay` 渐变遮罩 / Gradient Overlay（别名：压字渐变 / 蒙版 / 暗角 / 边缘羽化）
+- `glassmorphism` 毛玻璃 / Glassmorphism（别名：磨砂玻璃 / 玻璃拟态 / frosted glass）
+- `opacity` 透明度 / Opacity（别名：不透明度 / 半透明 / alpha / rgba）
+- `accent-color` 强调色 / Accent Color（别名：主题色 / 主色 / 品牌色）
+- `dark-mode` 暗色模式 / Dark Mode（别名：深色模式 / 夜间模式 / 暗黑模式）
+
+### 动效 / Motion（4 项）
+
+- `hover-effect` 悬停效果 / Hover Effect（别名：悬停态 / hover 态 / 悬浮效果）
+- `transition` 过渡 / Transition（别名：过渡动画 / 缓动 / 补间）
+- `entrance-animation` 入场动画 / Entrance Animation（别名：进场动画 / 浮现动画 / 入场动效）
+- `pulse-animation` 脉冲动画 / Pulse Animation（别名：呼吸灯 / 呼吸点 / 脉冲点）
+
+## UI 风格图鉴索引
+
+- `skeuomorphism` 拟物化 / Skeuomorphism —— 把屏幕控件画成现实物件的模样：按钮像按键、记事本像皮面本。信息直觉好，但视觉噪音大，后被扁平化取代。
+- `flat-design` 扁平化 / Flat Design —— 把拟物的「皮」全部剥掉，只留颜色、形状和排版。至今仍是界面设计的基本盘，也是多数风格的基底。
+- `material-design` Material Design / Material Design —— Google 的开源设计规范：用「海拔」组织层级，用规范约束交互与动效。企业后台与 Android 生态的通用语言。
+- `liquid-glass` Liquid Glass / Liquid Glass —— 苹果 2025 年发布的设计语言：玻璃从「磨砂面板」变成「透镜」，能折射、有流动感。注意与玻璃拟态区分——更透明、高光更强。
+- `neumorphism` 新拟物化 / Neumorphism —— 拟物与扁平的折中实验：不画材质，只靠同色双影表现「凸与凹」。观感细腻但对比度低，可用性差，适合局部点缀。
+- `glassmorphism` 玻璃拟态 / Glassmorphism —— 让面板像磨砂玻璃：透出背景、模糊细节、边缘描一圈高光。需要彩色 / 渐变背景衬托，纯白背景下没有效果。
+- `neubrutalism` 新粗野主义 / Neubrutalism —— 用最直接的元素说话：黑描边、实心阴影、撞色，拒绝精致圆滑。个性强烈，适合品牌营销页与创作者站点。
+- `swiss-style` 瑞士国际主义 / Swiss / International Typographic Style —— 网格、字体、留白三件套：信息本身即装饰。技术官网与开发者产品的默认审美，也与本站气质同源。
+- `japanese-editorial` 日系编辑美学 / Japanese Editorial —— 像排一本安静的书：字小而轻、留白慷慨、偶尔一条竖排短句。适合作品集、品牌故事与内容型站点。
+- `terminal` 终端 / CLI 美学 / Terminal / CLI Aesthetic —— 把界面做成一台终端：等宽字、框线面板、命令行提示符。开发者受众里信任感极强，文档与工具站常用。
+- `voxel` 体素美学 / Voxel —— 3D 的像素化：用大小一致的立方块拼出世界。游戏感强、辨识度高，营销活动与游戏产品页的常客。
+- `3d-illustration` 3D / 插画风格 / 3D / Illustration —— 用 3D 元素和插画替掉图标与照片：亲和、现代、有品牌记忆点。空态、引导页、营销头图的高频选择。
+- `claymorphism` 粘土拟态 / Claymorphism —— 新拟物的可爱版：把控件吹成软软的粘土，靠内高光和彩色外影撑起体量感。适合轻产品、儿童与营销场景。
+- `minimalism` 极简主义 / Minimalism —— 一种「做减法」的原则：删到不能再删。注意与瑞士风格的边界——瑞士是网格与字体系统，极简是减法原则，两者常一起用。
+- `bento-grid` Bento Grid / Bento Grid —— 像便当盒一样分格盛放特性：大格讲主打、小格放细节，一眼扫完产品全貌。AI 圈官网的顶流布局热词。
+- `memphis` 孟菲斯 / Memphis —— 反功能主义的快乐设计：波浪线、圆点、撞色贴纸散满画面。转化型活动页的气氛担当，日常产品页慎用。
+- `y2k` Y2K / 千禧复古 / Y2K —— 千禧年前后对「未来」的想象：铬金属、糖果色、气泡造型。品牌联名与潮流营销页的复古老客气。
+- `acid-design` 酸性设计 / Acid Graphics —— 刺激、锋利、带一点危险感：荧光色 + 液态铬 + 扭曲字。海报式营销页的风格武器，正文与表单区要主动降躁。
+
+## UI 库图鉴索引
+
+- `shadcn-ui` shadcn/ui（React / Vue(社区) / Next.js）—— 源码分发而非 npm 依赖：组件代码直接生成进项目，想怎么改都没有黑盒。
+- `mui` MUI（React）—— React 生态最老牌的 Material 组件库，组件覆盖面与社区资料都是天花板。
+- `ant-design` Ant Design（React / Vue / Angular(ng-zorro)）—— 国内中后台的事实标准：表格、表单、大批量数据场景的成熟度最高。
+- `mantine` Mantine（React）—— 组件与 hooks 数量都极多、自带完整主题方案，适合不想拼装第三方库的团队。
+- `chakra-ui` Chakra UI（React）—— 以 Props 控样式、以可访问性著称，原型与内部工具做起来顺手。
+- `heroui` HeroUI（React (Next.js 优先)）—— 原 NextUI，2025 年更名 HeroUI：动效细腻、默认样式高颜值的 Tailwind 组件库。
+- `element-plus` Element Plus（Vue 3）—— Vue 3 中后台的默认答案之一，文档与社区资料对中文开发者极其友好。
+- `vuetify` Vuetify（Vue 2 / Vue 3）—— Vue 生态的 Material 实现标杆，组件密度与规范性高，模板市场成熟。
+- `naive-ui` Naive UI（Vue 3）—— TypeScript 全量编写的 Vue 3 组件库，主题定制粒度细，API 设计清爽。
+- `prime` PrimeVue / PrimeNG（Vue / Angular / React）—— 一套设计语言跨 Vue / Angular / React 三框架，以重表格、重表单的复杂组件著称。
+- `radix-ui` Radix UI（React）—— 只管行为与可访问性、不带样式的无头组件，shadcn/ui 的底层引擎。
+- `base-ui` Base UI（React）—— MUI 团队与 Radix 作者联手的新一代无头库，新项目选型值得优先看。
+- `headless-ui` Headless UI（React / Vue）—— Tailwind 官方出品的无头组件：组件少而精，与 Tailwind 天然契合。
+- `react-aria` React Aria（React）—— Adobe 出品的无头 Hooks 集：把交互行为、键盘、屏幕阅读器支持做成可组合函数。
+- `tailwind-css` Tailwind CSS（全框架（CSS 工具））—— 原子化 CSS 工具类方案：不是组件库，而是现代 UI 生态的公共样式层。
+- `bootstrap` Bootstrap（全框架（CSS 工具））—— 最经典的 HTML/CSS 框架：栅格 + 预设组件，贴上 class 即用，原型速度极快。
+- `daisyui` daisyUI（全框架（Tailwind 插件））—— Tailwind 的语义化组件类插件：btn/card 一个类名出成品样式，补齐 TW 没有预设组件的短板。
+- `tdesign` TDesign（React / Vue / 小程序）—— 腾讯开源的企业级设计体系，React / Vue / 小程序多端实现齐全。
+- `arco-design` ArcoDesign（React / Vue）—— 字节跳动开源的企业级设计系统，设计资源（图标 / 插画 / Sketch 件）齐全。

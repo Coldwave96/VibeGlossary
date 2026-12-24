@@ -12,6 +12,62 @@
 
   var LEVEL_ORDER = { core: 0, common: 1, advanced: 2 };
 
+  function syncSidebar() {
+    if (W.STD_APP && typeof W.STD_APP.refreshSidebar === 'function') {
+      W.STD_APP.refreshSidebar();
+    }
+  }
+
+  function formatTermPrompt(t) {
+    var lines = ['### ' + t.zh + ' (' + t.en + ')'];
+    if (t.summary) lines.push('- 定义：' + t.summary);
+    var goods = (t.talk && t.talk.good) || [];
+    if (goods.length) {
+      lines.push('- 推荐约束/表达：');
+      goods.forEach(function (g) { lines.push('  - ' + g); });
+    }
+    return lines.join('\n');
+  }
+
+  function formatStylePrompt(s) {
+    var lines = ['### UI 风格：' + s.name + ' (' + s.en + ')'];
+    if (s.summary) lines.push('- 简介：' + s.summary);
+    if (s.features && s.features.length) lines.push('- 特征：' + s.features.join('；'));
+    if (s.cssHint) lines.push('- CSS 要点：' + s.cssHint);
+    var goods = (s.aiTalk && s.aiTalk.good) || [];
+    if (goods.length) {
+      lines.push('- 推荐指令：');
+      goods.forEach(function (g) { lines.push('  - ' + g); });
+    }
+    return lines.join('\n');
+  }
+
+  function formatLibPrompt(l) {
+    var lines = ['### UI 组件库：' + l.name];
+    if (l.designLanguage) lines.push('- 设计语言：' + l.designLanguage);
+    if (l.ecosystems && l.ecosystems.length) lines.push('- 生态：' + l.ecosystems.join('、'));
+    if (l.scenario) lines.push('- 适用场景：' + l.scenario);
+    var goods = (l.aiTalk && l.aiTalk.good) || [];
+    if (goods.length) {
+      lines.push('- 推荐指令：');
+      goods.forEach(function (g) { lines.push('  - ' + g); });
+    }
+    return lines.join('\n');
+  }
+
+  function bindCopyHandler(root) {
+    if (!root.dataset.copyBound) {
+      root.dataset.copyBound = '1';
+      root.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy]');
+        if (!btn) return;
+        W.STD_UTIL.copyText(btn.getAttribute('data-copy')).then(function (ok) {
+          W.STD_UTIL.toast(ok ? '已复制，去粘贴给 AI 吧' : '复制失败，请手动选择文本');
+        });
+      });
+    }
+  }
+
   /* 分类小图标（几何描边，统一 20px） */
   var CAT_ICONS = {
     basics: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
@@ -190,36 +246,118 @@
         '</a>';
     }
 
+    var TAG_COLLAPSE_LIMIT = 10;
+    var hasExtraTags = tags.length > TAG_COLLAPSE_LIMIT;
+
+    html +=
+      '<div class="cat-filter-panel">' +
+        '<div class="cat-filter-row">' +
+          '<span class="cat-filter-label">重要度</span>' +
+          '<div class="cat-filter-chips" role="group" aria-label="按重要度筛选">' +
+            '<button type="button" class="tag-chip level-filter is-active" data-level="">全部</button>' +
+            '<button type="button" class="tag-chip level-filter" data-level="core">核心</button>' +
+            '<button type="button" class="tag-chip level-filter" data-level="common">常用</button>' +
+            '<button type="button" class="tag-chip level-filter" data-level="advanced">进阶</button>' +
+          '</div>' +
+          '<span class="cat-filter-count" data-cat-count>当前显示 ' + terms.length + ' / ' + terms.length + ' 条</span>' +
+        '</div>' +
+        '<div class="cat-filter-row">' +
+          '<span class="cat-filter-label">进度</span>' +
+          '<div class="cat-filter-chips" role="group" aria-label="按掌握状态筛选">' +
+            '<button type="button" class="tag-chip status-filter is-active" data-status="">全部</button>' +
+            '<button type="button" class="tag-chip status-filter" data-status="unlearned">未掌握</button>' +
+            '<button type="button" class="tag-chip status-filter" data-status="learned">已掌握</button>' +
+          '</div>' +
+        '</div>';
+
     if (tags.length > 1) {
-      html += '<div class="cat-tags" role="group" aria-label="按标签筛选">' +
-        '<button type="button" class="tag-chip tag-filter is-active" data-tag="">全部</button>' +
-        tags.map(function (tag) {
-          return '<button type="button" class="tag-chip tag-filter" data-tag="' + esc(tag) + '">' + esc(tag) + '</button>';
-        }).join('') +
-      '</div>';
+      html +=
+        '<div class="cat-filter-row cat-filter-row--tags">' +
+          '<span class="cat-filter-label">标签</span>' +
+          '<div class="cat-tags' + (hasExtraTags ? ' is-collapsed' : '') + '" role="group" aria-label="按标签筛选">' +
+            '<button type="button" class="tag-chip tag-filter is-active" data-tag="">全部</button>' +
+            tags.map(function (tag, idx) {
+              var extra = hasExtraTags && idx >= TAG_COLLAPSE_LIMIT ? ' tag-extra' : '';
+              return '<button type="button" class="tag-chip tag-filter' + extra + '" data-tag="' + esc(tag) + '">' + esc(tag) + '</button>';
+            }).join('') +
+            (hasExtraTags
+              ? '<button type="button" class="tag-chip cat-tags-toggle" data-tags-toggle="0">展开全部标签 (+' + (tags.length - TAG_COLLAPSE_LIMIT) + ')</button>'
+              : '') +
+          '</div>' +
+        '</div>';
     }
+
+    html += '</div>';
 
     html += '<div class="term-grid" id="catTermGrid">' +
       terms.map(function (t) { return C.termCard(t); }).join('') +
     '</div>';
 
-    var mount = null;
-    if (tags.length > 1) {
-      mount = function (root) {
-        var grid = root.querySelector('#catTermGrid');
-        root.querySelectorAll('.tag-filter').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            root.querySelectorAll('.tag-filter').forEach(function (b) { b.classList.remove('is-active'); });
-            btn.classList.add('is-active');
-            var tag = btn.getAttribute('data-tag');
-            var shown = !tag ? terms : terms.filter(function (t) { return (t.tags || []).indexOf(tag) !== -1; });
-            grid.innerHTML = shown.length
-              ? shown.map(function (t) { return C.termCard(t); }).join('')
-              : '<div class="empty-state" style="grid-column:1/-1"><h3>该标签下暂无词条</h3></div>';
-          });
+    var mount = function (root) {
+      var panel = root.querySelector('.cat-filter-panel');
+      var grid = root.querySelector('#catTermGrid');
+      var countEl = root.querySelector('[data-cat-count]');
+      if (!panel || !grid) return;
+
+      var state = { level: '', status: '', tag: '' };
+
+      function applyFilters() {
+        var shown = terms.filter(function (t) {
+          if (state.level && t.level !== state.level) return false;
+          if (state.status === 'learned' && !STORE.isLearned(t.id)) return false;
+          if (state.status === 'unlearned' && STORE.isLearned(t.id)) return false;
+          if (state.tag && (t.tags || []).indexOf(state.tag) === -1) return false;
+          return true;
         });
-      };
-    }
+        grid.innerHTML = shown.length
+          ? shown.map(function (t) { return C.termCard(t); }).join('')
+          : '<div class="empty-state" style="grid-column:1/-1"><h3>没有符合当前筛选条件的词条</h3><p>试试切换重要度、进度或标签。</p></div>';
+        if (countEl) countEl.textContent = '当前显示 ' + shown.length + ' / ' + terms.length + ' 条';
+      }
+
+      function onPanelClick(e) {
+        var toggleBtn = e.target.closest('.cat-tags-toggle');
+        if (toggleBtn) {
+          var tagsWrap = panel.querySelector('.cat-tags');
+          if (tagsWrap) {
+            var expanded = toggleBtn.getAttribute('data-tags-toggle') === '1';
+            var nextExpanded = !expanded;
+            tagsWrap.classList.toggle('is-collapsed', !nextExpanded);
+            toggleBtn.setAttribute('data-tags-toggle', nextExpanded ? '1' : '0');
+            toggleBtn.textContent = nextExpanded
+              ? '收起标签'
+              : '展开全部标签 (+' + (tags.length - TAG_COLLAPSE_LIMIT) + ')';
+          }
+          return;
+        }
+        var levelBtn = e.target.closest('.level-filter');
+        if (levelBtn) {
+          panel.querySelectorAll('.level-filter').forEach(function (b) { b.classList.remove('is-active'); });
+          levelBtn.classList.add('is-active');
+          state.level = levelBtn.getAttribute('data-level') || '';
+          applyFilters();
+          return;
+        }
+        var statusBtn = e.target.closest('.status-filter');
+        if (statusBtn) {
+          panel.querySelectorAll('.status-filter').forEach(function (b) { b.classList.remove('is-active'); });
+          statusBtn.classList.add('is-active');
+          state.status = statusBtn.getAttribute('data-status') || '';
+          applyFilters();
+          return;
+        }
+        var tagBtn = e.target.closest('.tag-filter');
+        if (tagBtn) {
+          panel.querySelectorAll('.tag-filter').forEach(function (b) { b.classList.remove('is-active'); });
+          tagBtn.classList.add('is-active');
+          state.tag = tagBtn.getAttribute('data-tag') || '';
+          applyFilters();
+        }
+      }
+
+      panel.addEventListener('click', onPanelClick);
+      return function () { panel.removeEventListener('click', onPanelClick); };
+    };
 
     return { title: cat.name + ' · ' + SITE.short, html: html, mount: mount };
   }
@@ -277,6 +415,9 @@
             ICONS.star + '<span>' + (STORE.isFav(id) ? '已收藏' : '收藏') + '</span></button>' +
           '<button type="button" class="btn btn-small act-learned" aria-pressed="' + STORE.isLearned(id) + '">' +
             ICONS.check + '<span>' + (STORE.isLearned(id) ? '已掌握' : '标记掌握') + '</span></button>' +
+          '<button type="button" class="btn btn-small act-copy-ai" data-copy="' + esc(formatTermPrompt(t)) + '">' +
+            ICONS.copy + '<span>复制给 AI</span></button>' +
+          '<span class="kbd-hints">快捷键：<kbd>[</kbd><kbd>]</kbd> 翻页 · <kbd>f</kbd> 收藏 · <kbd>m</kbd> 掌握</span>' +
         '</div>' +
       '</header>' +
 
@@ -346,16 +487,7 @@
       STORE.pushRecent(id);
 
       /* 复制按钮：容器持久存在，只绑定一次，避免监听器叠加 */
-      if (!root.dataset.copyBound) {
-        root.dataset.copyBound = '1';
-        root.addEventListener('click', function (e) {
-          var btn = e.target.closest('[data-copy]');
-          if (!btn) return;
-          W.STD_UTIL.copyText(btn.getAttribute('data-copy')).then(function (ok) {
-            W.STD_UTIL.toast(ok ? '已复制，去粘贴给 AI 吧' : '复制失败，请手动选择文本');
-          });
-        });
-      }
+      bindCopyHandler(root);
 
       /* 收藏 / 掌握 */
       var favBtn = root.querySelector('.act-fav');
@@ -363,6 +495,7 @@
         var on = STORE.toggleFav(id);
         favBtn.setAttribute('aria-pressed', String(on));
         favBtn.querySelector('span').textContent = on ? '已收藏' : '收藏';
+        syncSidebar();
         W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
       });
       var learnBtn = root.querySelector('.act-learned');
@@ -370,10 +503,36 @@
         var on = STORE.toggleLearned(id);
         learnBtn.setAttribute('aria-pressed', String(on));
         learnBtn.querySelector('span').textContent = on ? '已掌握' : '标记掌握';
+        syncSidebar();
         W.STD_UTIL.toast(on ? '很棒，进度已更新' : '已移出掌握清单');
       });
 
       C.mountMedia(root);
+
+      /* 详情页快捷键：[ / ] 翻页 · f 收藏 · m 标记掌握 */
+      function onTermKey(e) {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
+        var k = String(e.key || '');
+        if (k === '[' && nb.prev) {
+          e.preventDefault();
+          W.location.hash = '#/t/' + encodeURIComponent(nb.prev.id);
+        } else if (k === ']' && nb.next) {
+          e.preventDefault();
+          W.location.hash = '#/t/' + encodeURIComponent(nb.next.id);
+        } else if (k.toLowerCase() === 'f' && favBtn) {
+          e.preventDefault();
+          favBtn.click();
+        } else if (k.toLowerCase() === 'm' && learnBtn) {
+          e.preventDefault();
+          learnBtn.click();
+        }
+      }
+      document.addEventListener('keydown', onTermKey);
+      return function () {
+        document.removeEventListener('keydown', onTermKey);
+      };
     };
 
     return { title: t.zh + ' ' + t.en + ' · ' + SITE.short, html: html, mount: mount };
@@ -463,8 +622,16 @@
 
   function renderFavs() {
     var D = W.STD_DATA;
-    var ids = STORE.getFavs().filter(function (id) { return D.termMap.has(id); });
-    var terms = ids.map(function (id) { return D.termMap.get(id); });
+    var termIds = STORE.getFavs().filter(function (id) { return D.termMap.has(id); });
+    var terms = termIds.map(function (id) { return D.termMap.get(id); });
+
+    var styleIds = STORE.getFavStyles ? STORE.getFavStyles() : [];
+    var styles = styleIds.map(function (id) { return styleById(id); }).filter(Boolean);
+
+    var libIds = STORE.getFavLibs ? STORE.getFavLibs() : [];
+    var libs = libIds.map(function (id) { return libById(id); }).filter(Boolean);
+
+    var totalCount = terms.length + styles.length + libs.length;
 
     var html =
       '<nav class="breadcrumb" aria-label="面包屑">' +
@@ -472,45 +639,253 @@
       '</nav>' +
       '<header class="page-head">' +
         '<h1 class="page-title">我的收藏</h1>' +
-        '<p class="page-sub">' + (terms.length
-          ? '共收藏 ' + terms.length + ' 个词条，点击卡片查看详情，右上角叉号可移除。'
+        '<p class="page-sub">' + (totalCount
+          ? '共收藏 ' + totalCount + ' 项（' + terms.length + ' 词条 / ' + styles.length + ' 风格 / ' + libs.length + ' 组件库），可勾选组装为 AI 需求上下文一键复制。'
           : '') + '</p>' +
       '</header>';
 
-    if (!terms.length) {
+    var backupBarHtml =
+      '<div class="fav-backup-bar">' +
+        '<div class="fav-prompt-meta">' +
+          '<strong>学习进度与收藏备份</strong>' +
+          '<span>纯静态站点数据保存在当前浏览器，导出 JSON 可跨设备迁移或备份。</span>' +
+        '</div>' +
+        '<div class="fav-backup-actions">' +
+          '<button type="button" class="btn btn-small" id="storeExportBtn">导出学习与收藏 JSON</button>' +
+          '<button type="button" class="btn btn-small" id="storeImportBtn">导入备份 JSON</button>' +
+          '<input type="file" id="storeImportInput" accept="application/json,.json" hidden />' +
+        '</div>' +
+      '</div>';
+
+    html += '<div class="fav-view">';
+    html += backupBarHtml;
+
+    if (!totalCount) {
       html +=
         '<div class="empty-state">' +
-          '<h3>还没有收藏任何词条</h3>' +
-          '<p>浏览词条时点击「收藏」，就能在这里随时找到它们。</p>' +
+          '<h3>还没有收藏任何内容</h3>' +
+          '<p>浏览词条、UI 风格或组件库时点击「收藏」，就能在这里管理并组装 AI 需求 Prompt。</p>' +
           '<a class="btn btn-primary" href="#/">去首页逛逛</a>' +
         '</div>';
-      return { title: '我的收藏 · ' + SITE.short, html: html, mount: null };
+    } else {
+      html +=
+        '<div class="fav-prompt-bar">' +
+          '<div class="fav-prompt-meta">' +
+            '<strong>AI 需求上下文组装台</strong>' +
+            '<span data-fav-selected-info>已选 ' + totalCount + ' 项（' + terms.length + ' 词条 / ' + styles.length + ' 风格 / ' + libs.length + ' 组件库）</span>' +
+          '</div>' +
+          '<div class="fav-prompt-actions">' +
+            '<button type="button" class="btn btn-small" id="favToggleAll" data-all="1">取消全选</button>' +
+            '<button type="button" class="btn btn-primary btn-small" id="favCopyPrompt">' + ICONS.copy + '<span>一键复制 AI 需求上下文</span></button>' +
+          '</div>' +
+        '</div>';
+
+    if (terms.length) {
+      html += '<h2 class="section-label">收藏的词条（' + terms.length + '）</h2><div class="term-grid">';
+      terms.forEach(function (t) {
+        html +=
+          '<div class="fav-item fav-item--selectable">' +
+            '<label class="fav-check" title="加入 AI 上下文">' +
+              '<input type="checkbox" checked data-prompt-kind="term" data-prompt-id="' + esc(t.id) + '" aria-label="选中词条 ' + esc(t.zh) + '" />' +
+            '</label>' +
+            C.miniTermCard(t) +
+            '<button type="button" class="fav-remove" data-unfav-kind="term" data-unfav-id="' + esc(t.id) +
+            '" aria-label="取消收藏 ' + esc(t.zh) + '" title="取消收藏">' +
+              ICONS.cross +
+            '</button>' +
+          '</div>';
+      });
+      html += '</div>';
     }
 
-    html += '<div class="term-grid">';
-    terms.forEach(function (t) {
-      html +=
-        '<div class="fav-item">' + C.miniTermCard(t) +
-          '<button type="button" class="fav-remove" data-unfav="' + esc(t.id) +
-          '" aria-label="取消收藏 ' + esc(t.zh) + '" title="取消收藏">' +
-            ICONS.cross +
-          '</button>' +
-        '</div>';
-    });
+    if (styles.length) {
+      html += '<h2 class="section-label">收藏的 UI 风格（' + styles.length + '）</h2><div class="term-grid">';
+      styles.forEach(function (s) {
+        html +=
+          '<div class="fav-item fav-item--selectable">' +
+            '<label class="fav-check" title="加入 AI 上下文">' +
+              '<input type="checkbox" checked data-prompt-kind="style" data-prompt-id="' + esc(s.id) + '" aria-label="选中风格 ' + esc(s.name) + '" />' +
+            '</label>' +
+            '<a class="term-card" href="#/styles/' + encodeURIComponent(s.id) + '">' +
+              '<div class="term-card-top"><span class="zh">' + esc(s.name) + '</span><span class="en">' + esc(s.en) + '</span><span class="badge badge-common">风格</span></div>' +
+              '<p class="term-card-summary">' + esc(s.summary) + '</p>' +
+            '</a>' +
+            '<button type="button" class="fav-remove" data-unfav-kind="style" data-unfav-id="' + esc(s.id) +
+            '" aria-label="取消收藏 ' + esc(s.name) + '" title="取消收藏">' +
+              ICONS.cross +
+            '</button>' +
+          '</div>';
+      });
+      html += '</div>';
+    }
+
+    if (libs.length) {
+      html += '<h2 class="section-label">收藏的 UI 组件库（' + libs.length + '）</h2><div class="term-grid">';
+      libs.forEach(function (l) {
+        html +=
+          '<div class="fav-item fav-item--selectable">' +
+            '<label class="fav-check" title="加入 AI 上下文">' +
+              '<input type="checkbox" checked data-prompt-kind="lib" data-prompt-id="' + esc(l.id) + '" aria-label="选中组件库 ' + esc(l.name) + '" />' +
+            '</label>' +
+            '<a class="term-card" href="#/libs/' + encodeURIComponent(l.id) + '">' +
+              '<div class="term-card-top"><span class="zh">' + esc(l.name) + '</span><span class="en">' + esc((l.ecosystems || []).join(' / ')) + '</span><span class="badge badge-core">组件库</span></div>' +
+              '<p class="term-card-summary">' + esc(l.summary) + '</p>' +
+            '</a>' +
+            '<button type="button" class="fav-remove" data-unfav-kind="lib" data-unfav-id="' + esc(l.id) +
+            '" aria-label="取消收藏 ' + esc(l.name) + '" title="取消收藏">' +
+              ICONS.cross +
+            '</button>' +
+          '</div>';
+      });
+      html += '</div>';
+    }
+    }
+
     html += '</div>';
 
     var mount = function (root) {
-      // 容器持久存在，监听只绑定一次，避免叠加
-      if (!root.dataset.favBound) {
-        root.dataset.favBound = '1';
-        root.addEventListener('click', function (e) {
-          var btn = e.target.closest('[data-unfav]');
-          if (!btn) return;
-          STORE.toggleFav(btn.getAttribute('data-unfav'));
+      var wrap = root.querySelector('.fav-view');
+      if (!wrap) return;
+
+      function getChecks() {
+        return Array.prototype.slice.call(wrap.querySelectorAll('input[data-prompt-kind]'));
+      }
+
+      function updateMeta() {
+        var cTerm = 0, cStyle = 0, cLib = 0;
+        var checks = getChecks();
+        checks.forEach(function (cb) {
+          if (!cb.checked) return;
+          var k = cb.getAttribute('data-prompt-kind');
+          if (k === 'term') cTerm++;
+          else if (k === 'style') cStyle++;
+          else if (k === 'lib') cLib++;
+        });
+        var n = cTerm + cStyle + cLib;
+        var info = wrap.querySelector('[data-fav-selected-info]');
+        if (info) info.textContent = '已选 ' + n + ' 项（' + cTerm + ' 词条 / ' + cStyle + ' 风格 / ' + cLib + ' 组件库）';
+        var toggleBtn = wrap.querySelector('#favToggleAll');
+        if (toggleBtn) {
+          var allChecked = checks.length > 0 && n === checks.length;
+          toggleBtn.setAttribute('data-all', allChecked ? '1' : '0');
+          toggleBtn.textContent = allChecked ? '取消全选' : '全选';
+        }
+      }
+
+      function buildPrompt() {
+        var pLibs = [], pStyles = [], pTerms = [];
+        getChecks().forEach(function (cb) {
+          if (!cb.checked) return;
+          var kind = cb.getAttribute('data-prompt-kind');
+          var id = cb.getAttribute('data-prompt-id');
+          if (kind === 'lib') {
+            var l = libById(id);
+            if (l) pLibs.push(formatLibPrompt(l));
+          } else if (kind === 'style') {
+            var s = styleById(id);
+            if (s) pStyles.push(formatStylePrompt(s));
+          } else if (kind === 'term') {
+            var t = D.termMap.get(id);
+            if (t) pTerms.push(formatTermPrompt(t));
+          }
+        });
+        if (!pLibs.length && !pStyles.length && !pTerms.length) return '';
+        var out = ['# 项目开发与设计规范上下文（VibeGlossary）', '', '请在实现后续需求时严格遵循以下技术栈、视觉风格与术语约定：'];
+        if (pLibs.length) { out.push('', '## 技术栈 / UI 组件库', '', pLibs.join('\n\n')); }
+        if (pStyles.length) { out.push('', '## 视觉风格', '', pStyles.join('\n\n')); }
+        if (pTerms.length) { out.push('', '## 术语与功能约束', '', pTerms.join('\n\n')); }
+        return out.join('\n');
+      }
+
+      function onChange(e) {
+        if (e.target && e.target.id === 'storeImportInput') {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new W.FileReader();
+          reader.onload = function () {
+            try {
+              var parsed = JSON.parse(String(reader.result || ''));
+              var res = STORE.importData(parsed, 'merge');
+              if (!res.ok) {
+                W.STD_UTIL.toast(res.error || '导入失败');
+                return;
+              }
+              syncSidebar();
+              W.STD_UTIL.toast('已合并导入：' + res.counts.learned + ' 已掌握 / ' +
+                (res.counts.favs + res.counts.favStyles + res.counts.favLibs) + ' 收藏');
+              W.STD_ROUTER.refresh();
+            } catch (err) {
+              W.STD_UTIL.toast('JSON 解析失败，请检查文件内容');
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+          return;
+        }
+        if (e.target && e.target.matches('input[data-prompt-kind]')) updateMeta();
+      }
+
+      function onClick(e) {
+        if (e.target.closest('#storeExportBtn')) {
+          var data = STORE.exportData ? STORE.exportData() : null;
+          if (!data) return;
+          var jsonStr = JSON.stringify(data, null, 2);
+          var d = new Date();
+          var ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+          var blob = new W.Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+          var url = W.URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'vibeglossary-backup-' + ymd + '.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { W.URL.revokeObjectURL(url); }, 1000);
+          W.STD_UTIL.toast('已导出学习进度与收藏备份 JSON');
+          return;
+        }
+        if (e.target.closest('#storeImportBtn')) {
+          var fileInput = wrap.querySelector('#storeImportInput');
+          if (fileInput) fileInput.click();
+          return;
+        }
+        var unfav = e.target.closest('[data-unfav-kind]');
+        if (unfav) {
+          var kind = unfav.getAttribute('data-unfav-kind');
+          var uid = unfav.getAttribute('data-unfav-id');
+          if (kind === 'term') STORE.toggleFav(uid);
+          else if (kind === 'style' && STORE.toggleFavStyle) STORE.toggleFavStyle(uid);
+          else if (kind === 'lib' && STORE.toggleFavLib) STORE.toggleFavLib(uid);
+          syncSidebar();
           W.STD_UTIL.toast('已取消收藏');
           W.STD_ROUTER.refresh();
-        });
+          return;
+        }
+        var toggleBtn = e.target.closest('#favToggleAll');
+        if (toggleBtn) {
+          var next = toggleBtn.getAttribute('data-all') !== '1';
+          getChecks().forEach(function (cb) { cb.checked = next; });
+          updateMeta();
+          return;
+        }
+        if (e.target.closest('#favCopyPrompt')) {
+          var text = buildPrompt();
+          if (!text) {
+            W.STD_UTIL.toast('请先勾选至少 1 项收藏内容');
+            return;
+          }
+          W.STD_UTIL.copyText(text).then(function (ok) {
+            W.STD_UTIL.toast(ok ? '已复制 AI 需求上下文，去粘贴吧' : '复制失败，请手动选择文本');
+          });
+        }
       }
+
+      wrap.addEventListener('change', onChange);
+      wrap.addEventListener('click', onClick);
+      return function () {
+        wrap.removeEventListener('change', onChange);
+        wrap.removeEventListener('click', onClick);
+      };
     };
 
     return { title: '我的收藏 · ' + SITE.short, html: html, mount: mount };
@@ -674,8 +1049,9 @@
       }
 
       // 滚动联动：视口中的元素在树导航里高亮
+      var io = null;
       if (tree && 'IntersectionObserver' in W) {
-        var io = new W.IntersectionObserver(function (entries) {
+        io = new W.IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
             if (!en.isIntersecting) return;
             activate(tree.querySelector('[data-scroll="' + en.target.id + '"]'));
@@ -695,9 +1071,159 @@
           W.STD_EXPORT.nodeToPng(stage, SITE.short + '-' + name + '.png');
         });
       });
+
+      return function () {
+        if (io) io.disconnect();
+      };
     };
 
     return { title: group.name + ' · 前端可视化标准术语', html: html, mount: mount };
+  }
+
+  /* ================= 并排对比控制器（UI 风格 / UI 库共用，最多 3 项） ================= */
+
+  function mountCompare(scope, opts) {
+    var selected = [];
+    var barEl = null;
+    var modalEl = null;
+    var MAX = 3;
+
+    function syncButtons() {
+      scope.querySelectorAll('[data-cmp-id]').forEach(function (btn) {
+        var cid = btn.getAttribute('data-cmp-id');
+        var active = selected.indexOf(cid) !== -1;
+        btn.classList.toggle('is-selected', active);
+        btn.setAttribute('aria-pressed', String(active));
+        btn.textContent = active ? '已选对比' : '+ 对比';
+      });
+    }
+
+    function closeModal() {
+      if (modalEl) {
+        modalEl.remove();
+        modalEl = null;
+      }
+    }
+
+    function renderBar() {
+      if (!selected.length) {
+        if (barEl) { barEl.remove(); barEl = null; }
+        return;
+      }
+      if (!barEl) {
+        barEl = document.createElement('div');
+        barEl.className = 'cmp-bar';
+        barEl.setAttribute('role', 'region');
+        barEl.setAttribute('aria-label', '对比选择栏');
+        barEl.addEventListener('click', function (e) {
+          var rm = e.target.closest('[data-cmp-remove]');
+          if (rm) {
+            var rid = rm.getAttribute('data-cmp-remove');
+            selected = selected.filter(function (x) { return x !== rid; });
+            syncButtons();
+            renderBar();
+            return;
+          }
+          if (e.target.closest('[data-cmp-clear]')) {
+            selected = [];
+            syncButtons();
+            renderBar();
+            closeModal();
+            return;
+          }
+          if (e.target.closest('[data-cmp-open]')) {
+            if (selected.length < 2) {
+              W.STD_UTIL.toast('请至少选择 2 项进行对比');
+              return;
+            }
+            openModal();
+          }
+        });
+        document.body.appendChild(barEl);
+      }
+      var chips = selected.map(function (cid) {
+        var item = opts.getItem(cid);
+        var label = item ? item.name : cid;
+        return '<span class="cmp-chip">' + esc(label) +
+          '<button type="button" data-cmp-remove="' + esc(cid) + '" aria-label="移除 ' + esc(label) + '">×</button></span>';
+      }).join('');
+      barEl.innerHTML =
+        '<div class="cmp-bar-chips">' + chips + '</div>' +
+        '<div class="cmp-bar-actions">' +
+          '<button type="button" class="btn btn-small" data-cmp-clear>清空</button>' +
+          '<button type="button" class="btn btn-primary btn-small" data-cmp-open' +
+            (selected.length < 2 ? ' disabled' : '') + '>开始对比 (' + selected.length + '/' + MAX + ')</button>' +
+        '</div>';
+    }
+
+    function openModal() {
+      closeModal();
+      var items = selected.map(opts.getItem).filter(Boolean);
+      if (items.length < 2) return;
+      modalEl = document.createElement('div');
+      modalEl.className = 'cmp-modal';
+      modalEl.setAttribute('role', 'dialog');
+      modalEl.setAttribute('aria-modal', 'true');
+      modalEl.setAttribute('aria-label', opts.title);
+      modalEl.innerHTML =
+        '<div class="cmp-dialog">' +
+          '<div class="cmp-dialog-head">' +
+            '<h2>' + esc(opts.title) + '（' + items.length + ' 项）</h2>' +
+            '<button type="button" class="icon-btn cmp-close" data-cmp-close aria-label="关闭对比">' + ICONS.cross + '</button>' +
+          '</div>' +
+          '<div class="cmp-grid" style="--cmp-cols:' + items.length + '">' +
+            items.map(opts.renderCol).join('') +
+          '</div>' +
+        '</div>';
+      modalEl.addEventListener('click', function (e) {
+        if (e.target === modalEl || e.target.closest('[data-cmp-close]')) {
+          closeModal();
+          return;
+        }
+        var cp = e.target.closest('[data-copy]');
+        if (cp) {
+          W.STD_UTIL.copyText(cp.getAttribute('data-copy')).then(function (ok) {
+            W.STD_UTIL.toast(ok ? '已复制，去粘贴给 AI 吧' : '复制失败，请手动选择文本');
+          });
+        }
+      });
+      document.body.appendChild(modalEl);
+    }
+
+    function onScopeClick(e) {
+      var btn = e.target.closest('[data-cmp-id]');
+      if (!btn) return;
+      var cid = btn.getAttribute('data-cmp-id');
+      var idx = selected.indexOf(cid);
+      if (idx !== -1) {
+        selected.splice(idx, 1);
+      } else {
+        if (selected.length >= MAX) {
+          W.STD_UTIL.toast('最多同时对比 ' + MAX + ' 项');
+          return;
+        }
+        selected.push(cid);
+      }
+      syncButtons();
+      renderBar();
+    }
+
+    function onEsc(e) {
+      if (e.key === 'Escape' && modalEl) closeModal();
+    }
+
+    scope.addEventListener('click', onScopeClick);
+    document.addEventListener('keydown', onEsc);
+
+    return {
+      sync: syncButtons,
+      cleanup: function () {
+        scope.removeEventListener('click', onScopeClick);
+        document.removeEventListener('keydown', onEsc);
+        closeModal();
+        if (barEl) { barEl.remove(); barEl = null; }
+      }
+    };
   }
 
   /* ================= UI 风格图鉴 ================= */
@@ -721,24 +1247,52 @@
       '</nav>' +
       '<header class="page-head">' +
         '<h1 class="page-title">UI 风格图鉴</h1>' +
-        '<p class="page-sub">跟 AI 说「好看一点」「高级一点」，注定收到一份随机风格的稿子。这里把常见 UI 风格做成标本：同一套组件、多种风格渲染，风格差异一眼可比；每个风格都配特征清单和能直接发给 AI 的原话——风格这样描述，AI 才能一次还原。</p>' +
+        '<p class="page-sub">跟 AI 说「好看一点」「高级一点」，注定收到一份随机风格的稿子。这里把常见 UI 风格做成标本：同一套组件、多种风格渲染，风格差异一眼可比；每个风格都配特征清单和能直接发给 AI 的原话——勾选最多 3 种可并排对比。</p>' +
       '</header>' +
-      '<div class="sty-grid">';
+      '<div class="sty-view"><div class="sty-grid">';
 
     styles.forEach(function (s) {
       html +=
-        '<a class="sty-card" href="#/styles/' + encodeURIComponent(s.id) + '">' +
-          '<div class="sty-card-head">' +
-            '<span class="sty-card-name">' + esc(s.name) + '</span>' +
-            '<span class="sty-card-en">' + esc(s.en) + '</span>' +
-          '</div>' +
-          (kitFn ? '<div class="sty-card-stage">' + kitFn(s.id, true) + '</div>' : '') +
-          '<p class="sty-card-summary">' + esc(s.summary) + '</p>' +
-        '</a>';
+        '<div class="sty-card-wrap">' +
+          '<a class="sty-card" href="#/styles/' + encodeURIComponent(s.id) + '">' +
+            '<div class="sty-card-head">' +
+              '<span class="sty-card-name">' + esc(s.name) + '</span>' +
+              '<span class="sty-card-en">' + esc(s.en) + '</span>' +
+            '</div>' +
+            (kitFn ? '<div class="sty-card-stage">' + kitFn(s.id, true) + '</div>' : '') +
+            '<p class="sty-card-summary">' + esc(s.summary) + '</p>' +
+          '</a>' +
+          '<button type="button" class="cmp-toggle-btn" data-cmp-id="' + esc(s.id) + '" aria-pressed="false">+ 对比</button>' +
+        '</div>';
     });
 
-    html += '</div>';
-    return { title: 'UI 风格图鉴 · ' + SITE.short, html: html, mount: null };
+    html += '</div></div>';
+
+    var mount = function (root) {
+      var wrap = root.querySelector('.sty-view');
+      if (!wrap) return;
+      var cmp = mountCompare(wrap, {
+        title: 'UI 风格并排对比',
+        getItem: styleById,
+        renderCol: function (s) {
+          var firstGood = s.aiTalk && s.aiTalk.good && s.aiTalk.good[0] ? s.aiTalk.good[0] : '';
+          return '<div class="cmp-col">' +
+            '<div class="cmp-col-head"><strong>' + esc(s.name) + '</strong><span>' + esc(s.en) + ' · ' + esc(s.era) + '</span></div>' +
+            (kitFn ? '<div class="cmp-stage">' + kitFn(s.id, false) + '</div>' : '') +
+            '<div class="cmp-row"><span class="cmp-k">简介</span><p>' + esc(s.summary) + '</p></div>' +
+            '<div class="cmp-row"><span class="cmp-k">特征</span><p>' + esc((s.features || []).join('；')) + '</p></div>' +
+            '<div class="cmp-row"><span class="cmp-k">CSS 要点</span><pre class="sty-css">' + esc(s.cssHint) + '</pre></div>' +
+            (firstGood
+              ? '<div class="cmp-row"><span class="cmp-k">AI 推荐句式</span><p>' + esc(firstGood) + '</p>' +
+                '<button type="button" class="btn btn-small" data-copy="' + esc(firstGood) + '">' + ICONS.copy + '<span>复制句式</span></button></div>'
+              : '') +
+          '</div>';
+        }
+      });
+      return cmp.cleanup;
+    };
+
+    return { title: 'UI 风格图鉴 · ' + SITE.short, html: html, mount: mount };
   }
 
   /* related 取值解析：'term:x' 词条 · 'visual:组/元素' 元素标本 · 纯 id 先风格后词条 */
@@ -792,6 +1346,12 @@
           '<span class="sty-era">' + esc(s.era) + '</span>' +
           (s.represents || []).map(function (r) { return '<span class="sty-rep">' + esc(r) + '</span>'; }).join('') +
         '</div>' +
+        '<div class="term-actions">' +
+          '<button type="button" class="btn btn-small act-fav-style" aria-pressed="' + (STORE.isFavStyle ? STORE.isFavStyle(id) : false) + '">' +
+            ICONS.star + '<span>' + (STORE.isFavStyle && STORE.isFavStyle(id) ? '已收藏' : '收藏') + '</span></button>' +
+          '<button type="button" class="btn btn-small act-copy-ai" data-copy="' + esc(formatStylePrompt(s)) + '">' +
+            ICONS.copy + '<span>复制给 AI</span></button>' +
+        '</div>' +
       '</header>' +
 
       '<div class="vs-stage">' + (demoFn ? demoFn() : '<span class="vs-missing">风格小样待补充</span>') + '</div>' +
@@ -833,7 +1393,19 @@
       html += '</div>';
     }
 
-    var mount = makeCopyMount();
+    var mount = function (root) {
+      bindCopyHandler(root);
+      var favBtn = root.querySelector('.act-fav-style');
+      if (favBtn && STORE.toggleFavStyle) {
+        favBtn.addEventListener('click', function () {
+          var on = STORE.toggleFavStyle(id);
+          favBtn.setAttribute('aria-pressed', String(on));
+          favBtn.querySelector('span').textContent = on ? '已收藏' : '收藏';
+          syncSidebar();
+          W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
+        });
+      }
+    };
 
     return { title: s.name + ' · UI 风格图鉴 · ' + SITE.short, html: html, mount: mount };
   }
@@ -845,16 +1417,7 @@
   /* 复制按钮统一挂载：容器持久存在，只绑定一次，避免监听器叠加 */
   function makeCopyMount() {
     return function (root) {
-      if (!root.dataset.copyBound) {
-        root.dataset.copyBound = '1';
-        root.addEventListener('click', function (e) {
-          var btn = e.target.closest('[data-copy]');
-          if (!btn) return;
-          W.STD_UTIL.copyText(btn.getAttribute('data-copy')).then(function (ok) {
-            W.STD_UTIL.toast(ok ? '已复制，去粘贴给 AI 吧' : '复制失败，请手动选择文本');
-          });
-        });
-      }
+      bindCopyHandler(root);
     };
   }
 
@@ -886,7 +1449,10 @@
         (libKit ? '<div class="lib-card-stage">' + libKit(l.skin || l.styleRef, l.name, l.accent, true) + '</div>' : '') +
         '<p class="lib-card-scenario">' + esc(l.scenario) + '</p>' +
         '<div class="lib-card-tags">' + tagChips + '</div>' +
-        '<a class="lib-more" href="#/libs/' + encodeURIComponent(l.id) + '">详情与 AI 句式 →</a>' +
+        '<div class="lib-card-foot">' +
+          '<a class="lib-more" href="#/libs/' + encodeURIComponent(l.id) + '">详情与 AI 句式 →</a>' +
+          '<button type="button" class="cmp-toggle-btn" data-cmp-id="' + esc(l.id) + '" aria-pressed="false">+ 对比</button>' +
+        '</div>' +
       '</div>';
   }
 
@@ -914,6 +1480,7 @@
     var facets = W.STD_UI_LIB_FACETS || { eco: [], scene: [], pricing: [], tags: [] };
     var sel = { eco: [], scene: [], pricing: [], tags: [] };
     var libKit = W.STD_LIB_KIT;
+    var allLibs = W.STD_UI_LIB_FILTER(null);
 
     var html =
       '<nav class="breadcrumb" aria-label="面包屑">' +
@@ -923,27 +1490,51 @@
         '<h1 class="page-title">UI 库图鉴</h1>' +
         '<p class="page-sub">「用什么现成体系搭」也是一句要说给 AI 听的话：按生态、场景、收费、风格筛出候选库，看懂每个库的设计语言，再拿着「对 AI 说」的原话开工——选对库、说对话，不返工。</p>' +
       '</header>' +
-      '<div class="lib-filters">' +
-        libFilterGroup('生态', 'eco', facets.eco) +
-        libFilterGroup('场景', 'scene', facets.scene) +
-        libFilterGroup('收费', 'pricing', facets.pricing) +
-        libFilterGroup('标签', 'tags', facets.tags) +
-        '<div class="lib-filter-foot">' +
-          '<span class="lib-count" data-lib-count></span>' +
-          '<button type="button" class="lib-clear" data-lib-clear>清空筛选</button>' +
+      '<div class="lib-view">' +
+        '<div class="lib-filters">' +
+          libFilterGroup('生态', 'eco', facets.eco) +
+          libFilterGroup('场景', 'scene', facets.scene) +
+          libFilterGroup('收费', 'pricing', facets.pricing) +
+          libFilterGroup('标签', 'tags', facets.tags) +
+          '<div class="lib-filter-foot">' +
+            '<span class="lib-count" data-lib-count>共 ' + allLibs.length + ' 个库</span>' +
+            '<button type="button" class="lib-clear" data-lib-clear>清空筛选</button>' +
+          '</div>' +
         '</div>' +
-      '</div>' +
-      '<div data-lib-grid>' + libGridHtml(W.STD_UI_LIB_FILTER(null), libKit) + '</div>';
+        '<div data-lib-grid>' + libGridHtml(allLibs, libKit) + '</div>' +
+      '</div>';
 
     var mount = function (root) {
+      var wrap = root.querySelector('.lib-view');
+      if (!wrap) return;
+      var cmp = mountCompare(wrap, {
+        title: 'UI 组件库并排对比',
+        getItem: libById,
+        renderCol: function (l) {
+          var firstGood = l.aiTalk && l.aiTalk.good && l.aiTalk.good[0] ? l.aiTalk.good[0] : '';
+          return '<div class="cmp-col">' +
+            '<div class="cmp-col-head"><strong>' + esc(l.name) + '</strong><span>' + esc((l.ecosystems || []).join(' / ')) + ' · ' + (LIB_PRICING_LABEL[l.pricing] || esc(l.pricing)) + '</span></div>' +
+            (libKit ? '<div class="cmp-stage">' + libKit(l.skin || l.styleRef, l.name, l.accent, false) + '</div>' : '') +
+            '<div class="cmp-row"><span class="cmp-k">设计语言</span><p>' + esc(l.designLanguage) + '</p></div>' +
+            '<div class="cmp-row"><span class="cmp-k">适用场景</span><p>' + esc(l.scenario) + '</p></div>' +
+            '<div class="cmp-row"><span class="cmp-k">标签</span><p>' + esc((l.tags || []).join('、')) + '</p></div>' +
+            '<div class="cmp-row"><span class="cmp-k">简介</span><p>' + esc(l.summary) + '</p></div>' +
+            (firstGood
+              ? '<div class="cmp-row"><span class="cmp-k">AI 推荐句式</span><p>' + esc(firstGood) + '</p>' +
+                '<button type="button" class="btn btn-small" data-copy="' + esc(firstGood) + '">' + ICONS.copy + '<span>复制句式</span></button></div>'
+              : '') +
+          '</div>';
+        }
+      });
       function refresh() {
         var list = W.STD_UI_LIB_FILTER(sel);
-        var grid = root.querySelector('[data-lib-grid]');
+        var grid = wrap.querySelector('[data-lib-grid]');
         if (grid) grid.innerHTML = libGridHtml(list, libKit);
-        var count = root.querySelector('[data-lib-count]');
+        var count = wrap.querySelector('[data-lib-count]');
         if (count) count.textContent = '筛出 ' + list.length + ' 个库';
+        cmp.sync();
       }
-      root.addEventListener('click', function (e) {
+      function onClick(e) {
         var chip = e.target.closest('.lib-filter');
         if (chip) {
           var dim = chip.getAttribute('data-dim');
@@ -957,10 +1548,15 @@
         }
         if (e.target.closest('[data-lib-clear]')) {
           sel.eco.length = 0; sel.scene.length = 0; sel.pricing.length = 0; sel.tags.length = 0;
-          root.querySelectorAll('.lib-filter.is-active').forEach(function (b) { b.classList.remove('is-active'); });
+          wrap.querySelectorAll('.lib-filter.is-active').forEach(function (b) { b.classList.remove('is-active'); });
           refresh();
         }
-      });
+      }
+      wrap.addEventListener('click', onClick);
+      return function () {
+        wrap.removeEventListener('click', onClick);
+        cmp.cleanup();
+      };
     };
 
     return { title: 'UI 库图鉴 · ' + SITE.short, html: html, mount: mount };
@@ -988,6 +1584,12 @@
           (l.tags || []).map(function (t) { return '<span class="sty-rep">' + esc(t) + '</span>'; }).join('') +
         '</div>' +
         (l.note ? '<p class="lib-note">※ ' + esc(l.note) + '</p>' : '') +
+        '<div class="term-actions">' +
+          '<button type="button" class="btn btn-small act-fav-lib" aria-pressed="' + (STORE.isFavLib ? STORE.isFavLib(id) : false) + '">' +
+            ICONS.star + '<span>' + (STORE.isFavLib && STORE.isFavLib(id) ? '已收藏' : '收藏') + '</span></button>' +
+          '<button type="button" class="btn btn-small act-copy-ai" data-copy="' + esc(formatLibPrompt(l)) + '">' +
+            ICONS.copy + '<span>复制给 AI</span></button>' +
+        '</div>' +
       '</header>' +
 
       '<h2 class="section-label">设计语言小样</h2>' +
@@ -1025,7 +1627,21 @@
           '</div>'
         : '');
 
-    return { title: l.name + ' · UI 库图鉴 · ' + SITE.short, html: html, mount: makeCopyMount() };
+    var mount = function (root) {
+      bindCopyHandler(root);
+      var favBtn = root.querySelector('.act-fav-lib');
+      if (favBtn && STORE.toggleFavLib) {
+        favBtn.addEventListener('click', function () {
+          var on = STORE.toggleFavLib(id);
+          favBtn.setAttribute('aria-pressed', String(on));
+          favBtn.querySelector('span').textContent = on ? '已收藏' : '收藏';
+          syncSidebar();
+          W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
+        });
+      }
+    };
+
+    return { title: l.name + ' · UI 库图鉴 · ' + SITE.short, html: html, mount: mount };
   }
 
   /* ================= 关于页 ================= */
@@ -1063,13 +1679,13 @@
         '<h2>这是什么</h2>' +
         '<p>本站基于开源项目 <a href="' + esc(SITE.upstream) + '" target="_blank" rel="noopener noreferrer">JargonBuster · Standard Term</a> 二次开发，收集软件工程中最常用的技术用语，给每个词条提供：一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的沟通示例、常见误解，以及必要的图解与动画。目标是让初学者查得懂、让老手说得准、让人和 AI 协作时少一些鸡同鸭讲。</p>' +
 
-        '<p>与上游的差异：去掉服务器端依赖（访问统计、反馈表单），改为纯静态部署；新增面向 AI Agent 的 <code>terms.json</code>、<code>llms.txt</code>、<code>llms-full.txt</code>（由 <code>node tools/export-agent.js</code> 生成），方便把词库直接接入编程智能体。</p>' +
+        '<p>与上游的差异：去掉服务器端依赖（访问统计、反馈表单），改为纯静态部署；新增面向 AI Agent 的 <code>terms.json</code>、<code>galleries.json</code>、<code>llms.txt</code>、<code>llms-full.txt</code>（由 <code>node tools/export-agent.js</code> 生成）及本地按需检索工具 <code>node tools/lookup.js</code>，方便把词库与图鉴直接接入编程智能体。</p>' +
 
         '<h2>内容结构</h2>' +
         '<ul>' +
           '<li>全站词条按 <b>10 大分类</b>组织：编程基础、数据结构与算法、前端、后端、数据库、网络协议、Git 协作、工程实践、架构设计、AI 与大模型。</li>' +
           '<li>每个词条带 <b>核心 / 常用 / 进阶</b>三档重要度与若干标签，可交叉筛选。</li>' +
-          '<li>「学习路线」把散落的词条串成四条循序渐进的路径。</li>' +
+          '<li>「学习路线」把散落的词条串成 ' + PATHS.length + ' 条循序渐进的路径。</li>' +
           '<li>所有数据存放在 <code>assets/js/data/terms.*.js</code>，纯静态、无后端；每次改动都要通过 <code>node tools/validate.js</code> 与 <code>node tools/smoke.js</code>。</li>' +
         '</ul>' +
 
@@ -1120,6 +1736,7 @@
 
   /* 分类图标注册表：分类页 hero 与左侧导航共用 */
   W.STD_UTIL.CAT_ICONS = CAT_ICONS;
+  W.STD_PATHS = PATHS;
 
   W.STD_VIEWS = {
     home: renderHome,

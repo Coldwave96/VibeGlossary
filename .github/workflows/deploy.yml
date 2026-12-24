@@ -8,8 +8,10 @@ on:
       - 'assets/**'
       - 'tools/**'
       - 'terms.json'
+      - 'galleries.json'
       - 'llms.txt'
       - 'llms-full.txt'
+      - 'robots.txt'
       - '.github/workflows/deploy.yml'
   pull_request:
     branches: [main]
@@ -45,17 +47,24 @@ jobs:
       - name: 生成 Agent 数据并检查是否已提交
         run: |
           node tools/export-agent.js
-          if ! git diff --quiet -- terms.json llms.txt llms-full.txt; then
-            echo "::error::terms.json / llms.txt / llms-full.txt 与词条数据不一致，请本地执行 node tools/export-agent.js 后一并提交"
-            git --no-pager diff --stat -- terms.json llms.txt llms-full.txt
+          if ! git diff --quiet -- terms.json galleries.json llms.txt llms-full.txt; then
+            echo "::error::terms.json / galleries.json / llms.txt / llms-full.txt 与数据不一致，请本地执行 node tools/export-agent.js 后一并提交"
+            git --no-pager diff --stat -- terms.json galleries.json llms.txt llms-full.txt
             exit 1
           fi
+
+      - name: 装配干净发布目录
+        if: github.event_name != 'pull_request'
+        run: |
+          rm -rf _site && mkdir -p _site
+          cp index.html terms.json galleries.json llms.txt llms-full.txt robots.txt LICENSE LICENSE-content .nojekyll _site/
+          cp -r assets _site/
 
       - name: 上传站点产物（PR 不部署）
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     needs: build

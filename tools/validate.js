@@ -31,16 +31,35 @@ function warn(msg) { warns.push(msg); }
 
 /* ---------- 加载数据 ---------- */
 
-const W = { STD_TERMS: [], STD_CATEGORIES: null, STD_VISUALS: null, STD_ANIMS: null };
+const W = {
+  STD_TERMS: [],
+  STD_CATEGORIES: null,
+  STD_VISUALS: null,
+  STD_ANIMS: null,
+  STD_VISUAL_GROUPS: [],
+  STD_UI_STYLES: [],
+  STD_UI_LIBS: [],
+  STD_UI_LIB_FACETS: null
+};
 
 if (!loadFile('assets/js/data/categories.js', W)) err('categories.js 缺失或语法错误');
 loadFile('assets/js/visuals.js', W);
 loadFile('assets/js/anims.js', W);
+loadFile('assets/js/data/visual-elements.js', W);
+loadFile('assets/js/data/ui-styles.js', W);
+loadFile('assets/js/data/ui-libs.js', W);
 
 const termFiles = fs.readdirSync(DATA_DIR)
   .filter(f => /^terms\..+\.js$/.test(f))
   .sort();
 termFiles.forEach(f => loadFile('assets/js/data/' + f, W));
+const upstreamCount = W.STD_TERMS.length;
+loadFile('assets/js/data/custom.terms.js', W);
+const customCount = W.STD_TERMS.length - upstreamCount;
+loadFile('assets/js/data/custom.overrides.js', W);
+if (typeof W.STD_APPLY_OVERRIDES === 'function' && W.STD_TERM_OVERRIDES) {
+  W.STD_APPLY_OVERRIDES(W.STD_TERMS, W.STD_TERM_OVERRIDES);
+}
 
 /* ---------- 分类检查 ---------- */
 
@@ -140,12 +159,121 @@ terms.forEach(t => {
   if ((t.related || []).includes(t.id)) err('[' + t.id + '] related 包含自身');
 });
 
+/* ---------- 覆写补丁检查 ---------- */
+const overrides = W.STD_TERM_OVERRIDES || {};
+Object.keys(overrides).forEach(tid => {
+  if (!ids.has(tid)) err('[override:' + tid + '] 覆写目标词条不存在');
+  const ov = overrides[tid] || {};
+  const blob = JSON.stringify([ov.summary || '', ov.appendAliases || [], ov.appendGood || []]);
+  if (blob.includes('`')) err('[override:' + tid + '] 文本中含反引号，违反内容规范');
+  if (/\*\*/.test(blob)) warn('[override:' + tid + '] 文本疑似含 Markdown 粗体符号 **');
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(blob)) warn('[override:' + tid + '] 文本疑似含 emoji');
+});
+
+/* ---------- 前端元素图鉴检查 ---------- */
+const visualGroups = Array.isArray(W.STD_VISUAL_GROUPS) ? W.STD_VISUAL_GROUPS : [];
+const visualKeySet = new Set();
+const visualItemIds = new Set();
+let visualItemCount = 0;
+visualGroups.forEach(g => {
+  if (!g.id || !g.name || !g.en || !Array.isArray(g.items) || !g.items.length) {
+    err('[visual-group:' + (g && g.id || '?') + '] 缺少字段或 items 为空');
+    return;
+  }
+  (g.items || []).forEach(it => {
+    visualItemCount++;
+    const key = g.id + '/' + it.id;
+    if (!it.id || !it.name || !it.en || !it.desc || !it.demo) {
+      err('[visual:' + key + '] 缺少必填字段 (id/name/en/desc/demo)');
+    }
+    if (visualItemIds.has(it.id)) err('[visual:' + key + '] 元素 ID 重复: ' + it.id);
+    visualItemIds.add(it.id);
+    visualKeySet.add(key);
+    if (it.term && !ids.has(it.term)) {
+      err('[visual:' + key + '] 关联词条不存在: ' + it.term);
+    }
+  });
+});
+
+/* ---------- UI 风格图鉴检查 ---------- */
+const uiStyles = Array.isArray(W.STD_UI_STYLES) ? W.STD_UI_STYLES : [];
+const styleIds = new Set();
+uiStyles.forEach(s => {
+  if (!s.id || !s.name || !s.en || !s.era || !s.cssHint || !s.summary || !Array.isArray(s.features)) {
+    err('[style:' + (s && s.id || '?') + '] 缺少必填字段');
+  }
+  if (styleIds.has(s.id)) err('[style:' + s.id + '] ID 重复');
+  styleIds.add(s.id);
+  if (!s.aiTalk || !Array.isArray(s.aiTalk.good) || s.aiTalk.good.length < 2 ||
+      !Array.isArray(s.aiTalk.bad) || s.aiTalk.bad.length < 1) {
+    err('[style:' + s.id + '] aiTalk 需满足 good>=2 且 bad>=1');
+  }
+});
+uiStyles.forEach(s => {
+  (s.related || []).forEach(r => {
+    if (r.startsWith('term:')) {
+      if (!ids.has(r.slice(5))) err('[style:' + s.id + '] related term 不存在: ' + r);
+    } else if (r.startsWith('visual:')) {
+      if (!visualKeySet.has(r.slice(7))) err('[style:' + s.id + '] related visual 不存在: ' + r);
+    } else if (!styleIds.has(r) && !ids.has(r)) {
+      err('[style:' + s.id + '] related 引用不存在: ' + r);
+    }
+  });
+});
+
+/* ---------- UI 库图鉴检查 ---------- */
+const uiLibs = Array.isArray(W.STD_UI_LIBS) ? W.STD_UI_LIBS : [];
+const libIds = new Set();
+const facets = W.STD_UI_LIB_FACETS || {};
+const ecoIds = new Set((facets.eco || []).map(f => f.id));
+const sceneIds = new Set((facets.scene || []).map(f => f.id));
+uiLibs.forEach(l => {
+  if (!l.id || !l.name || !l.site || !l.summary || !l.scenario || !l.designLanguage ||
+      !Array.isArray(l.ecosystems) || !l.ecosystems.length || !Array.isArray(l.tags) || !l.tags.length) {
+    err('[lib:' + (l && l.id || '?') + '] 缺少必填字段');
+  }
+  if (libIds.has(l.id)) err('[lib:' + l.id + '] ID 重复');
+  libIds.add(l.id);
+  if (l.site && !/^https:\/\//.test(l.site)) err('[lib:' + l.id + '] site 必须以 https:// 开头: ' + l.site);
+  if (!styleIds.has(l.styleRef)) err('[lib:' + l.id + '] styleRef 不存在: ' + l.styleRef);
+  if (!['free', 'freemium'].includes(l.pricing)) err('[lib:' + l.id + '] pricing 非法: ' + l.pricing);
+  if (!l.cats || !Array.isArray(l.cats.eco) || l.cats.eco.some(x => !ecoIds.has(x)) ||
+      !Array.isArray(l.cats.scene) || l.cats.scene.some(x => !sceneIds.has(x))) {
+    err('[lib:' + l.id + '] cats 筛选桶非法');
+  }
+  if (!l.aiTalk || !Array.isArray(l.aiTalk.good) || l.aiTalk.good.length < 2 ||
+      !Array.isArray(l.aiTalk.bad) || l.aiTalk.bad.length < 1) {
+    err('[lib:' + l.id + '] aiTalk 需满足 good>=2 且 bad>=1');
+  }
+});
+
+/* ---------- 学习路线检查（加载 views.js 提取 STD_PATHS） ---------- */
+const VW = Object.assign({}, W, {
+  STD_UTIL: { esc: s => String(s), ICONS: {}, LEVELS: {} },
+  STD_COMPONENTS: {},
+  STD_STORE: {},
+  STD_SITE: { name: 'VibeGlossary', short: 'VibeGlossary' }
+});
+loadFile('assets/js/views.js', VW);
+const paths = Array.isArray(VW.STD_PATHS) ? VW.STD_PATHS : [];
+paths.forEach(p => {
+  if (!p.id || !p.name || !Array.isArray(p.steps) || !p.steps.length) {
+    err('[path:' + (p && p.id || '?') + '] 学习路线缺少字段');
+    return;
+  }
+  p.steps.forEach(sid => {
+    if (!ids.has(sid)) err('[path:' + p.id + '] step 指向不存在的词条: ' + sid);
+  });
+});
+
 /* ---------- 输出 ---------- */
 
 console.log('');
 console.log('standard-term 数据校验');
 console.log('='.repeat(46));
-console.log('分类数: ' + cats.length + '   词条总数: ' + terms.length);
+console.log('分类数: ' + cats.length + '   词条总数: ' + terms.length + '（上游 ' + upstreamCount + ' + 扩展 ' + customCount + '）');
+console.log('图鉴: ' + visualGroups.length + ' 组 / ' + visualItemCount + ' 元素 · ' +
+  uiStyles.length + ' 风格 · ' + uiLibs.length + ' 组件库 · ' + paths.length + ' 条学习路线');
 cats.forEach(c => {
   console.log('  ' + String(CAT_COUNT[c.id] || 0).padStart(3) + '  ' + c.name + ' (' + c.id + ')');
 });

@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="VibeGlossary —— 把技术黑话讲成人话：466 条技术术语，每条给出一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的沟通示例与常见误解，纯静态、可离线查。" />
+  <meta name="description" content="VibeGlossary —— 把技术黑话讲成人话：覆盖技术术语、前端元素、UI 风格与组件库图鉴，每条给出通俗讲解、生活类比与「怎么对 AI 说」的沟通示例，纯静态、可离线查。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VibeGlossary · 把技术黑话讲成人话" />
+  <meta property="og:description" content="面向 Vibe Coding 与 AI Agent 协作的技术术语与 UI 图鉴手册，纯静态、零构建、可离线查。" />
+  <meta property="og:url" content="https://terms.110910.xyz" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="VibeGlossary · 把技术黑话讲成人话" />
+  <meta name="twitter:description" content="把技术黑话讲成人话：覆盖技术术语、前端元素、UI 风格与组件库图鉴。" />
   <script>
     /* 主题防闪烁：在样式应用前恢复用户选择 */
     (function () {
@@ -19,14 +26,16 @@
     })();
   </script>
   <title>VibeGlossary · 把技术黑话讲成人话</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230E6B5B'/%3E%3Cpath d='M21 13h22c4.97 0 9 4.03 9 9v11c0 4.97-4.03 9-9 9H35l-8.5 8.5L28 42h-7c-4.97 0-9-4.03-9-9V22c0-4.97 4.03-9 9-9Z' fill='%23FFFDF8'/%3E%3Cpath d='M25.5 23.5 19.5 28l6 4.5M38.5 23.5l6 4.5-6 4.5M34.8 21.5l-5.6 13' stroke='%230E6B5B' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233151d8'/%3E%3Cstop offset='100%25' stop-color='%230e7490'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 20h7.5L32 41l8.5-21H48L35.6 48h-7.2L16 20Z' fill='%23ffffff'/%3E%3Cpath d='M48.5 14.5l1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2 1.2-3.1Z' fill='%23a5f3fc'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/theme-vibe.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/views.css" />
   <link rel="stylesheet" href="assets/css/detail.css" />
   <link rel="stylesheet" href="assets/css/visual-page.css" />
   <link rel="stylesheet" href="assets/css/ui-extra.css" />
   <link rel="stylesheet" href="assets/css/anims.css" />
+  <link rel="stylesheet" href="assets/css/vibe-ext.css" />
 </head>
 <body>
   <div class="app">
@@ -38,9 +47,15 @@
       <a class="brand" href="#/" aria-label="返回首页">
         <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 64 64" role="img">
-            <rect width="64" height="64" rx="15" fill="var(--accent)"/>
-            <path d="M21 13h22c4.97 0 9 4.03 9 9v11c0 4.97-4.03 9-9 9H35l-8.5 8.5L28 42h-7c-4.97 0-9-4.03-9-9V22c0-4.97 4.03-9 9-9Z" fill="#FFFDF8"/>
-            <path d="M25.5 23.5 19.5 28l6 4.5M38.5 23.5l6 4.5-6 4.5M34.8 21.5l-5.6 13" stroke="#0E6B5B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <defs>
+              <linearGradient id="vgLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3151d8"/>
+                <stop offset="100%" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#vgLogoGrad)"/>
+            <path d="M16 20h7.5L32 41l8.5-21H48L35.6 48h-7.2L16 20Z" fill="#ffffff"/>
+            <path d="M48.5 14.5l1.2 3.1 3.1 1.2-3.1 1.2-1.2 3.1-1.2-3.1-3.1-1.2 3.1-1.2 1.2-3.1Z" fill="#a5f3fc"/>
           </svg>
         </span>
         <span class="brand-text">
@@ -53,7 +68,7 @@
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input class="search-input" id="searchInput" type="search"
-            placeholder="搜索术语：中文 / English / 标签，如「幂等」「closure」「跨域」"
+            placeholder="搜索术语 / 元素 / 风格 / UI 库，如「幂等」「毛玻璃」「shadcn」"
             autocomplete="off" aria-label="搜索术语" role="combobox"
             aria-expanded="false" aria-controls="searchPop" />
           <span class="search-kbd"><kbd>/</kbd></span>
@@ -111,6 +126,8 @@
   <script defer src="assets/js/data/terms.engineering.js"></script>
   <script defer src="assets/js/data/terms.architecture.js"></script>
   <script defer src="assets/js/data/terms.ai.js"></script>
+  <script defer src="assets/js/data/custom.terms.js"></script>
+  <script defer src="assets/js/data/custom.overrides.js"></script>
 
   <!-- 前端可视化标准术语：数据与呈现效果注册表 -->
   <script defer src="assets/js/data/visual-elements.js"></script>

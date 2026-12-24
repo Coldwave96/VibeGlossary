@@ -40,6 +40,7 @@
       var best = 0;
       best = Math.max(best, fieldScore(t.zh, tok, 100));
       best = Math.max(best, fieldScore(t.en, tok, 90));
+      best = Math.max(best, fieldScore(t.id, tok, 85));
       best = Math.max(best, fieldScore(aliases, tok, 75));
       best = Math.max(best, fieldScore(tags, tok, 60));
       best = Math.max(best, fieldScore(t.summary, tok, 45));
@@ -195,5 +196,32 @@
     return out;
   }
 
-  W.STD_SEARCH = { search: search, searchVisuals: searchVisuals, searchStyles: searchStyles, searchLibs: searchLibs, highlight: highlight, suggestions: suggestions, tokenize: tokenize };
+  /** 聚合检索：词条 + 前端元素 + UI 风格 + UI 库 */
+  function searchAll(query, limits) {
+    var lim = {
+      terms: (limits && limits.terms != null) ? limits.terms : 6,
+      visuals: (limits && limits.visuals != null) ? limits.visuals : 3,
+      styles: (limits && limits.styles != null) ? limits.styles : 3,
+      libs: (limits && limits.libs != null) ? limits.libs : 3
+    };
+    var allTerms = search(query);
+    var allVisuals = searchVisuals(query);
+    var allStyles = searchStyles(query);
+    var allLibs = searchLibs(query);
+    return {
+      terms: allTerms.slice(0, lim.terms),
+      visuals: allVisuals.slice(0, lim.visuals),
+      styles: allStyles.slice(0, lim.styles),
+      libs: allLibs.slice(0, lim.libs),
+      counts: {
+        terms: allTerms.length,
+        visuals: allVisuals.length,
+        styles: allStyles.length,
+        libs: allLibs.length,
+        total: allTerms.length + allVisuals.length + allStyles.length + allLibs.length
+      }
+    };
+  }
+
+  W.STD_SEARCH = { search: search, searchVisuals: searchVisuals, searchStyles: searchStyles, searchLibs: searchLibs, searchAll: searchAll, highlight: highlight, suggestions: suggestions, tokenize: tokenize };
 })(window);

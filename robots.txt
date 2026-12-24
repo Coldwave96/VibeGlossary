@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Machine-readable glossary indices for AI Agents
+# https://terms.110910.xyz/llms.txt
+# https://terms.110910.xyz/terms.json
+# https://terms.110910.xyz/galleries.json

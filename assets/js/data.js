@@ -10,8 +10,25 @@
   var cats = W.STD_CATEGORIES || [];
   var terms = W.STD_TERMS || [];
 
+  /* 合入上游零冲突覆写补丁（若已加载 custom.overrides.js） */
+  if (typeof W.STD_APPLY_OVERRIDES === 'function' && W.STD_TERM_OVERRIDES) {
+    W.STD_APPLY_OVERRIDES(terms, W.STD_TERM_OVERRIDES);
+  }
+
   var catMap = new Map(cats.map(function (c) { return [c.id, c]; }));
   var termMap = new Map(terms.map(function (t) { return [t.id, t]; }));
+
+  /* 运行时双向反向关联索引：消除单向引用断层 */
+  var backlinksMap = new Map();
+  terms.forEach(function (t) {
+    if (!t || !Array.isArray(t.related)) return;
+    t.related.forEach(function (targetId) {
+      if (!targetId || targetId === t.id || !termMap.has(targetId)) return;
+      var list = backlinksMap.get(targetId);
+      if (!list) { list = []; backlinksMap.set(targetId, list); }
+      if (list.indexOf(t) === -1) list.push(t);
+    });
+  });
 
   function getCategory(catId) { return catMap.get(catId) || null; }
 
@@ -58,12 +75,30 @@
     return terms[seed % terms.length];
   }
 
-  /** 解析相关词条 id → 对象（过滤掉不存在的引用） */
+  /** 反向关联词条：哪些词条的 related 指向了当前词条（排除已在正向 related 中的） */
+  function backlinksOf(term) {
+    if (!term) return [];
+    var forward = new Set(term.related || []);
+    return (backlinksMap.get(term.id) || []).filter(function (src) {
+      return !forward.has(src.id);
+    });
+  }
+
+  /** 解析相关词条 id → 对象（过滤掉不存在的引用；不足 6 条时用反向关联自动补全） */
   function relatedOf(term) {
-    return (term.related || [])
+    var out = (term.related || [])
       .map(function (id) { return termMap.get(id) || null; })
-      .filter(Boolean)
-      .slice(0, 6);
+      .filter(Boolean);
+    if (out.length < 6) {
+      var seen = new Set(out.map(function (x) { return x.id; }));
+      backlinksOf(term).forEach(function (src) {
+        if (out.length < 6 && !seen.has(src.id)) {
+          seen.add(src.id);
+          out.push(src);
+        }
+      });
+    }
+    return out.slice(0, 6);
   }
 
   /** 同分类内的前后词条（用于详情页翻页） */
@@ -111,6 +146,7 @@
     allTags: allTags,
     stats: stats,
     dailyTerm: dailyTerm,
+    backlinksOf: backlinksOf,
     relatedOf: relatedOf,
     neighborsOf: neighborsOf,
     validate: validate

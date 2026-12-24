@@ -1,0 +1,79 @@
+/* ============================================================
+   theme-vibe.css · VibeGlossary 专属品牌主题（深靛蓝 / 靛青科技风）
+   加载于 tokens.css 之后，仅覆写品牌与语义令牌，保持上游 tokens.css 零改动。
+   不影响 18 套 UI 风格小样（.stl--*）自身的独立配色。
+   ============================================================ */
+
+:root {
+  /* ---- 亮色主题：清朗冷白纸面 + 深靛蓝主色 ---- */
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #edf1f8;
+  --surface-3: #e1e7f2;
+  --text: #182032;
+  --muted: #5a657d;
+  --line: #dce3f0;
+  --line-strong: #c4cfe4;
+
+  --accent: #3151d8;
+  --accent-strong: #233db5;
+  --accent-soft: #e6ecff;
+  --on-accent: #ffffff;
+
+  --ok: #15803d;
+  --ok-soft: #e6f6ec;
+  --warn: #b45309;
+  --warn-soft: #fef3dc;
+  --danger: #be2b3c;
+  --danger-soft: #fde8eb;
+  --info: #0e7490;
+  --info-soft: #e3f5f9;
+
+  --shadow-1: 0 1px 2px rgba(20, 32, 66, 0.06), 0 1px 6px rgba(20, 32, 66, 0.05);
+  --shadow-2: 0 6px 16px rgba(20, 32, 66, 0.1), 0 2px 4px rgba(20, 32, 66, 0.05);
+  --shadow-3: 0 14px 36px rgba(20, 32, 66, 0.16);
+
+  --mark-bg: #dbe6ff;
+}
+
+[data-theme="dark"] {
+  /* ---- 暗色主题：深曜石蓝 + 发光靛青 ---- */
+  --bg: #0f131d;
+  --surface: #161c2a;
+  --surface-2: #1e2638;
+  --surface-3: #283248;
+  --text: #e6ecf8;
+  --muted: #96a3bf;
+  --line: #28334a;
+  --line-strong: #394868;
+
+  --accent: #6e8efb;
+  --accent-strong: #8fa8ff;
+  --accent-soft: #1d2848;
+  --on-accent: #0b1120;
+
+  --ok: #4ade80;
+  --ok-soft: #152e22;
+  --warn: #f5b95b;
+  --warn-soft: #312516;
+  --danger: #f07b8a;
+  --danger-soft: #361c24;
+  --info: #38bdf8;
+  --info-soft: #162b3b;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 6px rgba(0, 0, 0, 0.25);
+  --shadow-2: 0 6px 16px rgba(0, 0, 0, 0.42), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-3: 0 14px 36px rgba(0, 0, 0, 0.56);
+
+  --mark-bg: #2a3a6b;
+}
+
+/* ---- 品牌徽标与首页首屏精致感 ---- */
+
+.brand-logo {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.hero-kicker {
+  background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+}

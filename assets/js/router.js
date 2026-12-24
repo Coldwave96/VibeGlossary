@@ -72,6 +72,7 @@
   }
 
   var currentHandler = null;
+  var currentCleanup = null;
 
   /**
    * @param {HTMLElement} container 渲染容器
@@ -79,11 +80,18 @@
    */
   function init(container, onNavigated) {
     function handle() {
+      if (typeof currentCleanup === 'function') {
+        try { currentCleanup(); } catch (e) { /* ignore */ }
+        currentCleanup = null;
+      }
       var route = parseHash();
       var view = resolveView(route);
       container.innerHTML = view.html;
       // 先注入再挂载，mount 内可安全查询子元素
-      if (typeof view.mount === 'function') view.mount(container);
+      if (typeof view.mount === 'function') {
+        var cleanup = view.mount(container);
+        if (typeof cleanup === 'function') currentCleanup = cleanup;
+      }
       document.title = view.title || (W.STD_SITE && W.STD_SITE.name) || 'VibeGlossary';
       W.scrollTo(0, 0);
       if (typeof onNavigated === 'function') onNavigated(route);
