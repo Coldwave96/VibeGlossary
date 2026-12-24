@@ -1,4 +1,4 @@
-name: Sync Upstream Content (Plan B)
+name: Sync Upstream Content
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 拉取上游 main（方案 B 白名单）
+      - name: 拉取上游 main
         id: fetch_sync
         run: |
           git config user.name "github-actions[bot]"
@@ -55,7 +55,7 @@ jobs:
           done
           printf "%b" "$UNREGISTERED" > /tmp/unregistered_terms.txt
 
-          # 2) 同步图解动画与三大图鉴数据/演示层（方案 B）
+          # 2) 同步图解动画与三大图鉴数据/演示层
           ALLOWLIST=(
             "assets/js/data/visual-elements.js"
             "assets/js/data/ui-styles.js"

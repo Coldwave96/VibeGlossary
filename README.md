@@ -1,8 +1,8 @@
-# VibeGlossary · Standard Term（Fork）
+# VibeGlossary
 
 把技术黑话讲成人话。**476 条技术术语（上游 466 + 原创扩展 10）/ 10 大分类 / 74 个前端元素图鉴 / 18 种 UI 风格 / 19 个 UI 组件库 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
 
-本仓库基于 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster) 二次开发（Fork），保留上游全部词条与图解，并做了面向「个人长期维护 + 给 AI Agent 直接消费」的改造。
+本仓库基于 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster) 二次开发，保留上游全部词条与图解，并做了面向「个人长期维护 + 给 AI Agent 直接消费」的改造。
 
 ## 相对上游改了什么
 
@@ -129,13 +129,5 @@ git merge upstream/main        # 或 git rebase upstream/main
 
 - **站点代码**：MIT，见 [`LICENSE`](LICENSE)。
 - **词条内容**（`assets/js/data/terms.*.js` 中的释义、类比、示例等）：**CC BY-SA 4.0**，署名 **Shrbuz (2026)**，来源 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster)。本仓库作为演绎作品同样以 CC BY-SA 4.0 发布；页脚与「关于本站」已保留署名与许可链接。详见 [`LICENSE-content`](LICENSE-content)。
-- **由内容派生的产物**（`terms.json`、`llms.txt`、`llms-full.txt`）随内容一同以 CC BY-SA 4.0 发布。
+- **由内容派生的产物**（`terms.json`、`galleries.json`、`llms.txt`、`llms-full.txt`）随内容一同以 CC BY-SA 4.0 发布。
 - 若把上游词条改写成自己的表述，仍属演绎作品，署名与相同方式共享的义务不变；只有完全重写、不沿用上游表达的条目才可另定许可。
-
-## 后续可做（按价值排序）
-
-1. 每月 `git fetch upstream && git merge upstream/main`，吸收新增词条。
-2. 按自己技术栈补 10~20 条 `talk.good`（可直接照抄给 AI 的句式），这是上游最薄、个人化收益最高的部分。
-3. 在 `assets/css/tokens.css` 换掉 `--accent` 与 `index.html` 的 favicon，做出与上游的视觉区分。
-4. 把 `llms.txt` 加进常驻 Agent 配置或做成 Skill，让「查术语 → 改写成准确需求」进入日常工作流。
-5. 评估是否需要把 hash 路由换成真实路径（需构建，会破坏「零构建」取舍，暂不建议）。
