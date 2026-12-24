@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="浆果 · 标准术语网（JargonBuster Standard Term）—— AI学习第一步，掌握技术规范用语：合理分类、即查即用、附通俗讲解与对 AI 的沟通示例。" />
+  <meta name="description" content="JargonBuster 术语手册 —— 把技术黑话讲成人话：480+ 技术术语，每个词条给出一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的沟通示例与常见误解，纯静态、可离线查。" />
   <script>
     /* 主题防闪烁：在样式应用前恢复用户选择 */
     (function () {
@@ -18,7 +18,7 @@
       } catch (e) { /* ignore */ }
     })();
   </script>
-  <title>浆果 · 标准术语网 · JargonBuster Standard Term</title>
+  <title>JargonBuster 术语手册 · 把技术黑话讲成人话</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230E6B5B'/%3E%3Cpath d='M21 13h22c4.97 0 9 4.03 9 9v11c0 4.97-4.03 9-9 9H35l-8.5 8.5L28 42h-7c-4.97 0-9-4.03-9-9V22c0-4.97 4.03-9 9-9Z' fill='%23FFFDF8'/%3E%3Cpath d='M25.5 23.5 19.5 28l6 4.5M38.5 23.5l6 4.5-6 4.5M34.8 21.5l-5.6 13' stroke='%230E6B5B' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
@@ -27,7 +27,6 @@
   <link rel="stylesheet" href="assets/css/visual-page.css" />
   <link rel="stylesheet" href="assets/css/ui-extra.css" />
   <link rel="stylesheet" href="assets/css/anims.css" />
-  <link rel="stylesheet" href="assets/css/feedback.css" />
 </head>
 <body>
   <div class="app">
@@ -45,8 +44,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">浆果 · 标准术语网</span>
-          <span class="brand-sub">JargonBuster Standard Term</span>
+          <span class="brand-name">JargonBuster 术语手册</span>
+          <span class="brand-sub">Standard Term · 个人技术术语库</span>
         </span>
       </a>
 
@@ -82,31 +81,18 @@
     </div>
 
     <footer class="app-footer">
-      <p>标准术语 StandardTerm —— 面向所有人开放的技术规范用语学习手册。</p>
-      <p class="footer-meta">纯静态站点 · 内容持续扩充中 · 欢迎通过 Pull Request 补充词条</p>
+      <p>JargonBuster 术语手册 —— 把技术黑话讲成人话，一份可检索、可离线打开的技术术语手册。</p>
+      <p class="footer-meta">纯静态站点 · 零构建 · 词条与图解随数据文件自动加载</p>
       <p class="footer-meta">
-        开源项目：
-        <a href="https://github.com/Shrbuz/JargonBuster" target="_blank" rel="noopener noreferrer">GitHub · Shrbuz/JargonBuster</a>
-        ｜ 站点代码 MIT · 词条内容 CC BY-SA 4.0
+        基于
+        <a href="https://github.com/Shrbuz/JargonBuster" target="_blank" rel="noopener noreferrer">JargonBuster · Standard Term</a>
+        二次开发；词条内容署名 <b>Shrbuz (2026)</b>，依
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+        许可使用，本衍生站点同样以 CC BY-SA 4.0 发布。
       </p>
-      <p class="footer-meta site-stats" id="siteStats" hidden></p>
-      <p class="footer-meta footer-links">
-        <a href="https://ewri.site/" target="_blank" rel="noopener noreferrer" title="英文改造计划">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-          英文改造计划
-        </a>
-        <a href="https://rz.ewri.site/" target="_blank" rel="noopener noreferrer" title="三角洲避雷站">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
-          三角洲避雷站
-        </a>
-        <a href="https://space.bilibili.com/483371585?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" title="B站希尔并不知">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="m10 9.5 5 3-5 3Z" fill="currentColor" stroke="none"/></svg>
-          B站希尔并不知
-        </a>
-        <a href="https://www.jianshu.com/u/320a6b31c3ff" target="_blank" rel="noopener noreferrer" title="简书希尔并不知">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-          简书希尔并不知
-        </a>
+      <p class="footer-meta">
+        站点代码 MIT · 本站仓库：
+        <a href="https://github.com/Coldwave96/vibe-glossary" target="_blank" rel="noopener noreferrer">Coldwave96/vibe-glossary</a>
       </p>
     </footer>
   </div>
@@ -142,6 +128,7 @@
   <script defer src="assets/js/anims.js"></script>
 
   <!-- 应用 -->
+  <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/util.js"></script>
   <script defer src="assets/js/export.js"></script>
   <script defer src="assets/js/store.js"></script>
@@ -152,11 +139,7 @@
   <script defer src="assets/js/router.js"></script>
   <script defer src="assets/js/main.js"></script>
 
-  <!-- modern-screenshot：反馈截图用（支持 color-mix/oklch 等现代CSS，html2canvas 不支持） -->
+  <!-- modern-screenshot：图鉴导出 PNG 用（支持 color-mix/oklch 等现代CSS） -->
   <script defer src="assets/js/vendor/modern-screenshot.min.js"></script>
-
-  <!-- 全站反馈表单（右下角悬浮按钮 + 弹窗 + 自动截图） -->
-  <script defer src="assets/js/feedback.js"></script>
-  <script defer src="assets/js/stats.js"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 
   var esc = W.STD_UTIL.esc, ICONS = W.STD_UTIL.ICONS;
   var C = W.STD_COMPONENTS, STORE = W.STD_STORE;
+  var SITE = W.STD_SITE || { name: 'JargonBuster 术语手册', short: '术语手册' };
 
   var LEVEL_ORDER = { core: 0, common: 1, advanced: 2 };
 
@@ -140,7 +141,7 @@
       html += '</div>';
     }
 
-    return { title: '浆果 · 标准术语网 · JargonBuster Standard Term', html: html, mount: null };
+    return { title: SITE.name, html: html, mount: null };
   }
 
   /* ================= 分类页 ================= */
@@ -220,7 +221,7 @@
       };
     }
 
-    return { title: cat.name + ' · 标准术语', html: html, mount: mount };
+    return { title: cat.name + ' · ' + SITE.short, html: html, mount: mount };
   }
 
   /* ================= 词条详情 ================= */
@@ -375,7 +376,7 @@
       C.mountMedia(root);
     };
 
-    return { title: t.zh + ' ' + t.en + ' · 标准术语', html: html, mount: mount };
+    return { title: t.zh + ' ' + t.en + ' · ' + SITE.short, html: html, mount: mount };
   }
 
   /* ================= 搜索结果页 ================= */
@@ -437,7 +438,7 @@
       html +=
         '<h2 class="section-label">不如先看看这些</h2>' +
         '<div class="term-grid">' + sugg.map(function (t) { return C.termCard(t); }).join('') + '</div>';
-      return { title: '搜索 ' + query + ' · 标准术语', html: html, mount: null };
+      return { title: '搜索 ' + query + ' · ' + SITE.short, html: html, mount: null };
     }
 
     var byCat = {};
@@ -455,7 +456,7 @@
     if (sres.length) html += styleSection(sres);
     if (lres.length) html += libSection(lres);
 
-    return { title: '搜索 ' + query + ' · 标准术语', html: html, mount: null };
+    return { title: '搜索 ' + query + ' · ' + SITE.short, html: html, mount: null };
   }
 
   /* ================= 我的收藏 ================= */
@@ -483,7 +484,7 @@
           '<p>浏览词条时点击「收藏」，就能在这里随时找到它们。</p>' +
           '<a class="btn btn-primary" href="#/">去首页逛逛</a>' +
         '</div>';
-      return { title: '我的收藏 · 标准术语', html: html, mount: null };
+      return { title: '我的收藏 · ' + SITE.short, html: html, mount: null };
     }
 
     html += '<div class="term-grid">';
@@ -512,7 +513,7 @@
       }
     };
 
-    return { title: '我的收藏 · 标准术语', html: html, mount: mount };
+    return { title: '我的收藏 · ' + SITE.short, html: html, mount: mount };
   }
 
   /* ================= 前端可视化标准术语 ================= */
@@ -548,7 +549,7 @@
     });
 
     html += '</div>';
-    return { title: '前端可视化标准术语 · 标准术语', html: html, mount: null };
+    return { title: '前端可视化标准术语 · ' + SITE.short, html: html, mount: null };
   }
 
   /* 可视化容器「导出为图片」按钮图标（描边风格下载图标） */
@@ -691,7 +692,7 @@
           var stage = btn.closest('.vs-stage');
           if (!stage || !W.STD_EXPORT) return;
           var name = btn.getAttribute('data-name') || 'component';
-          W.STD_EXPORT.nodeToPng(stage, '标准术语-' + name + '.png');
+          W.STD_EXPORT.nodeToPng(stage, SITE.short + '-' + name + '.png');
         });
       });
     };
@@ -737,7 +738,7 @@
     });
 
     html += '</div>';
-    return { title: 'UI 风格图鉴 · 标准术语', html: html, mount: null };
+    return { title: 'UI 风格图鉴 · ' + SITE.short, html: html, mount: null };
   }
 
   /* related 取值解析：'term:x' 词条 · 'visual:组/元素' 元素标本 · 纯 id 先风格后词条 */
@@ -834,7 +835,7 @@
 
     var mount = makeCopyMount();
 
-    return { title: s.name + ' · UI 风格图鉴 · 标准术语', html: html, mount: mount };
+    return { title: s.name + ' · UI 风格图鉴 · ' + SITE.short, html: html, mount: mount };
   }
 
   /* ================= UI 库图鉴 ================= */
@@ -962,7 +963,7 @@
       });
     };
 
-    return { title: 'UI 库图鉴 · 标准术语', html: html, mount: mount };
+    return { title: 'UI 库图鉴 · ' + SITE.short, html: html, mount: mount };
   }
 
   function renderLibDetail(id) {
@@ -1024,7 +1025,7 @@
           '</div>'
         : '');
 
-    return { title: l.name + ' · UI 库图鉴 · 标准术语', html: html, mount: makeCopyMount() };
+    return { title: l.name + ' · UI 库图鉴 · ' + SITE.short, html: html, mount: makeCopyMount() };
   }
 
   /* ================= 关于页 ================= */
@@ -1055,19 +1056,21 @@
     var html =
       '<header class="page-head">' +
         '<h1 class="page-title">关于本站</h1>' +
-        '<p class="page-sub">一份开放、持续生长的技术规范用语知识库。</p>' +
+        '<p class="page-sub">' + esc(SITE.tagline) + ' —— 一份可持续扩充、可离线打开的技术术语手册。</p>' +
       '</header>' +
 
       '<div class="about-block">' +
         '<h2>这是什么</h2>' +
-        '<p>「标准术语」收集软件工程中最常用的技术用语，给每个词条提供：一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的沟通示例、常见误解，以及必要的图解与动画。目标是让初学者查得懂、让老手说得准、让人和 AI 协作时少一些鸡同鸭讲。</p>' +
+        '<p>本站基于开源项目 <a href="' + esc(SITE.upstream) + '" target="_blank" rel="noopener noreferrer">JargonBuster · Standard Term</a> 二次开发，收集软件工程中最常用的技术用语，给每个词条提供：一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的沟通示例、常见误解，以及必要的图解与动画。目标是让初学者查得懂、让老手说得准、让人和 AI 协作时少一些鸡同鸭讲。</p>' +
+
+        '<p>与上游的差异：去掉服务器端依赖（访问统计、反馈表单），改为纯静态部署；新增面向 AI Agent 的 <code>terms.json</code>、<code>llms.txt</code>、<code>llms-full.txt</code>（由 <code>node tools/export-agent.js</code> 生成），方便把词库直接接入编程智能体。</p>' +
 
         '<h2>内容结构</h2>' +
         '<ul>' +
           '<li>全站词条按 <b>10 大分类</b>组织：编程基础、数据结构与算法、前端、后端、数据库、网络协议、Git 协作、工程实践、架构设计、AI 与大模型。</li>' +
           '<li>每个词条带 <b>核心 / 常用 / 进阶</b>三档重要度与若干标签，可交叉筛选。</li>' +
           '<li>「学习路线」把散落的词条串成四条循序渐进的路径。</li>' +
-          '<li>所有数据存放在 <code>assets/js/data/terms.*.js</code>，纯静态、无后端。</li>' +
+          '<li>所有数据存放在 <code>assets/js/data/terms.*.js</code>，纯静态、无后端；每次改动都要通过 <code>node tools/validate.js</code> 与 <code>node tools/smoke.js</code>。</li>' +
         '</ul>' +
 
         '<h2>如何贡献一个词条</h2>' +
@@ -1088,16 +1091,16 @@
         '<h2>部署方式（零构建）</h2>' +
         '<ul>' +
           '<li>本站没有任何构建步骤：<code>git pull</code> 之后目录本身就是成品。</li>' +
-          '<li>Nginx：把 <code>root</code> 指向仓库目录即可（参考 <code>deploy/nginx.conf.example</code>）。</li>' +
-          '<li>GitHub Pages / Vercel / Netlify：选择仓库根目录作为发布目录，无需配置框架。</li>' +
-          '<li>本地预览：直接双击 <code>index.html</code>，或 <code>npx serve .</code>。</li>' +
+          '<li>GitHub Pages：推送 <code>main</code> 分支后由 <code>.github/workflows/deploy.yml</code> 自动校验并部署（发布源需设为 GitHub Actions）。</li>' +
+          '<li>自定义域名在仓库 Settings → Pages → Custom domain 填写，Actions 发布源下仓库内的 CNAME 文件会被忽略。</li>' +
+          '<li>本地预览：直接双击 <code>index.html</code>，或 <code>node tools/serve.js</code>。</li>' +
         '</ul>' +
 
-        '<h2>授权</h2>' +
-        '<p>站点代码采用 MIT 协议；词条内容建议以 <b>CC BY-SA 4.0</b> 共享，转载请署名并以相同方式共享。</p>' +
+        '<h2>授权与署名</h2>' +
+        '<p>词条内容来自上游项目，署名 <b>Shrbuz (2026)</b>，依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> 许可使用；本站作为演绎作品同样以 CC BY-SA 4.0 发布。站点代码采用 MIT 协议。完整说明见仓库内 <code>LICENSE</code>（代码）与 <code>LICENSE-content</code>（内容）。</p>' +
       '</div>';
 
-    return { title: '关于本站 · 标准术语', html: html, mount: null };
+    return { title: '关于本站 · ' + SITE.short, html: html, mount: null };
   }
 
   /* ================= 404 ================= */
@@ -1112,7 +1115,7 @@
       '</div>' +
       '<h2 class="section-label">随便看看</h2>' +
       '<div class="term-grid">' + sugg.map(function (t) { return C.termCard(t); }).join('') + '</div>';
-    return { title: '未找到 · 标准术语', html: html, mount: null };
+    return { title: '未找到 · ' + SITE.short, html: html, mount: null };
   }
 
   /* 分类图标注册表：分类页 hero 与左侧导航共用 */

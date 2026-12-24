@@ -2,24 +2,13 @@
 .DS_Store
 Thumbs.db
 *.log
+.vscode/
+.idea/
 
 # 依赖与构建产物（本项目零依赖，仅作防御）
 node_modules/
 dist/
 build/
-.vscode/
-.idea/
-
-# 平台发布草稿（B站 / 简书等安利文，不入库）
-article/
-
-# 本地技能配置（含敏感信息，不入库）
-.cqy-skills-setting/
-.baoyu-skills/
-
-# 反馈服务本地配置与数据（含 SMTP 授权码，勿入库）
-deploy/feedback/feedback_config.json
-deploy/feedback/feedback_data/
 
 # Python 编译产物
 __pycache__/

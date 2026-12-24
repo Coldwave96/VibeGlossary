@@ -1,162 +1,120 @@
-<div align="center">
+# JargonBuster 术语手册 · Standard Term（Fork）
 
-# JargonBuster · 标准术语 StandardTerm
+把技术黑话讲成人话。**466 条技术术语 / 10 大分类 / 74 个前端元素图鉴 / UI 风格与 UI 库图鉴 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
 
-**把技术黑话说成人话** —— 一份开放的技术规范用语知识库
+本仓库基于 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster) 二次开发（Fork），保留上游全部词条与图解，并做了面向「个人长期维护 + 给 AI Agent 直接消费」的改造。
 
-和 AI 结对编程、读文档、开会评审时，总有些词「眼熟但说不清」。本站把常用技术术语按场景分类，
-每个词条提供：**一句话定义 · 通俗讲解 · 生活类比 · 「怎么对 AI 说」· 常见误解**，
-并为必要概念配了 **SVG 图解** 与 **可播放的 CSS 动画**。
+## 相对上游改了什么
 
-![License](https://img.shields.io/github/license/Shrbuz/JargonBuster)
-![词条](https://img.shields.io/badge/词条-448-brightgreen)
-![零构建](https://img.shields.io/badge/构建-零依赖-ff69b4.svg)
-![纯前端](https://img.shields.io/badge/前端-vanilla--js-4a90d9.svg)
-[![GitHub stars](https://img.shields.io/github/stars/Shrbuz/JargonBuster?style=flat)](https://github.com/Shrbuz/JargonBuster)
-[![GitHub forks](https://img.shields.io/github/forks/Shrbuz/JargonBuster?style=flat)](https://github.com/Shrbuz/JargonBuster)
-
-**在线访问：** <https://st.ewri.site/>
-
-![首页 Demo](docs/demo-home.png)
-
-![词条详情 Demo](docs/demo-term.png)
-
-</div>
-
----
-
-## 它解决什么问题
-
-看 AI 生成的代码、读官方文档、开会评审时，总有那么些词「见过但说不清」——`幂等`、`层叠上下文`、`竞态`、`RAG`。
-说不清就难提问、难沟通、难验收。这个项目把高频技术术语按场景整理成「能直接拿去用」的口语化解释，
-尤其是 **「怎么对 AI 说」** 栏目：同一件事，含糊说法 vs 准确说法，AI 给出的实现质量天差地别。
-
-## 特性
-
-- **纯静态零构建**：无框架、无依赖、无打包，`git pull` 即部署
-- **十大分类 × 448 词条**：编程基础 / 数据结构与算法 / 前端 / 后端 / 数据库 / 网络协议 / Git 协作 / 工程实践 / 架构设计 / AI 与大模型
-- **全站搜索**：中文、English、别名、标签、正文全文匹配，图鉴元素、UI 风格与 UI 库一并命中；`/` 聚焦，`↑↓` 选择，`Enter` 跳转
-- **前端元素图鉴**：网页与 App 常见界面元素按「基础 / 表单 / 导航 / 数据展示 / 反馈 / 浮层 / 媒体 / 布局 / 视觉技法 / 动效」分组，每个元素 = 标准名与别名 + 一句话描述 + 真实呈现标本；搜「走马灯」直达轮播、搜「毛玻璃」直达毛玻璃，词条页与图鉴双向互链
-- **UI 风格图鉴**：拟物 / 扁平 / Material / 玻璃拟态 / 瑞士 / Bento Grid / 酸性设计等主流视觉风格，「同一套组件、多种风格渲染」对比式小样，每个风格配特征清单、代码要点与「怎么对 AI 说」句式——风格这样描述，AI 才能一次还原
-- **UI 库图鉴**：shadcn/ui、MUI、Ant Design、Tailwind 等主流组件库与样式方案，按生态 / 场景 / 收费 / 标签筛选候选，每库用「风格小样」呈现其设计语言，并配「怎么向 AI 声明技术栈」的句式与误述——选对库、说对话，不返工
-- **学习路线**：循序渐进的路径把散落词条串起来，含 UI 沟通速查线
-- **学习进度与收藏**：localStorage 本地记录「已掌握」，分类进度条可视化
-- **访问统计**：自托管轻量计数（复用反馈服务进程，无第三方依赖），页脚展示总访问与今日访问
-- **图示与动画**：27 张手绘 SVG 图解随主题变色；20 个循环概念动画可暂停重播
-- **媒体槽位机制**：词条可预留图示位置，后续优雅填充，页面永不破版
-- **深浅双主题 · 移动端适配 · 无障碍**（焦点态 / aria / 减动效偏好）
-
-## 内容一览
-
-| 分类 | 词条数 | 分类 | 词条数 |
-| --- | --- | --- | --- |
-| 编程基础 | 36 | 网络协议 | 35 |
-| 数据结构与算法 | 35 | Git 协作 | 32 |
-| 前端 | 128 | 工程实践 | 36 |
-| 后端 | 38 | 架构设计 | 34 |
-| 数据库 | 34 | AI 与大模型 | 36 |
-
-## 快速开始
-
-```bash
-# 方式一：什么都不装，直接用浏览器打开
-index.html
-
-# 方式二：起个本地静态服务（可选）
-node tools/serve.js        # 或 npx serve .
-```
-
-## 部署到服务器
-
-本仓库没有任何构建步骤——**拉取下来就是成品**。
-
-```bash
-git clone https://github.com/Shrbuz/JargonBuster.git /var/www/standard-term
-cd /var/www/standard-term && git pull
-```
-
-然后让任意静态服务器指向该目录即可：
-
-- **Nginx**：参考 [`deploy/nginx.conf.example`](deploy/nginx.conf.example)
-- **宝塔面板**：参考 [`deploy/bt_add_site.py`](deploy/bt_add_site.py)（调 panelSite.AddSite 幂等注册纯静态站点）
-- **GitHub Pages**：仓库设置里选择根目录分支作为发布源
-- **Vercel / Netlify / Cloudflare Pages**：Framework Preset 选 Other / 无，发布目录填仓库根目录
-
-## 数据质量保障
-
-内容不是一次性生成的「水词条」，而是按统一规范维护、可自动校验：
-
-```bash
-node tools/validate.js   # 数据完整性校验（ID 唯一 / 分类存在 / 必填字段 / related 引用 / 文本规范）
-node tools/smoke.js      # 运行时冒烟测试（搜索 / 图鉴 / 路由与启动链路）
-```
-
-## 如何贡献
-
-### 添加一个词条
-
-1. Fork 仓库，找到词条所属分类的数据文件（如后端词条进 `assets/js/data/terms.backend.js`）；
-2. 按下方字段模板追加对象，保持既有「讲人话」文风；
-3. 运行校验 `node tools/validate.js`，直到输出「全部通过 ✓」；
-4. 提交 Pull Request，标题写明新增词条。
-
-### 词条字段规范（核心字段）
-
-| 字段 | 必填 | 说明 |
+| 项 | 上游 | 本仓库 |
 | --- | --- | --- |
-| `id` | ✓ | 全局唯一，小写英文连字符，如 `connection-pool` |
-| `en` / `zh` | ✓ | 英文原名 / 中文名 |
-| `aliases` | - | 别名数组，参与搜索 |
-| `cat` | ✓ | 分类 id（须在 `categories.js` 中已定义） |
-| `tags` | ✓ | 2~4 个标签 |
-| `level` | ✓ | `core` / `common` / `advanced` |
-| `summary` | ✓ | 一句话定义 ≤40 字 |
-| `plain` | ✓ | 数组 2~3 段通俗讲解，共 200~350 字 |
-| `analogy` | ✓ | 一句生活类比 |
-| `talk.good` / `talk.bad` | ✓ | 对 AI 的准确说法示例 / 含糊说法及问题 |
-| `misconceptions` | ✓ | 1~2 条常见误解 |
-| `related` | - | 相关词条 id 数组（必须真实存在） |
-| `visual` | - | `{kind:'svg',id}` / `{kind:'anim',id}` / `{kind:'img',src 或 pending:true}` |
+| 品牌 | 浆果 · 标准术语网 / StandardTerm | JargonBuster 术语手册（`assets/js/site.js` 集中配置） |
+| 部署 | 任选静态托管，附 Nginx / 宝塔脚本 | 只用 GitHub Pages + GitHub Actions，推送即校验并部署 |
+| 访问统计 | 自托管 `/feedback/stats`（需服务端进程） | 已移除，纯静态无后端依赖 |
+| 反馈表单 | 右下角悬浮按钮，POST `/feedback/` | 已移除（无服务端时形同死链） |
+| 作者个人外链 | 页脚 4 个 | 已清理 |
+| 机器可读接口 | 无 | `terms.json` / `llms.txt` / `llms-full.txt`（`node tools/export-agent.js`） |
+| 品牌与署名守护 | 无 | `tools/smoke.js` 内置断言：不含作者外链、保留 `Shrbuz (2026)` 与 CC BY-SA 4.0 声明 |
+| 服务器部署脚本 | `deploy/` 目录 | 已删除 |
 
-### 添加一个图鉴元素
+词条内容、图解动画、图鉴模块、路由与搜索保持上游实现不变，便于持续同步上游更新。
 
-1. 在 `assets/js/data/visual-elements.js` 找到所属分组追加元素（`id / name / en / aliases / desc / demo`，可选 `term` 关联词条）；
-2. 在 `assets/js/visual-demos.js` 注册同名 `demo` 标本：纯静态 HTML，类名 `vd-*` 前缀，颜色只用设计令牌；
-3. 需要新样式时在 `assets/css/visual-page.css` 补充，运行 `node tools/smoke.js` 直到「全部通过 ✓」。
+## 本地预览
 
-### 贡献守则
+```bash
+node tools/serve.js          # → http://localhost:8080
+# 也可以直接双击 index.html（file:// 同样可用）
+```
 
-- 讲人话：先说结论再展开，避免论文腔；可用「你」称呼读者
-- 不臆造：不确定的 API 行为、数字参数宁可泛化表述，不要编造
-- 克制配图：只在真正有助于理解的词条加 visual，其余保留槽位
-- 一个 PR 聚焦一件事：加词条、修文案、调样式分开提交
+改完词条后跑这三条（CI 也按这个顺序执行）：
+
+```bash
+node tools/validate.js        # 字段 / ID 唯一 / related 引用 / 文案规范
+node tools/smoke.js           # 运行时冒烟：搜索、路由、图鉴挂载、品牌与署名断言
+node tools/export-agent.js    # 重新生成 terms.json / llms.txt / llms-full.txt
+```
 
 ## 目录结构
 
-```
-standard-term/
-├── index.html              # 单页入口（hash 路由，可直接双击打开）
-├── docs/                   # 文档与演示截图
+```text
+vibe-glossary/
+├── index.html                      # 唯一页面（hash 路由 #/t/<id>、#/c/<cat>、#/visuals ...）
 ├── assets/
-│   ├── css/                # 设计令牌 / 布局 / 视图 / 详情 / 图鉴 / 动画
-│   ├── js/
-│   │   ├── data/           # 十大分类词条数据 + 图鉴元素/风格/库数据（内容都在这）
-│   │   ├── visuals.js      # SVG 图解注册表
-│   │   ├── visual-demos.js # 图鉴元素呈现效果注册表
-│   │   ├── ui-style-demos.js # UI 风格小样注册表（同一组件套件 × 多风格皮肤）
-│   │   ├── anims.js        # 动画注册表
-│   │   └── …               # 数据聚合 / 搜索 / 组件 / 视图 / 路由 / 入口
-│   └── img/                # 图片媒体槽位
+│   ├── css/                        # tokens / base / views / detail / visual-page / ui-extra / anims
+│   └── js/
+│       ├── site.js                 # ★ 站点品牌配置（名称、标语、仓库地址）
+│       ├── data/categories.js      # 10 个分类
+│       ├── data/terms.*.js         # 10 个词条文件（466 条，唯一内容源）
+│       ├── data/visual-elements.js # 前端元素图鉴数据
+│       ├── data/ui-styles.js|ui-libs.js  # UI 风格 / UI 库图鉴数据
+│       ├── visuals.js|anims.js     # 27 张 SVG 图解 / 20 个动画注册表
+│       ├── visual-demos.js|ui-style-demos.js  # 图鉴呈现效果注册表
+│       ├── export.js               # 图鉴导出 PNG（依赖 vendor/modern-screenshot）
+│       └── router / views / components / search / data / store / main ...
 ├── tools/
-│   ├── validate.js         # 数据完整性校验（零依赖）
-│   ├── smoke.js            # 运行时冒烟测试
-│   └── serve.js            # 本地预览服务器
-├── deploy/
-│   └── nginx.conf.example  # Nginx 配置示例
+│   ├── validate.js                 # 数据校验（零依赖）
+│   ├── smoke.js                    # 运行时冒烟（零依赖，Node 内模拟 DOM）
+│   ├── export-agent.js             # 生成 terms.json / llms.txt / llms-full.txt
+│   └── serve.js                    # 本地预览
+├── .github/workflows/deploy.yml    # 校验 → 冒烟 → 导出检查 → Pages 部署
+├── terms.json / llms.txt / llms-full.txt   # 机器可读产物（由 export-agent.js 生成，需提交）
+├── AGENTS.md                       # 给编程智能体的改稿约定
+├── LICENSE                         # 代码 MIT
+├── LICENSE-content                 # 内容 CC BY-SA 4.0（上游原件，勿删）
 └── README.md
 ```
 
-## 授权
+## 改品牌 / 换域名（4 处）
 
-- 站点代码：**MIT**（见 [`LICENSE`](LICENSE)）
-- 词条内容：**CC BY-SA 4.0**（见 [`LICENSE-content`](LICENSE-content)，转载须署名并以相同方式共享）
+1. `assets/js/site.js`：`name`、`short`、`brandEn`、`url`、`repo`。
+2. `index.html`：`<title>`、`meta description`、`.brand-name` / `.brand-sub`、页脚文字与仓库链接。
+3. `tools/smoke.js` 的「站点品牌与署名」断言：把 `'JargonBuster 术语手册'` 换成新品牌名。
+4. 若换仓库地址：`.github/workflows/deploy.yml` 无需改（全用相对路径），只需改 `site.js` 的 `repo` 与 `index.html` 页脚。
+
+> 署名断言（`Shrbuz (2026)` + `CC BY-SA 4.0`）**不要删**——这是内容许可的硬性要求，CI 会拦。
+
+## 部署到 GitHub Pages
+
+1. 在 GitHub 新建公开仓库（建议 `vibe-glossary`），把本目录推上去：
+   ```bash
+   git add -A && git commit -m "chore: fork 改造（品牌、Actions 部署、Agent 导出）"
+   git remote add origin https://github.com/<用户名>/vibe-glossary.git
+   git push -u origin main
+   ```
+   > 本仓库的 `upstream` 远程已指向 `Shrbuz/JargonBuster`，`origin` 留给你自己的仓库。
+2. 仓库 **Settings → Pages → Build and deployment**，Source 选择 **GitHub Actions**（不是「从分支部署」）。
+3. 推送后 Actions 自动执行：`validate` → `smoke` → 导出文件一致性检查 → 上传并部署；任一环节失败都不会上线。
+4. 绑定自定义域名：**Settings → Pages → Custom domain** 填 `terms.110910.xyz`，在 DNS 添加 `CNAME` 记录指向 `<用户名>.github.io.`，等证书签发后勾选 **Enforce HTTPS**。
+
+> 注意：发布源为 GitHub Actions 时，仓库里的 `CNAME` 文件会被忽略，域名只在 Settings 里设置；这与「从分支部署」的行为相反，是最容易踩的坑。
+
+## 同步上游更新
+
+```bash
+git fetch upstream
+git merge upstream/main        # 或 git rebase upstream/main
+```
+
+预期冲突点只有四处，按「保留本站品牌 + 接受上游内容」处理：
+
+- `index.html`：页脚与品牌块（保留本站版本，注意**不要**把上游的 `feedback.js` / `stats.js` / 个人外链带回来）
+- `assets/js/views.js`：标题后缀已改为 `SITE.short`，上游若改了标题文案需手工合并
+- `assets/js/visual-demos.js`：两处示例文案已改成「术语手册」
+- `tools/smoke.js`：本仓库删掉了「访问统计」断言块，并新增了品牌/署名断言块
+
+合并后必须重跑三条命令，并 `git add terms.json llms.txt llms-full.txt`。
+
+## 许可与署名
+
+- **站点代码**：MIT，见 [`LICENSE`](LICENSE)。
+- **词条内容**（`assets/js/data/terms.*.js` 中的释义、类比、示例等）：**CC BY-SA 4.0**，署名 **Shrbuz (2026)**，来源 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster)。本仓库作为演绎作品同样以 CC BY-SA 4.0 发布；页脚与「关于本站」已保留署名与许可链接。详见 [`LICENSE-content`](LICENSE-content)。
+- **由内容派生的产物**（`terms.json`、`llms.txt`、`llms-full.txt`）随内容一同以 CC BY-SA 4.0 发布。
+- 若把上游词条改写成自己的表述，仍属演绎作品，署名与相同方式共享的义务不变；只有完全重写、不沿用上游表达的条目才可另定许可。
+
+## 后续可做（按价值排序）
+
+1. 每月 `git fetch upstream && git merge upstream/main`，吸收新增词条。
+2. 按自己技术栈补 10~20 条 `talk.good`（可直接照抄给 AI 的句式），这是上游最薄、个人化收益最高的部分。
+3. 在 `assets/css/tokens.css` 换掉 `--accent` 与 `index.html` 的 favicon，做出与上游的视觉区分。
+4. 把 `llms.txt` 加进常驻 Agent 配置或做成 Skill，让「查术语 → 改写成准确需求」进入日常工作流。
+5. 评估是否需要把 hash 路由换成真实路径（需构建，会破坏「零构建」取舍，暂不建议）。

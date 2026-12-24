@@ -1,0 +1,526 @@
+# JargonBuster 术语手册
+
+> 把技术黑话讲成人话。共 466 条技术术语，每条含一句话定义、通俗讲解、生活类比、「怎么对 AI 说」的准确与含糊说法、常见误解。
+
+## 机器可读接口
+
+- `terms.json`：全量结构化词条（推荐优先读取）
+- `llms-full.txt`：全量正文纯文本，适合直接放进上下文
+- `llms.txt`：本索引
+
+## 给 AI Agent 的使用约定
+
+1. 回答或澄清技术需求前，先按下方索引定位 `id`，再读取 `terms.json` 中的对应条目。
+2. 向用户转述需求时，优先复用 `talk.good` 的句式（对象 + 约束 + 可验证结果），不要复述 `talk.bad`。
+3. 索引未收录的概念直接说明「本站未收录」，不要编造本站条目。
+
+## 分类
+
+- `basics` 编程基础（36 条）
+- `dsa` 数据结构与算法（35 条）
+- `frontend` 前端（150 条）
+- `backend` 后端（38 条）
+- `database` 数据库（34 条）
+- `network` 网络协议（35 条）
+- `git` Git 协作（32 条）
+- `engineering` 工程实践（36 条）
+- `architecture` 架构设计（34 条）
+- `ai` AI 与大模型（36 条）
+
+## 词条索引
+
+### 编程基础 / Programming Basics
+
+- `variable-and-constant` 变量与常量 / Variable & Constant —— 变量是给数据起的名字，值可以随时换；常量是赋值后就不许再改的名字。
+- `function` 函数 / Function —— 函数是一段打包好、可反复调用的操作：给它输入（参数），它给你输出（返回值）。
+- `parameter` 形参与实参 / Parameter vs Argument —— 形参是函数定义里的占位符名字，实参是调用时真正传进去的值。
+- `return-value` 返回值 / Return Value —— 返回值是函数执行完交回给调用方的结果；不写返回时多数语言默认返回空值。
+- `scope` 作用域 / Scope —— 作用域决定一个名字在代码的哪些范围内可见、可用。
+- `closure` 闭包 / Closure —— 闭包是函数连同它创建时所处作用域的“打包记忆”：函数走到哪，都能记住出生地的变量。
+- `callback` 回调函数 / Callback —— 回调是把「事成之后再执行的函数」当作参数先交给别人，任务完成后由对方回头调用。
+- `recursion` 递归 / Recursion —— 递归是函数在自己内部调用自己的技巧，必须有终止条件防止无限套娃。
+- `exception-handling` 异常处理 / Exception Handling —— 程序给意外情况预留的应急通道：try 里冒险，catch 里兜底，finally 收尾。
+- `event-loop` 事件循环 / Event Loop —— 让 JS 单线程也能“同时”处理多件事的调度机制：调用栈一空就去任务队列取活儿。
+- `mutable-immutable` 可变与不可变 / Mutable & Immutable —— 可变对象改的是本体；不可变对象的任何“修改”都产生新副本，旧值永不改变。
+- `data-type` 数据类型 / Data Type —— 数据类型规定一个值属于哪一类（数字、文本、布尔……），决定它能做什么运算。
+- `strong-vs-weak-typing` 强类型与弱类型 / Strong vs Weak Typing —— 强类型轻易不许把不相干的类型混着运算；弱类型会悄悄隐式转换，方便但易埋雷。
+- `static-vs-dynamic-typing` 静态类型与动态类型 / Static vs Dynamic Typing —— 静态类型在编译期检查类型错误，动态类型到运行期才发现——前者早失败，后者更灵活。
+- `compiled-vs-interpreted` 编译型与解释型 / Compiled vs Interpreted —— 编译型先整体翻译成机器码再运行；解释型边翻译边执行——前者跑得快，后者更灵活。
+- `library-vs-framework` 库与框架 / Library vs Framework —— 库是你主动调用的一组工具；框架是替你安排流程的骨架——区别在于控制权在你手里还是在它手里。
+- `operator-precedence` 运算符与优先级 / Operator Precedence —— 一个表达式里先算谁由优先级和结合性决定：先乘除后加减就是最朴素的例子。
+- `expression-vs-statement` 表达式与语句 / Expression vs Statement —— 表达式算出值、语句执行动作：return、if、循环都是语句，1+1 是表达式。
+- `type-coercion` 类型转换 / Type Coercion —— 类型在运算中自动转换叫隐式转换：'5' + 3 得 '53' 是拼接，'5' - 3 得 2 是相减。
+- `null-vs-undefined` 空值与未定义 / Null vs Undefined —— null 是「有意的空」，undefined 是「没给值」：两者都表示没有，语义不同。
+- `array-high-order` 数组高阶方法 / High-Order Array Methods —— map/filter/reduce 用函数描述「怎么变」而非「怎么循环」，让数组处理更声明式。
+- `object-key-value` 对象与键值对 / Object & Key-Value —— 对象是一组键到值的映射：用名字（键）取数据（值），是描述事物的基本容器。
+- `iteration` 循环与遍历 / Iteration & Loops —— for/while 让一段代码反复执行：管好退出条件，否则就是死循环。
+- `string-immutability` 字符串与不可变性 / String Immutability —— 字符串一旦创建就不能改：拼接其实是造了个新串，原串原封不动。
+- `naming-conventions` 命名规范 / Naming Conventions —— 变量/函数/类的命名有约定：camelCase 变量、PascalCase 类、常量全大写，一眼识身份。
+- `debugger-breakpoint` 调试与断点 / Debugger & Breakpoints —— 断点让程序在指定行暂停，逐行查看变量和调用栈——比打印日志定位快得多。
+- `error-handling-pattern` 错误处理模式 / Error Handling Patterns —— 处理出错有三种套路：抛异常、返回错误码、返回值加错误对象，各有利弊。
+- `pure-function-side-effect` 纯函数与副作用 / Pure Function & Side Effects —— 纯函数同样输入永远同样输出、且不碰外部状态；副作用是改全局、读写 IO 这类外部影响。
+- `reference-vs-value` 引用与值语义 / Reference vs Value —— 基础类型传值（拷贝一份），对象数组传引用（共享同一份）：改引用会互相影响。
+- `hoisting` 变量提升 / Hoisting —— var 和函数声明会被「提升」到作用域顶部：先使用后声明不报错，但值是 undefined。
+- `syntactic-sugar` 语法糖 / Syntactic Sugar —— 语法糖是让写法更好看的等价替换：本质没变，只是省键盘、更好读。
+- `first-class-function` 一等公民函数 / First-Class Functions —— 函数能像变量一样被传递、返回、存储，才能有回调、高阶函数和闭包。
+- `module-scope` 模块与作用域隔离 / Module & Scope Isolation —— 模块把代码装进自己的作用域，只暴露想暴露的（export），避免全局命名冲突。
+- `immutable-data` 不可变数据 / Immutable Data —— 数据创建后不再修改，每次变更生成新数据：省心但要注意性能与内存。
+- `boolean-short-circuit` 短路求值 / Short-Circuit Evaluation —— && 左侧为假、|| 左侧为真时，右侧不再执行——这叫短路，常被用来做条件执行。
+- `code-comments` 注释与文档 / Code Comments & Docs —— 注释解释「为什么」而非「是什么」：好的代码自解释，注释补上下文和意图。
+
+### 数据结构与算法 / Data Structures & Algorithms
+
+- `array` 数组 / Array —— 一段连续内存里按顺序存放的同组数据，靠下标一步直达。
+- `linked-list` 链表 / Linked List —— 节点散落在内存各处、靠指针手拉手的链式结构，插删快但找得慢。
+- `stack` 栈 / Stack —— 后进先出的一摞盘子：最后放上去的最先被拿走。
+- `queue` 队列 / Queue —— 先进先出的一条管道：先来的任务先被处理，公平且有序。
+- `hash-table` 哈希表 / Hash Table —— 给每个键算出一个「柜门号」直接存取的结构，平均 O(1) 的按键查找。
+- `tree` 树 / Tree —— 一对多分支的层级结构：有一个根，层层展开，叶子没有孩子。
+- `binary-search-tree` 二叉搜索树 / Binary Search Tree —— 左小右大的二叉树：每次比较排除一半，查找如同猜数字游戏。
+- `graph` 图 / Graph —— 顶点加边的网状结构：万物关系建模的万能底座。
+- `big-o-notation` 时间复杂度 / Big O Notation —— 描述数据量变大时耗时如何增长的记号：看趋势，不看具体毫秒。
+- `space-complexity` 空间复杂度 / Space Complexity —— 算法运行要额外占用多少内存的增长趋势，S(n) 记之。
+- `sorting-algorithm` 排序算法 / Sorting Algorithms —— 把乱序变成有序的一族算法；日常直接用内置 sort，面试才手写。
+- `binary-search` 二分查找 / Binary Search —— 在有序数据里每次对半排除一半的查找法，O(log n) 的效率担当。
+- `bfs` 广度优先搜索 / BFS —— 像水波一样一圈圈向外探索的搜索策略，天然适合找「最少步数」。
+- `dfs` 深度优先搜索 / DFS —— 一条路走到黑的探索策略：撞墙才回头的递归式遍历。
+- `dynamic-programming` 动态规划 / Dynamic Programming —— 把大问题拆成重叠小问题、每个只算一次并存下答案的解题框架。
+- `time-complexity-common` 常见时间复杂度 / Common Time Complexities —— O(1) 常数、O(log n) 对数、O(n) 线性、O(n²) 平方：量级决定算法能否撑住数据规模。
+- `sorting-comparison` 排序算法对比 / Sorting Algorithms Comparison —— 冒泡/选择/插入是 O(n²) 的入门三兄弟，快排/归并是 O(n log n) 的生产主力。
+- `quick-sort` 快速排序 / Quick Sort —— 选基准、分区（小的左大的右）、递归两半：平均 O(n log n) 的排序主力。
+- `merge-sort` 归并排序 / Merge Sort —— 把数组对半拆到底、再两两合并成有序：稳定、稳定 O(n log n)，代价是 O(n) 额外空间。
+- `heap` 堆 / Heap —— 堆是完全二叉树，父节点总比子节点大（大顶堆）或小：取最大/最小元素只要 O(1)。
+- `priority-queue` 优先队列 / Priority Queue —— 出队不看先后看优先级：最紧急的先走，通常用堆实现，入队出队都是 O(log n)。
+- `hash-collision` 哈希冲突 / Hash Collision —— 不同键算出同一个桶叫冲突：链地址法挂链表、开放寻址法找下一个空位。
+- `trie` 前缀树 / Trie (Prefix Tree) —— 把字符串按字符拆成树路径共享前缀：前缀查询、自动补全、敏感词匹配的利器。
+- `balanced-tree` 平衡二叉树 / Balanced Binary Tree —— 让树左右高度尽量接近，保证查找稳定 O(log n)：AVL 更严、红黑树更实用。
+- `b-tree` B 树 / B-Tree —— 一个节点存多个键、子节点也多个：矮胖的树，一次磁盘 IO 读一批键，数据库索引的地基。
+- `adjacency-list` 邻接表 / Adjacency List —— 图用「每个顶点记录它的邻居列表」来存：省空间，遍历邻居也快，稀疏图首选。
+- `dijkstra` Dijkstra 最短路 / Dijkstra's Algorithm —— 从起点出发不断「贪心」选取当前最近未确定点并松弛邻居：求非负权图单源最短路。
+- `topological-sort` 拓扑排序 / Topological Sort —— 给有向无环图排出「谁先谁后」的线性顺序：编译依赖、课程先修、任务调度都在用。
+- `two-pointers` 双指针 / Two Pointers —— 用两个游标在一个数组上配合移动（同向/对向/快慢），把 O(n²) 压到 O(n)。
+- `sliding-window` 滑动窗口 / Sliding Window —— 固定或伸缩一个连续区间在数组上滑动，用「加右端、减左端」把子数组问题从 O(n²) 降到 O(n)。
+- `greedy-algorithm` 贪心算法 / Greedy Algorithm —— 每一步都选当前看起来最优的解，期望全局最优：快，但只在特定问题成立。
+- `backtracking` 回溯算法 / Backtracking —— 一条路走到黑，不行就退回换一条（剪枝）：穷举所有可能，适合排列组合、N 皇后。
+- `divide-and-conquer` 分治算法 / Divide and Conquer —— 把大问题拆成同构小问题、分别解决再合并：快排、归并、二分都是它的化身。
+- `memoization` 记忆化 / Memoization —— 把重复计算的中间结果存下来直接复用：递归翻倍的斐波那契瞬间变线性。
+- `lru-cache` LRU 缓存 / LRU Cache —— 容量满时淘汰「最久没被用」的项：哈希表 + 双向链表，读写在 O(1) 完成。
+
+### 前端 / Frontend
+
+- `dom` DOM 文档对象模型 / DOM —— 浏览器把 HTML 解析成的树形对象：JS 通过增删改查它来驱动页面。
+- `virtual-dom` 虚拟 DOM / Virtual DOM —— 用 JS 对象描述真实 DOM 的轻量副本：先算差异，再最小化更新页面。
+- `component` 组件 / Component —— 把结构、样式、逻辑打包成的独立积木块：页面由组件拼装而成。
+- `state` 状态 / State —— 会随交互变化的数据：状态一变，界面跟着变——UI 是状态的投影。
+- `state-management` 状态管理 / State Management —— 当多个组件共享状态时，把它们集中存放、按规矩读写的解决方案。
+- `reactive-binding` 响应式与数据绑定 / Reactive Data Binding —— 数据与视图自动同步的机制：改数据界面即更新，双向绑定则表单输入也回写数据。
+- `spa` 单页应用 SPA / SPA —— 整个应用只有一张 HTML 页面：切路由靠 JS 动态换内容，不发起新的页面加载。
+- `ssr` 服务端渲染与预渲染 / SSR / SSG —— 让 HTML 在服务器就拼好再送达：首屏直出、爬虫可见，SPA 的两大痛点一并解决。
+- `routing` 前端路由 / Routing —— 在前端根据 URL 决定显示哪个视图：不刷新页面也能拥有真实的地址与历史。
+- `bundler` 打包与构建 / Bundler —— 把散落的源码加工成浏览器可直接运行的产物：合并、压缩、转译、分包。
+- `hmr` 热更新 HMR / HMR —— 改代码后只把变更模块推送进浏览器就地替换，不刷新页面、不丢失现场。
+- `cdn` 内容分发网络 CDN / CDN —— 把静态资源缓存到全球各地的边缘节点，用户就近取货，主服务器得以喘息。
+- `cors` 跨域 CORS / CORS —— 浏览器的同源安全策略：跨站请求必须获得目标服务器的明确许可。
+- `cookie` Cookie / Cookie —— 浏览器自动随身携带的小纸条：服务器种下、每次同源请求自动带回。
+- `web-storage` 本地存储 Web Storage / LocalStorage / sessionStorage —— 浏览器键值对存储：LocalStorage 持久留存，sessionStorage 关页即清。
+- `reflow-repaint` 重排与重绘 / Reflow & Repaint —— 几何变了要重排（最贵），仅外观变了只需重绘；减少它们是渲染优化的核心。
+- `promise-async-await` Promise 与 async/await / Promise & async/await —— 组织异步流程的现代语法：写起来像同步，执行仍是异步，告别回调套娃。
+- `event-bubbling-delegation` 事件冒泡·捕获与委托 / Event Bubbling & Delegation —— 点击事件先自上而下捕获、再自下而上冒泡；借冒泡在父节点统一监听就是事件委托。
+- `debounce-throttle` 防抖与节流 / Debounce & Throttle —— 防抖等停下再办，节流按固定频率办：驯服 scroll/input 这类高频事件。
+- `race-condition` 竞态条件 / Race Condition —— 多个异步操作以意外顺序完成，慢的旧结果覆盖新的新结果——前端最高频的灵异 bug。
+- `lifecycle` 组件生命周期 / Lifecycle —— 组件的一生三幕：挂载、更新、卸载；副作用跟着时机安家才能善终。
+- `hooks` Hooks 与组合式 API / Hooks / Composition API —— Hooks 与组合式 API：把有状态的逻辑打包成可复用的函数单元。
+- `one-way-data-flow` 单向数据流 / One-Way Data Flow —— 数据只能父传子单向流动，子组件想改必须 emit 事件请父级出手——秩序来自单行道。
+- `list-key` 列表 key 与 diff / List Key & Diff —— key 是列表元素的身份证：框架凭它判断谁是谁，决定复用更新还是推倒重建。
+- `controlled-uncontrolled` 受控与非受控组件 / Controlled & Uncontrolled —— 表单值由 state 驱动为受控，交给 DOM 自己保管为非受控——两种哲学各有主场。
+- `css-box-model` 盒模型与 box-sizing / Box Model —— 元素由内到外四层套娃：内容区、内边距、边框、外边距；box-sizing 定 width 边界。
+- `css-cascade` 层叠与优先级 / Cascade & Specificity —— 样式冲突按来源、特异性、书写顺序裁决：读懂层叠才能解释样式为何不生效。
+- `flex-grid` Flex 与 Grid 布局 / Flexbox & Grid —— Flex 解决一维排队（行或列），Grid 解决二维棋盘（行列同时定）：现代布局双引擎。
+- `responsive-design` 响应式布局与移动端适配 / Responsive Design —— 一套代码适配手机到大屏：视口 meta、断点媒体查询与流式单位。
+- `seo` SEO 搜索引擎优化 / SEO —— 让搜索引擎读懂并愿意排名你的页面：语义化结构、TDK 三要素、可抓取性是地基。
+- `lazy-loading` 懒加载与按需加载 / Lazy Loading —— 首屏用不到的资源先别拉：路由分包、组件动态导入、图片进入视口再请求。
+- `http-client` fetch 与请求封装 / fetch & Request Client —— 原生 fetch 与生产级请求封装：拦截器、取消超时、统一错误分支。
+- `button` 按钮 / Button —— 触发一次动作的点击控件；按优先级分主/次/幽灵/危险等变体。
+- `icon-button` 图标按钮 / Icon Button —— 只有图标的按钮：省空间，但必须配可读名称（aria-label）。
+- `text-input` 输入框 / Text Input —— 单行文本录入控件；配套标签、占位符、清空与校验反馈。
+- `textarea` 多行文本框 / Textarea —— 多行文本录入区；可配初始行数、字数上限与自适应高度。
+- `select-dropdown` 下拉选择 / Select —— 从固定候选中单选/多选；注意原生 select 与自定义组件的差异。
+- `checkbox` 复选框 / Checkbox —— 可多选的勾选框；有半选态（indeterminate），批量操作场景的标配。
+- `radio-group` 单选组 / Radio Group —— 一组互斥选项只能选其一；选项过多时应改用下拉或分段控件。
+- `switch-toggle` 开关 / Switch —— 二值状态的即时开关：切换即生效，破坏性开关要二次确认。
+- `slider` 滑块 / Slider —— 拖拽取值的控件：连续范围或离散档位，注意回调节流。
+- `date-picker` 日期选择器 / Date Picker —— 日期/时间/范围选择控件；格式、时区与禁用日期是三大坑。
+- `file-upload` 文件上传 / File Upload —— 选择并上传文件：类型大小校验、进度、失败重试是基本盘。
+- `search-input` 搜索框 / Search Input —— 带图标与清空按钮的输入框；联想、防抖、回车与键盘导航是标配。
+- `card` 卡片 / Card —— 把一组相关信息包成独立小方块：标题、内容、操作三段式。
+- `table` 表格 / Table —— 行列展示数据的主力组件：排序、筛选、分页、行操作是标配。
+- `list-view` 列表 / List View —— 纵向堆叠的条目集合：头像 + 主副标题 + 右侧操作的经典结构。
+- `badge` 徽标 / Badge —— 附在图标/文本上的计数或红点：未读、通知、状态量的视觉提示。
+- `tag-chip` 标签 / Chip / Tag & Chip —— 小尺寸类别标记：可着色表状态、可关闭、可点击筛选。
+- `avatar` 头像 / Avatar —— 展示人/实体的图形：图片、首字、图标三级方案与统一尺寸。
+- `progress-bar` 进度条 / Progress —— 展示任务完成度：线性/环形，含百分比、状态色与不确定态。
+- `star-rating` 星级评分 / Rating —— 1~5 星打分控件：可只读展示或可交互打分，半星与 hover 预览是细节。
+- `timeline` 时间线 / Timeline —— 按时间轴纵向排列的事件流：点、线、内容三段式，记录进展轨迹。
+- `tree-view` 树形控件 / Tree —— 层级数据的展开/折叠展示：目录、组织架构、权限树的通用形态。
+- `tabs` 标签页 Tab / Tabs —— 同一区域多面板切换：Tab 页是内容平铺展示的第一沟通词。
+- `accordion` 折叠面板 / Accordion —— 标题栏点击展开/收起内容区：FAQ、分组表单、层级精简的利器。
+- `modal` 弹窗 / Modal / Dialog —— 盖在页面上的模态层：遮罩、标题、内容、操作区，聚焦单个任务。
+- `confirm-dialog` 确认框 / Confirm Dialog —— 危险或不可逆操作前的最后一道闸：说清后果、给逃生舱。
+- `drawer` 抽屉 / Drawer —— 从屏幕边缘滑出的侧滑面板：保留上下文，适合列表-详情联动。
+- `popover` 气泡卡片 / Popover —— 点击元素后在其附近弹出的浮层：轻量操作与补充信息，含箭头与避让。
+- `tooltip` 文字提示 / Tooltip —— 悬停/聚焦时出现的简短解释文本：补语义、不打断、零交互。
+- `dropdown-menu` 下拉菜单 / Dropdown Menu —— 点按钮弹出的纵向操作清单：更多操作的标准归宿，含分组与危险项。
+- `carousel` 轮播 / Carousel —— 多张内容循环切换的展示位：自动播放、指示器、前后箭头三件套。
+- `marquee` 跑马灯 / Marquee —— 内容匀速循环滚动的长条（不是滚动条，也不是轮播）：公告栏、弹幕、行情条。
+- `banner` 横幅 / Banner —— 页面顶部的强调条：活动通知、新功能引导、紧急告警的一站式位置。
+- `toast` 轻提示 Toast / Toast —— 底部或顶部的短暂消息条：轻量提醒、自动消失、不打断操作。
+- `notification` 通知提醒框 / Notification —— 角落浮现、可停留可关闭的消息卡片：多条堆叠，面向重要异步事件。
+- `alert-banner` 提示条 Alert / Alert —— 页面内的状态条：成功/信息/警告/危险四色，可带图标与操作。
+- `spinner` 加载动画 / Spinner —— 表示「在加载」的旋转图标：局部按钮用、整页遮罩用，别让用户空等。
+- `skeleton-screen` 骨架屏 / Skeleton Screen —— 用灰色占位块预演页面结构：加载完成前先告诉用户「这里有内容」。
+- `empty-state` 空状态 / Empty State —— 没有数据时不能白屏：插画 + 说明 + 行动按钮引导下一步。
+- `result-page` 结果页 / Result Page —— 操作结束后的独立页面：成功/失败/信息三态，配主次行动按钮。
+- `navbar` 顶部导航栏 / Navbar —— 页面顶部通栏：品牌、主导航、操作区三段落，全局可见。
+- `sidebar` 侧边导航 / Sidebar —— 左侧竖向导航：放得下更多入口，后台系统的默认形态，可折叠。
+- `footer` 页脚 / Footer —— 页面底部信息区：版权、备案、链接与快捷入口，容易被忽略但要说清。
+- `breadcrumb` 面包屑 / Breadcrumb —— 显示当前位置的层级路径：首页 / 分类 / 当前页，可逐级回跳。
+- `pagination` 分页 / Pagination —— 把大数据切成多页：页码、上一页/下一页、总条数与跳页是标配。
+- `steps` 步骤条 / Steps —— 横向展示流程进度：当前步骤高亮、已完成打勾、后续置灰待执行。
+- `back-to-top` 返回顶部 / Back To Top —— 右下角浮动按钮：滚动超过一定距离出现，一键回顶。
+- `placeholder-text` 占位文案 / Placeholder —— 输入框灰字示例文案：告诉用户该填什么格式，不是字段说明。
+- `divider` 分割线 / Divider —— 水平/垂直细分区域的分隔线：可带标题文字，别用 border 硬凑。
+- `border-radius` 圆角 / Border Radius —— 元素的圆角半径；全局应遵循统一刻度（radius token），不逐处乱写。
+- `shadow-elevation` 阴影与层级 / Shadow / Elevation —— 用阴影表达元素在 Z 轴的高度：悬浮、弹层、吸顶各有档位。
+- `primary-color` 主色 / Primary Color —— 品牌主题色：按钮、链接、选中态统一用它，色值全站走 token。
+- `dark-mode` 暗色模式 / Dark Mode —— 深色背景主题：配色不是简单反色，需要整套独立校准。
+- `z-index` 层级 z-index / Z-Index —— 层叠上下文里的纵向优先级：弹窗盖住内容，用统一档位而非天文数字。
+- `typography` 字体排印 / Typography —— 字号/字重/行高的层级体系：标题、正文、辅助文字各安其位。
+- `interactive-states` 交互四态 / Interactive States —— hover/focus/active/disabled 四态：可交互元素的完整状态设计，缺一不可。
+- `disabled-state` 禁用态 / Disabled State —— 元素不可操作时的视觉与行为：置灰 + 不响应，并给理由提示。
+- `error-state` 错误态 / Error State —— 出错时的正式反馈：位置就近、文案可行动、必要时给重试。
+- `transition-animation` 过渡与动效 / Transition & Animation —— 状态变化时的平滑过渡：150-250ms 为主，为反馈服务而非炫技。
+- `dashboard` 仪表盘 / Dashboard —— 数据概览首页：指标卡、图表、表格的组合，一眼看清业务全貌。
+- `landing-page` 落地页 / Landing Page —— 以转化为目标的单页：首屏主张、卖点、证据、行动召唤层层递进。
+- `login-page` 登录页 / Login Page —— 账号入口页：表单、验证码、第三方登录、错误与找回流程的集合。
+- `detail-page` 详情页 / Detail Page —— 聚焦单个对象的信息全景：概览区、属性表、关联内容与操作。
+- `not-found-page` 404 页面 / Not Found Page —— 访问不存在的地址时：别让用户撞墙，给引导回到正轨。
+- `form` 表单 / Form —— 收集结构化输入的完整页面：字段区、校验规则、提交状态与反馈。
+- `position` CSS 定位 / CSS Position —— position 决定元素是否脱离文档流：相对、绝对、固定、吸顶四种各有定位基准。
+- `overflow` 溢出与滚动 / Overflow —— 内容超出容器怎么处理：visible 露出、hidden 裁掉、auto 出滚动条。
+- `text-overflow` 文字溢出与换行 / Text Overflow & Wrapping —— 文字收尾：white-space 管换行，text-overflow 出省略号。
+- `object-fit` 图片填充方式 / Object-Fit —— 图片进框怎么铺：cover 填满裁边，contain 完整留白，不然就变形。
+- `pointer-events` 指针事件与点击穿透 / Pointer Events —— pointer-events 决定元素是否响应指针：none 让点击穿透到下层。
+- `aspect-ratio` 宽高比与占位 / Aspect Ratio —— 给元素钉死宽高比，图片未加载也不跳版；老 hack 用 padding 撑占位。
+- `custom-properties` CSS 变量 / CSS Custom Properties —— CSS 变量用 var() 一次定义处处引用，还能运行时被 JS 和主题改。
+- `css-units` 长度单位 / CSS Units —— px 固定像素、rem 随根字号、em 随自身、vw/vh 随视口：选错单位就出尺寸怪。
+- `css-inheritance` CSS 继承 / CSS Inheritance —— 有些样式（color、font）会传给子元素叫继承；盒模型、定位这类不继承，需要自己写。
+- `css-specificity` CSS 优先级 / CSS Specificity —— 两个规则都命中时，按「权重」决胜负：id > 类/属性/伪类 > 元素/伪元素，!important 最大。
+- `css-pseudo-class` 伪类与伪元素 / CSS Pseudo Classes & Elements —— 伪类描述状态（:hover、:focus），伪元素造出不存在的部分（::before、::after），都靠选择器触发。
+- `css-animation-keyframes` CSS 动画与关键帧 / CSS Animations & Keyframes —— @keyframes 定义从哪到哪的关键帧，animation 属性控制时长、次数、曲线，全程 GPU 友好。
+- `css-transition` CSS 过渡 / CSS Transitions —— 属性值变化时平滑过渡：hover 改颜色、宽度，加 transition 就从突变变渐变。
+- `css-transform` CSS 变换 / CSS Transforms —— transform 平移/旋转/缩放元素而不影响文档流：GPU 加速，动画首选它而不是 top/left。
+- `stacking-context` 层叠上下文 / Stacking Context —— z-index 只在同一层叠上下文里比大小；父元素一设 opacity/transform/z-index，子元素的 z-index 就被关进小黑屋。
+- `html-semantic` 语义化标签 / Semantic HTML —— 用 header/main/article 等有含义的标签而不是全是 div：可读、好维护、对 SEO 和读屏友好。
+- `accessibility-basics` 无障碍基础 / Web Accessibility (a11y) —— 让网站能被读屏、键盘、弱视用户使用：alt、标签、对比度、焦点管理是四项基本功。
+- `viewport-meta` 视口与移动端适配 / Viewport & Mobile Adaptation —— <meta viewport> 告诉手机按真实屏幕宽度渲染而不是 980px 虚拟宽度，是移动端不缩放的前提。
+- `margin-collapse` 外边距塌陷 / Margin Collapse —— 垂直方向的相邻 margin 会合并取最大值而不是相加：上下间距经常「少了一半」就是它。
+- `css-float-clear` 浮动与清除 / Float & Clear —— float 让元素靠左/靠右并让文字环绕，脱离文档流；清除浮动是古老但必须会的收尾手段。
+- `image-formats` 图片格式与压缩 / Image Formats & Compression —— 照片用 WebP/AVIF、图标用 SVG、截图用 PNG：同一张图格式不同，体积能差好几倍。
+- `performance-core-web-vitals` 核心性能指标 / Core Web Vitals —— LCP 看加载多快、CLS 看布局稳不稳、INP 看交互响不响应：三个指标代表用户真实体验。
+- `component-props` Props 与组件通信 / Props & Component Communication —— 父组件通过 props 向子组件传数据，数据单向流动；层级太深时 props 钻取就该用状态管理或 context。
+- `form-validation` 表单校验与反馈 / Form Validation & Feedback —— 校验分前端即时校验和后端最终校验：给用户即时报错、标清错误字段，但不能只靠前端防数据。
+- `css-naming-methodology` CSS 命名方法论 / CSS Naming Methodology (BEM) —— BEM 用 块__元素--修饰 三层命名，把样式作用域锁死：class 一看就知道属于谁，不怕全局污染。
+- `pwa-offline` PWA 与离线能力 / PWA & Offline Capability —— PWA 用 Service Worker 缓存资源、manifest 支持添加到主屏：网站能像 App 一样离线可用。
+- `font-loading` 字体加载策略 / Font Loading & FOIT/FOUT —— 网页字体没加载完时文字要么隐形（FOIT）要么闪变（FOUT）：用 font-display: swap 和字体子集来缓解。
+- `utility-css` 原子化 CSS / Utility-First CSS (Tailwind) —— 用一堆单功能类（text-sm、p-4、flex）直接在 HTML 里拼样式：不用再想 class 名，但要克制。
+- `iframe` 内嵌框架 / Iframe —— iframe 在页面里嵌入另一个文档：适合第三方内容隔离，但要防点击劫持和性能开销。
+- `event-object` 事件对象与默认行为 / Event Object & Default Behavior —— 事件对象带着 target 等信息；preventDefault 拦默认行为（跳转、提交），stopPropagation 拦事件继续冒泡。
+- `rendering-blocking` 渲染阻塞资源 / Rendering-Blocking Resources —— CSS 和普通 script 会卡住首屏渲染：CSS 必须等、JS 可用 defer/async 延后，白屏往往就是它们。
+- `display-property` display 与盒型 / Display Property & Box Types —— display 决定元素的盒型：block 独占一行、inline 排成一行、inline-block 两者兼顾，是布局错乱的常见源头。
+- `gradient` 渐变 / Gradient —— 颜色间的平滑过渡：linear 沿方向、radial 从中心、conic 绕一圈，背景按钮文字全能用。
+- `opacity` 透明度 / Opacity —— 元素的透与不透：100% 全实、40% 退后——禁用置灰、遮罩压暗、阴影过渡全靠它。
+- `favicon` 网站图标 / Favicon —— 浏览器标签页上代表网站的小图标：16px 里也要一眼认出你是谁。
+- `fab` 悬浮按钮 / Floating Action Button —— 悬浮在内容之上、常驻屏幕角落的圆形主操作按钮，代表页面最核心的一个动作。
+- `input-number` 数字输入框 / Input Number —— 只能输入数字的输入框，常配 +/- 步进按钮，可限定范围与步长。
+- `tab-bar` 底部标签栏 / Tab Bar —— App 底部的一排平级入口，3-5 个图标配文字，是移动端应用的第一导航。
+- `statistic` 数值统计 / Statistic —— 突出展示一个关键数字的卡片：大号数值+标题+可选的环比变化，是仪表盘的基本单元。
+- `masonry` 瀑布流 / Masonry —— 列宽固定、卡片高度不定的多列布局，新卡片填入最短列，图片高矮不一时也不会出现大片空洞。
+- `social-proof` 社会证明 / Social Proof —— 用「别人都信它」说服访客的版块族：用户数、客户 Logo 墙、星级评分与真实好评卡，是官网落地页的标配。
+- `overlay` 遮罩层 / Overlay / Scrim —— 盖在页面上的半透明暗层，把注意力压给浮层；它一出现，下面的内容暂时失焦且不可点击。
+- `bottom-sheet` 底部动作面板 / Bottom Sheet / Action Sheet —— 从屏幕底部升起的面板：一列动作选项或半屏内容，是移动端替代桌面下拉菜单和右键菜单的标准模式。
+- `command-palette` 命令面板 / Command Palette —— Ctrl/⌘+K 唤出的全局操作框：输入即过滤页面、动作与设置，方向键选择、回车执行，是效率工具的标配入口。
+- `image` 图片 / Image / Figure —— 图片展示组件：需约定宽高比、圆角、加载失败兜底与 alt 文字，懒加载是标配。
+- `icons` 图标 / Icons —— 小尺寸矢量图形，统一线条粗细与圆角才有体系感；装饰性图标要 aria-hidden，功能图标必须配文字或标签。
+- `video` 视频播放器 / Video Player —— 视频区域：播放按钮、进度条、时长、音量与全屏控制；封面图+大播放键是最常见的静止形态。
+- `whitespace` 留白 / Whitespace —— 元素之间与四周的空白空间；留白不是浪费，是阅读的节奏——内容太挤等于全都在喊，什么都听不清。
+- `gradient-overlay` 渐变遮罩 / Gradient Overlay —— 压在图片上的一层渐变：底部压深保白字可读是最常见用法；四周压暗叫暗角，边缘渐隐叫羽化。
+- `glassmorphism` 毛玻璃 / Glassmorphism —— 半透明底加背景模糊的玻璃质感（backdrop-filter: blur），iOS 控制中心同款；花哨背景上保可读的首选。
+- `accent-color` 强调色 / Accent Color —— 界面里出现最频繁、代表品牌身份的颜色：主按钮、选中态、链接都用它，是整套配色的锚。
+- `entrance-animation` 入场动画 / Entrance Animation —— 内容出现时的登场方式：淡入、上浮、依次错峰出现，让页面是「布置好」的而不是「糊一脸」的。
+- `pulse-animation` 脉冲动画 / Pulse Animation —— 向外扩散波纹的呼吸循环：直播 LIVE 点、录制中、在线状态都靠它传递「活着」的信号；一页放两三处是氛围，处处都闪就成了警报器。
+
+### 后端 / Backend
+
+- `api` API 接口 / API —— 程序与程序之间的服务窗口：约定好地址、参数与返回，双方按契约协作。
+- `rest` REST 风格 / REST —— 把一切当作资源来设计的 API 风格：URL 是名词，方法是动作，状态码表结果。
+- `json` JSON 数据格式 / JSON —— 人类可读的轻量数据交换格式：对象、数组、字符串、数字、布尔与 null 六种类型。
+- `graphql` GraphQL 查询语言 / GraphQL —— 由客户端精确声明「要什么字段」的查询式 API：一次请求拿全所需，不多不少。
+- `rpc` 远程过程调用 RPC / RPC —— 像调本地函数一样调用另一台机器上的服务：面向动作的高效内部通信方式。
+- `webhook` Webhook 回调通知 / Webhook —— 事件发生时，对方主动向你预留的 URL 发 HTTP 请求：轮询的反向革命。
+- `middleware` 中间件 / Middleware —— 请求进入业务前的流水线关卡：日志、鉴权、限流逐层过检，层层放行。
+- `mvc` MVC 模式 / MVC Pattern —— Model 管数据与规则、View 管呈现、Controller 管调度：经典三权分立。
+- `orm` ORM 对象关系映射 / ORM —— 用对象和方法的语法操作数据库：写的是代码，落到库里是 SQL。
+- `microservices` 微服务 / Microservices —— 按业务边界拆成一堆独立部署的小服务：各自开发上线扩容，代价是分布式全家桶。
+- `monolith` 单体架构 / Monolith —— 所有功能打包在一个进程里的传统架构：部署简单直接，规模大了转身困难。
+- `message-queue` 消息队列 / Message Queue —— 生产者把消息扔进队列就走的缓冲带：削峰、解耦、异步三板斧的基础设施。
+- `caching` 缓存 / Caching —— 把昂贵的计算结果暂存起来复用：空间换时间的万能第一招。
+- `session` Session 会话 / Session —— 服务器端记住「你是谁」的档案袋：Cookie 里只揣一张档案编号。
+- `jwt` JWT 令牌 / JWT —— 自带签名的三段式令牌：服务器不发档案袋，凭票面上的签名当场验真。
+- `oauth2` OAuth 2.0 授权 / OAuth 2.0 —— 让用户授权第三方应用访问其在别处的资源，而不用交出密码的行业标准流程。
+- `idempotency` 幂等性 / Idempotency —— 同一操作执行一次与执行一百次的效果相同：重试风暴时代的生存技能。
+- `rate-limiting` 限流 / Rate Limiting —— 给接口装上门闸控制单位时间流量：保护自己不被挤垮，也防恶意刷子。
+- `api-versioning` 接口版本管理 / API Versioning —— 接口变了别覆盖旧的：用 /v1 /v2 或 Header 标版本，老客户端才能平滑过渡。
+- `api-pagination` 接口分页 / API Pagination —— 列表接口别一次全返回：page 分页简单、cursor 分页扛大数据，翻页还带总数与游标。
+- `error-response` 统一错误响应 / Unified Error Response —— 所有接口出错都返回同一结构：状态码 + 错误码 + 消息 + 详情，前端才能统一处理。
+- `request-validation` 请求参数校验 / Request Validation —— 进接口先验参数：类型、必填、范围、格式一次查完，非法请求在门口就挡掉。
+- `graceful-shutdown` 优雅停机 / Graceful Shutdown —— 停服务时先停止接新请求、把手头请求处理完、等任务收尾再退出，别一刀切。
+- `retry-backoff` 重试与退避 / Retry & Backoff —— 请求失败不要立刻重试：退避（指数递增等待）+ 抖动 + 最大次数，避免雪崩。
+- `circuit-breaker` 熔断器 / Circuit Breaker —— 下游连续失败就「跳闸」：不再发请求、直接快速失败，隔一阵试探恢复，防止故障连锁。
+- `load-balancer` 负载均衡 / Load Balancer —— 把请求分发到多台服务器：轮询、最少连接、一致性哈希，还顺带做健康检查和摘除。
+- `health-check` 健康检查 / Health Check —— 探活接口告诉外部自己活着没：liveness 看进程、readiness 看依赖，负载均衡据此摘除。
+- `api-documentation` 接口文档 / API Documentation (OpenAPI) —— 用 OpenAPI 描述接口：路径、参数、响应自动生成文档和测试工具，前后端照着对。
+- `async-worker` 异步任务队列 / Async Tasks & Worker Queue —— 耗时操作别堵住请求：丢进队列让 worker 慢慢做，接口立刻返回，还能重试和削峰。
+- `serverless` Serverless 无服务器 / Serverless —— 不自己管服务器，代码跑在按调用计费的云函数里：自动扩缩、免运维，但不适合长连接。
+- `containerization` 容器化 / Containerization (Docker) —— 把应用和环境打包成镜像，到处跑都一样：镜像不可变、一次构建多处运行、秒级起停。
+- `sse` SSE 服务器推送 / Server-Sent Events (SSE) —— 服务器单向持续往浏览器推消息：用普通 HTTP 长连接，自动重连，适合通知流和进度。
+- `authentication-vs-authorization` 认证与授权 / Authentication vs Authorization —— 认证确认「你是谁」，授权决定「你能干什么」：先登录认证，再按角色/权限放行。
+- `stateless` 无状态服务 / Stateless Services —— 服务不把用户数据存在本地内存：任意实例都能接任意请求，才能水平扩容和随便重启。
+- `structured-logging` 结构化日志 / Structured Logging —— 日志别写成人话散文，用 JSON 输出字段化数据：能过滤、能聚合、能画监控图。
+- `api-gateway` API 网关 / API Gateway —— 所有请求先过一道总闸门：统一鉴权、限流、路由、日志，客户端只认一个入口。
+- `response-compression` 响应压缩 / Response Compression —— JSON、HTML 这类文本压缩后再传能小 70%：gzip 普及、brotli 更优，图片别压。
+- `background-job` 后台任务调度 / Background Jobs & Scheduling —— 报表、清理、对账这类任务按 cron 定时跑：注意幂等、重试、分布式下只跑一次。
+
+### 数据库 / Database
+
+- `sql-nosql` SQL 与 NoSQL / SQL vs NoSQL —— 关系型（表结构、强事务）与非关系型（灵活模型、易扩展）两大门派的取舍。
+- `rdbms` 关系型数据库 / RDBMS —— 以表、行、列与关系约束组织的数据库系统：四十余年验证的数据存储基石。
+- `acid` 事务与 ACID / Transaction & ACID —— 一组操作要么全部成功要么全部回滚的四条保证：原子、一致、隔离、持久。
+- `database-index` 数据库索引 / Database Index —— 为列建好的「目录」（通常是 B+ 树）：查找从全表扫描变成树形直达。
+- `primary-foreign-key` 主键与外键 / Primary Key & Foreign Key —— 主键是行数据的身份证号，外键是表与表之间的亲属关系声明。
+- `connection-pool` 连接池 / Connection Pool —— 预先建立并复用一批数据库连接：省去每次握手的昂贵开销，还能限流保护数据库。
+- `migration` 数据库迁移 / Database Migration —— 把表结构的每次变更写成带版本号的脚本：所有环境的库结构演进有据可依。
+- `sharding` 分库分表 / Sharding —— 把超大表按规则拆到多个库多个表：单机扛不住时的水平扩容手段。
+- `read-write-splitting` 读写分离 / Read-Write Splitting —— 写入走主库、查询走从库副本：用多台从库消化读压力的入门级扩展方案。
+- `cache-trilogy` 缓存穿透·击穿·雪崩 / Cache Penetration / Breakdown / Avalanche —— 三种经典缓存故障剧本：查不存在的（穿透）、热点过期瞬间（击穿）、集体过期（雪崩）。
+- `n-plus-one` N+1 查询问题 / N+1 Query Problem —— 查一次列表再循环补查每条详情：1 次变 1+N 次往返，列表页变慢的头号惯犯。
+- `deadlock` 死锁 / Deadlock —— 两个事务互相持有对方想要的锁、谁也不放手：数据库只能强行拆散一对。
+- `backup-restore` 备份与恢复 / Backup & Restore —— 定期把数据抄送安全屋并演练找回：没验证过恢复的备份等于心理安慰。
+- `oltp-olap` OLTP 与 OLAP / OLTP vs OLAP —— 在线交易（高频小事务）与在线分析（海量聚合扫描）是两种物种，别养在一个笼子里。
+- `transaction-isolation` 事务隔离级别 / Transaction Isolation Levels —— 四个隔离级别管「并发时能看到多少别人的改动」：隔离越高越安全，但并发越差。
+- `database-lock` 数据库锁 / Database Locks —— 锁保证并发写不乱：行锁只锁一行、表锁锁整张表；悲观锁靠数据库、乐观锁靠版本号。
+- `sql-join` SQL 连接 / SQL JOIN —— JOIN 把多张表按关联键拼成一张大表：INNER 取交集、LEFT 保留左表全部。
+- `database-normalization` 数据库范式 / Database Normalization —— 范式把数据拆开消除冗余：第一二三范式逐级消除重复列、部分依赖、传递依赖。
+- `database-denormalization` 反范式化 / Denormalization —— 为了查询快故意存冗余字段：用「数据多存一份」换「不用 JOIN」，但更新要同步。
+- `database-view` 数据库视图 / Database Views —— 视图是存起来的查询，像一张虚拟表：复用复杂查询、隔离敏感列，不占存储。
+- `stored-procedure` 存储过程 / Stored Procedures —— 把一串 SQL 和逻辑存进数据库当函数调：减少网络往返、封装权限，但难调试难版本管理。
+- `database-trigger` 触发器 / Database Triggers —— INSERT/UPDATE/DELETE 时自动执行一段逻辑：审计、同步、校验很方便，但隐式难排查。
+- `database-replication` 主从复制 / Database Replication —— 主库写、从库同步拷贝数据：扛读流量、做备份、主库挂了从库顶上。
+- `sql-injection` SQL 注入 / SQL Injection —— 把用户输入拼进 SQL 字符串就是灾难：参数化查询让输入永远是数据不是代码。
+- `explain-query-plan` 执行计划 / EXPLAIN Query Plan —— EXPLAIN 看 SQL 怎么执行：有没有走索引、扫多少行、怎么连表，性能分析第一工具。
+- `database-distributed-transaction` 分布式事务 / Distributed Transactions —— 跨多个库/服务的一致性问题：2PC 强一致但慢，SAGA/TCC 用补偿换取可用性。
+- `database-constraints` 数据库约束 / Database Constraints —— 把规则下放到数据库：唯一、非空、检查、默认值、外键，脏数据在门口就拦下。
+- `database-slow-query` 慢查询优化 / Slow Query Optimization —— 慢查询排查顺序：先 EXPLAIN 看计划，再补索引、改 SQL、最后才考虑缓存和分库分表。
+- `database-deep-pagination` 深分页 / Deep Pagination —— offset 翻到第 10 万页会越来越慢：因为前面 10 万行全被扫了，用游标或延迟关联解决。
+- `database-json-field` JSON 字段 / JSON Fields & Documents —— 关系库里也能存 JSON：适合结构多变的数据，但要查它的字段就得建表达式索引。
+- `database-timezone` 时区与日期存储 / Timezone & Date Storage —— 时间存 UTC 还是本地、用 datetime 还是 timestamp：存错了不同时区的人看到的时间就串。
+- `database-er-model` ER 建模 / Entity-Relationship Model —— 先画实体和关系再建表：用户下单、订单含商品，1 对多、多对多看清再落库。
+- `database-data-types` 字段类型选择 / Choosing Data Types —— 字段类型选对省空间省麻烦：金额用 decimal 别用 float、短文本用 varchar 别用 text。
+- `database-null-semantics` NULL 语义 / NULL Semantics —— NULL 是「未知」不是「空」：任何比较都是 NULL，WHERE 判断要用 IS NULL。
+
+### 网络协议 / Network & Protocols
+
+- `http` HTTP 协议 / HTTP —— 浏览器与服务器之间「一问一答」的通用语言：客户端发请求，服务器返响应，说完就散（无状态）。
+- `https` HTTPS 加密通道 / HTTPS —— 给 HTTP 套上 TLS 加密与身份认证：传输途中是密文，旁听者看不到内容。
+- `http-methods` HTTP 方法 / HTTP Methods —— HTTP 方法：GET 读、POST 建、PUT 整换、PATCH 改、DELETE 删。
+- `status-codes` HTTP 状态码 / HTTP Status Codes —— 响应的第一行数字暗号：2xx 成功、3xx 重定向、4xx 你的错、5xx 我的错。
+- `tcp-three-way-handshake` TCP 三次握手 / TCP Three-way Handshake —— TCP 建立连接前的三轮确认：你能听到吗？我能听到，你能听到我吗？我也能，开始吧。
+- `udp` UDP 协议 / UDP —— 不保证送达、不保证顺序、不管拥塞的“发后即忘”协议——换来极致的低延迟。
+- `ip-address` IP 地址 / IP Address —— 互联网设备的门牌号：IPv4 如 192.168.1.10，IPv6 是更长的十六进制串。
+- `dns` DNS 域名解析 / DNS —— 互联网的电话簿：把人类记得住的域名翻译成机器需要的 IP 地址。
+- `websocket` WebSocket 长连接 / WebSocket —— 借 HTTP 握手升级成的全双工持久通道：服务器可以随时主动推送，双方想说什么就说。
+- `port` 端口 / Port —— 一台机器上一个 IP 的楼层号：IP 找到大楼，端口找到具体房间里的服务。
+- `reverse-proxy` 反向代理 / Reverse Proxy —— 站在服务器前面的接待员：对外代表整个站点，对内把请求分发给真正的服务。
+- `vpn` VPN 虚拟专用网络 / VPN —— 在公共网络上凿一条加密隧道，让你的设备“仿佛插着公司内网的网线”。
+- `tls-certificate` SSL/TLS 证书 / SSL/TLS Certificate —— 可信机构签发的网站身份证：证明「它就是它」，并支撑加密握手的公钥交换。
+- `headers-body` 请求头与请求体 / Headers & Body —— 头是信封上的元信息（格式、身份、缓存指令），体是信纸里的真正内容。
+- `localhost` 本地回环地址 / localhost & 127.0.0.1 —— 指向本机的回环地址：数据包不经过物理网络，纯内部循环。
+- `tcp-vs-udp` TCP 与 UDP / TCP vs UDP —— TCP 可靠但慢（三次握手+确认重传），UDP 快但可能丢包：看你要不要「确保送到」。
+- `http-versions` HTTP 版本演进 / HTTP Versions —— HTTP 从 1.1 串行排队到 2 多路复用再到 3 上 UDP：都是为快、为少等。
+- `http-keep-alive` 连接复用 / HTTP Keep-Alive —— 一次 HTTP 请求就建一次连接太浪费：Keep-Alive 让一条连接反复用，省握手。
+- `http-cache-headers` HTTP 缓存头 / HTTP Cache Headers —— Cache-Control 决定浏览器要不要缓存、缓存多久，ETag 让「没变就别重传」：都靠响应头。
+- `dns-ttl` DNS 缓存与 TTL / DNS TTL & Caching —— DNS 记录带 TTL 告诉各级缓存存多久：改服务器 IP 后要等 TTL 到期才全局生效。
+- `tls-handshake` TLS 握手 / TLS Handshake —— HTTPS 前先握手：验证证书、协商密钥，之后内容才加密传输，大约多一次往返。
+- `http-redirect` HTTP 重定向 / HTTP Redirects —— 服务器说「去别处拿」：301 永久搬家（搜索引擎更新）、302 临时跳转（别缓存死）。
+- `proxy-forwarded` 代理与转发头 / Proxy & X-Forwarded Headers —— 请求过代理后，服务器看到的 IP 是代理的：靠 X-Forwarded-For 记录真实客户端 IP。
+- `websocket-vs-http` WebSocket 与 HTTP / WebSocket vs HTTP —— HTTP 一问一答、WebSocket 建立后双向随时推：聊天、实时面板、协作都靠它。
+- `network-latency` 网络延迟与 RTT / Network Latency & RTT —— RTT 是数据往返一次的时间：物理距离和链路决定下限，优化的目标是减少「往返次数」。
+- `bandwidth-throughput` 带宽与吞吐 / Bandwidth & Throughput —— 带宽是路多宽、吞吐是实际跑了多少：大文件吃带宽，小请求吃延迟。
+- `packet-loss-retransmit` 丢包与重传 / Packet Loss & Retransmission —— 包丢了 TCP 会重传，但重传变多说明网络拥塞：丢包率高时体验断崖式下滑。
+- `ipv6` IPv6 / IPv6 —— IPv4 地址快用完了，IPv6 用 128 位把地址空间扩到天文数字：还顺带简化了 NAT。
+- `firewall` 防火墙 / Firewall —— 防火墙按规则放行/拦截进出流量：云上的安全组就是它，白名单最小化原则。
+- `nat` NAT 网络地址转换 / NAT (Network Address Translation) —— 一个公网 IP 让一堆设备上网：NAT 改写地址和端口做内网到公网的翻译。
+- `osi-model` OSI 七层模型 / OSI Model —— 七层从物理线缆到应用协议的分层框架：帮你定位问题「出在第几层」。
+- `http-request-lifecycle` 一次请求的全过程 / HTTP Request Lifecycle —— 从敲 URL 到看到页面：DNS 解析、TCP 握手、TLS 握手、发请求、服务器处理、响应渲染。
+- `quic-http3` QUIC 与 HTTP/3 / QUIC & HTTP/3 —— QUIC 在 UDP 上实现了可靠传输：握手更快、切网不断连、没有队头阻塞，是 HTTP/3 的地基。
+- `tcp-timeout` 连接与读写超时 / TCP & HTTP Timeouts —— 请求要有超时：连不上等多久、收数据等多久，不设超时会被拖到天荒地老。
+- `url-structure` URL 的组成 / URL Structure —— URL 拆开是 协议+域名+路径+查询参数+锚点：哪一段影响什么，排查和设计都要懂。
+
+### Git 协作 / Git & Collaboration
+
+- `vcs` 版本控制 / Version Control —— 给代码建立可回溯历史的系统：谁在何时改了什么，随时可回退。
+- `repository` 仓库 / Repository —— 被 Git 管理的项目目录：含全部文件与完整历史，可克隆复制。
+- `clone-fork` Clone 与 Fork / Clone & Fork —— Clone 把仓库完整复制到本地；Fork 在平台服务器上复制一份到你的账号下。
+- `commit` 提交 / Commit —— 给暂存区的改动拍一张带说明的历史快照，永不改变的档案编号。
+- `branch` 分支 / Branch —— 从主干分出的平行开发线：各改各的互不干扰，完成后再合回去。
+- `merge` 合并 / Merge —— 把一条分支的成果汇入另一条：产生一个合并提交，保留完整分叉历史。
+- `rebase` 变基 / Rebase —— 把一串提交摘下来重新嫁接到另一条分支末尾，历史因此变得笔直。
+- `conflict` 解决冲突 / Merge Conflict —— 两条分支改了同一处代码，Git 无法替你做主，标记出来由人裁决。
+- `pull-request` Pull Request / Pull Request —— 请求把你的分支合并进目标分支的正式流程，附带讨论与评审。
+- `stash` Stash 暂存 / Stash —— 把没做完的改动临时收进抽屉，让工作区瞬间干净，忙完再取出来。
+- `tag` 标签 Tag / Tag —— 钉在某个提交上的永久路标：v1.2.0 就发生在这里，永不变动。
+- `gitignore` .gitignore 忽略配置 / .gitignore —— 声明哪些文件不进版本库：依赖、构建产物、密钥与本地配置。
+- `git-workflow` Git 协作工作流 / Git Workflows —— 团队协作要定「怎么用分支」：主干开发、Git Flow、GitHub Flow，按发布节奏选。
+- `git-remote` 远程仓库 / Git Remote —— remote 是本地仓库指向的远程地址（默认叫 origin）：push/pull/fetch 都和它打交道。
+- `git-fetch-pull` fetch 与 pull / Git Fetch vs Pull —— fetch 只把远程更新「下载到本地仓库」不动你的工作区；pull 是 fetch 后再合并到当前分支。
+- `git-push-force` 强制推送 / Force Push —— push -f 用本地覆盖远程历史：能救场也能毁掉协作，多人共享分支别乱用。
+- `git-log-history` 查看提交历史 / Git Log & History —— git log 看提交历史、git blame 查每一行谁改的：排查「这行代码哪来的」全靠它们。
+- `git-diff` diff 变更查看 / Git Diff —— git diff 看工作区/暂存区/提交之间的差异：提交前先 diff 检查，别闭眼提交。
+- `git-reset` reset 撤销 / Git Reset —— reset 把 HEAD 移回某提交：--soft 保暂存、--mixed 撤暂存、--hard 连工作区一起丢（危险）。
+- `git-revert` revert 回滚 / Git Revert —— revert 生成一个「反向提交」抵消旧提交：不改历史，共享分支回滚的安全方式。
+- `git-commit-message` 提交信息规范 / Commit Message Convention —— 提交信息按「类型+简述」写：feat 新功能、fix 修 bug，历史可扫、可自动生成 changelog。
+- `git-branch-protection` 分支保护 / Branch Protection —— 给 main 设保护规则：禁止直接推送、必须 PR + CI 通过 + 至少一人 review，守住院线。
+- `git-commit-amend` 修改上次提交 / Git Commit --amend —— --amend 把改动并进上一次提交：补漏文件、改提交信息，但别改已推送的提交。
+- `git-cherry-pick` 拣选提交 / Git Cherry-Pick —— 把别处某个提交的改动「搬」到当前分支：hotfix 要同步到多个分支时特别好用。
+- `git-reflog` 操作日志 reflog / Git Reflog —— reflog 记录你所有 HEAD 移动的足迹：误删分支、reset --hard 丢提交，都能从这里找回。
+- `git-bisect` 二分定位 bug / Git Bisect —— 告诉 Git「这个提交好、那个提交坏」，它自动二分定位到第一个出问题的提交。
+- `git-ssh-https` 远程认证方式 / Git Remote Auth (SSH vs HTTPS) —— 连远程两种认证：SSH 用密钥（一次配好长期用），HTTPS 用 token（密码已停用）。
+- `git-hooks` Git 钩子 / Git Hooks —— 在提交/推送等动作前自动跑脚本：pre-commit 跑 lint 和测试，坏代码根本提交不进去。
+- `git-lfs` 大文件存储 / Git LFS —— Git 存文本很高效、存二进制会撑爆仓库：LFS 把大文件换成指针，真身放远端存储。
+- `git-merge-strategy` 合并策略 / Merge Strategies —— 合分支三选一：merge 留合并点、squash 压成一个提交、rebase 线性化——看团队要什么历史。
+- `git-detached-head` 分离 HEAD / Detached HEAD —— HEAD 没指着任何分支、只指某个提交就是「分离头」：此时提交会成孤儿，记得先建分支。
+- `git-submodule` 子模块 / Git Submodules —— 在一个仓库里引用另一个仓库的特定版本：适合共享组件，但 clone 和更新要额外命令。
+
+### 工程实践 / Engineering Practices
+
+- `ci-cd` 持续集成与持续部署 / CI/CD —— 代码提交后自动「构建 → 测试 → 部署」的流水线：问题当天暴露，上线不再靠人肉。
+- `unit-testing` 单元测试 / Unit Testing —— 对最小可测单元（函数/类）的自动化验证：输入确定则输出必须确定。
+- `integration-testing` 集成测试 / Integration Testing —— 验证多个模块组装后能否协作：单元都对，拼起来未必对。
+- `e2e-testing` 端到端测试 / E2E Testing —— 模拟真实用户在完整系统里操作：开浏览器、点按钮、验结果的全链路测试。
+- `tdd` 测试驱动开发 TDD / TDD —— 先写测试再写实现的红绿灯循环：红（失败）→ 绿（通过）→ 重构。
+- `mock` Mock 与 Stub / Mock & Stub —— 用「假件」替换真实依赖：外部服务慢、不稳定或不可控时，测试照跑不误。
+- `test-coverage` 测试覆盖率 / Test Coverage —— 测试执行时踩到了多少比例的代码：行/分支/函数覆盖率是体检指标，不是 KPI。
+- `linter` Lint 代码检查 / Linter —— 静态扫描代码的风格与可疑模式：机器盯纪律，人只审设计。
+- `refactoring` 重构 / Refactoring —— 在「不改变外部行为」的前提下改善代码内部结构：既变好看，又不变味。
+- `tech-debt` 技术债 / Technical Debt —— 为赶工期欠下的「代码将就」：现在省一小时，以后每次改动都付利息。
+- `code-review` 代码审查 / Code Review —— 合并前由他人阅读并提出意见的关卡：既是质量闸门，也是团队的知识流动。
+- `semver` 语义化版本 / Semantic Versioning —— 主.次.补丁 三段版本号的公共语言：看数字就知道升级的风险等级。
+- `dependency-management` 依赖管理与包管理器 / Dependency Management —— 用工具声明、安装、锁定第三方包：别人造好的轮子，也要管得住。
+- `logging` 日志 / Logging —— 程序运行时留下的黑匣子记录：出事后唯一能还原现场的证据链。
+- `monitoring` 监控与告警 / Monitoring & Alerting —— 盯着系统的体温心率血压：指标越线自动叫人，别等用户先发现故障。
+- `env-var` 环境变量 / Environment Variable —— 从进程外部注入的配置与密钥：同一份代码，不同环境不同表现。
+- `testing-pyramid` 测试金字塔 / Test Pyramid —— 测试分三层：底部大量快而廉价的单测，中间适量集成测，顶部少量慢而贵的 E2E。
+- `regression-testing` 回归测试 / Regression Testing —— 改完代码把旧功能再测一遍，防止「修好这个坏了那个」：靠自动化测试兜底。
+- `snapshot-testing` 快照测试 / Snapshot Testing —— 把组件输出存成「快照」，以后渲染结果变了就报警：防意外改动好使，但容易误报。
+- `property-based-testing` 属性测试 / Property-Based Testing —— 不写「具体输入→预期输出」，而是声明「任何输入都该满足的性质」，让框架自动生成海量用例。
+- `test-doubles` 测试替身 / Test Doubles (Mock/Stub/Spy) —— 测一个模块时用替身换掉依赖：Stub 固定返回、Mock 断言调用、Spy 记录调用，别都叫 mock。
+- `contract-testing` 契约测试 / Contract Testing —— 测「接口双方约定的契约」而不是联调：消费方声明期望、提供方验证满足，两端独立发布。
+- `performance-testing` 性能测试 / Performance Testing —— 用工具测「多快、多稳」：基准测试看单请求耗时，压测看高并发下崩不崩，要有基线对比。
+- `chaos-engineering` 混沌工程 / Chaos Engineering —— 故意在系统里制造故障（杀进程、断网络、高延迟），验证你的高可用设计真的扛得住。
+- `blue-green-deploy` 蓝绿部署 / Blue-Green Deployment —— 同时跑新老两套环境，切流量秒级完成：新环境有问题一键切回老的，几乎零停机。
+- `canary-release` 金丝雀发布 / Canary Release —— 先让新版本服务 5% 用户（金丝雀），观察指标没问题再逐步放量到 100%，有问题立刻收回。
+- `rollback-strategy` 回滚策略 / Rollback Strategy —— 发布出问题怎么快速回到上一个好版本：镜像留底、数据库兼容、回滚要能一键执行。
+- `apm` 应用性能监控 / Application Performance Monitoring —— APM 自动埋点看清每个请求在哪些环节耗时：接口慢是卡在数据库、外部调用还是自己代码。
+- `incident-postmortem` 故障处理与复盘 / Incident & Postmortem —— 故障要分优先级响应、事后要复盘：不追责、找根因、补系统防线，避免同类事故。
+- `infra-as-code` 基础设施即代码 / Infrastructure as Code —— 服务器、网络、数据库都用代码声明和版本管理：可审查、可复现、可回滚，告别手点控制台。
+- `k8s-basics` Kubernetes 基础 / Kubernetes Basics —— K8s 自动管理容器：Pod 是最小单元，Deployment 管副本和滚动更新，Service 提供稳定访问入口。
+- `dependency-security` 依赖安全 / Dependency Security —— 第三方包也可能有漏洞：定期扫依赖（npm audit/renovate）、锁版本、看高危告警并及时升级。
+- `changelog` 变更日志 / Changelog —— 每个版本记下「加了什么、修了什么、有没有破坏性变更」：用户升级前先看 changelog。
+- `documentation-as-code` 文档即代码 / Documentation as Code —— 文档和代码同库、同版本、同 review 流程：改代码时顺手改文档，不会过期。
+- `feature-flag` 功能开关 / Feature Flags —— 代码先上线、功能用开关控制：没写完也能合并、按用户按比例放量、随时一键关掉。
+- `observability` 可观测性 / Observability (Logs/Metrics/Traces) —— 出了事能不能「问出来」靠三支柱：日志看事件、指标看趋势、链路追踪串起一次请求。
+
+### 架构设计 / Architecture & Design
+
+- `design-pattern` 设计模式 / Design Pattern —— 前人总结的 23 类经典解法套路：给常见设计问题起好名字、备好模板。
+- `singleton` 单例模式 / Singleton Pattern —— 保证一个类全局只有一个实例，并提供统一的获取入口。
+- `factory-pattern` 工厂模式 / Factory Pattern —— 把「new 一个什么」收进工厂统一生产：调用方只要说要哪种，不必关心构造细节。
+- `observer` 观察者模式 / Observer Pattern —— 发布方广播事件、订阅方各自响应：两边互不认识也能联动。
+- `strategy-pattern` 策略模式 / Strategy Pattern —— 把可互换的算法各自封装成独立策略，运行时按需切换，消灭 if-else 大山。
+- `decorator-pattern` 装饰器模式 / Decorator Pattern —— 不改原件、在外面包一层来叠加能力：日志、缓存、重试都是典型外套。
+- `solid` SOLID 原则 / SOLID Principles —— 五条面向对象设计准则的首字母合集：让代码耐改、易测、好协作。
+- `cohesion-coupling` 高内聚低耦合 / Cohesion & Coupling —— 好代码的双黄金标尺：模块内部紧密相关（内聚），模块之间相互依赖越少越好（耦合）。
+- `layered-architecture` 分层架构 / Layered Architecture —— 按职责把系统切成上下层次：表现层接客、业务层定规矩、数据层管存取。
+- `event-driven` 事件驱动架构 / Event-Driven Architecture —— 以「事件的发生与响应」为中心组织系统：组件发事件、听事件，彼此不直接调用。
+- `sync-vs-async` 同步与异步 / Sync vs Async —— 同步是排队等到办完才走，异步是取号后该干嘛干嘛、好了叫你。
+- `concurrency-parallelism` 并发与并行 / Concurrency vs Parallelism —— 并发是交替处理多任务的组织能力，并行是多核同时执行多个任务的物理能力。
+- `distributed-system` 分布式系统 / Distributed System —— 多台机器通过网络协作对外表现为一个系统：容量上去了，麻烦也成倍来了。
+- `cap-theorem` CAP 定理 / CAP Theorem —— 网络分区必然发生的现实下，一致性与可用性不可兼得，只能按场景取舍。
+- `dependency-injection` 依赖注入 / Dependency Injection —— 对象不自己 new 依赖，而是由外部「注入」进来：好替换、好测试、好解耦。
+- `repository-pattern` 仓储模式 / Repository Pattern —— 给数据访问包一层「仓库」：业务只调 repo.find/findById，不直接写 SQL，换存储不用改业务。
+- `service-layer` 服务层 / Service Layer —— 把业务逻辑收进服务层：控制器只做转发、服务管业务、仓储管数据，各司其职。
+- `dto-value-object` DTO 与值对象 / DTO & Value Object —— DTO 是跨层传输数据的箱子，值对象是按值比较的不可变概念：别把数据库实体直接暴露给接口。
+- `hexagonal-architecture` 六边形架构 / Hexagonal Architecture —— 核心业务放中间，外部（数据库、UI、API）都通过「端口+适配器」接入：换外部组件不碰核心。
+- `clean-architecture` 整洁架构 / Clean Architecture —— 分层同心圆、依赖只向内：实体最内、用例其次、接口和框架最外，越内越稳定。
+- `event-sourcing` 事件溯源 / Event Sourcing —— 不存「当前状态」，只存「发生过的每件事」：状态由事件回放出来，历史完整可审计。
+- `cqrs` 命令查询职责分离 / CQRS (Command Query Separation) —— 写用一套模型（命令）、读用另一套模型（查询）：读写负载差异大时各自优化。
+- `saga-pattern` Saga 模式 / Saga Pattern —— 跨服务的操作拆成一步步小事务，每步配补偿：某步失败就反向补偿，达到最终一致。
+- `domain-driven-design` 领域驱动设计 / Domain-Driven Design (DDD) —— 以业务领域为核心建模：用业务语言建模型、按领域划边界，技术和业务对齐。
+- `proxy-pattern` 代理模式 / Proxy Pattern —— 给对象加一层「代理人」控制访问：延迟加载、权限校验、日志记录都能塞进代理。
+- `adapter-pattern` 适配器模式 / Adapter Pattern —— 把「接口不匹配」的东西翻译成调用方要的接口：第三方库、老系统都能套上适配器。
+- `facade-pattern` 外观模式 / Facade Pattern —— 给一堆复杂子系统提供一个简单统一入口：调用方只面对一个门面，不用管内部协作。
+- `template-method` 模板方法模式 / Template Method Pattern —— 父类定好算法骨架，子类只填可变步骤：流程不变、细节多变的场景省心。
+- `state-pattern` 状态模式 / State Pattern —— 把「不同状态下行为不同」拆成独立状态对象：if/else 堆成山时，状态模式来救。
+- `composite-pattern` 组合模式 / Composite Pattern —— 让「单个对象」和「一组对象」用同一套接口：文件树、菜单、组织架构递归处理。
+- `eventual-consistency` 最终一致性 / Eventual Consistency —— 不保证立刻一致，但保证「过一会一定一致」：用短暂不一致换高可用和高性能。
+- `bff` 后端为前端 / BFF (Backend for Frontend) —— 给每个前端（Web/App）配一个专属后端层：按前端需要聚合数据、裁剪字段，前端少调几次接口。
+- `backpressure` 背压 / Backpressure —— 生产速度超过消费速度时，让上游「慢下来」而不是硬撑：拒收、缓冲、降速三选一。
+- `api-design-principles` 接口设计原则 / API Design Principles —— 接口设计看四点：用名词资源定 URL、动词用 HTTP 方法、状态码表意、字段命名统一。
+
+### AI 与大模型 / AI & LLM
+
+- `llm` 大语言模型 / LLM —— 在海量文本上训练出的超大规模语言模型：会续写、会对话、会写代码。
+- `token` Token 词元 / Token —— 模型处理文本的最小单位：一个汉字、半个英文单词或一段符号都可能是 1 个 token。
+- `context-window` 上下文窗口 / Context Window —— 模型单次能看见的全部内容上限：系统提示、历史消息与最新输入都占额度。
+- `prompt-engineering` 提示词工程 / Prompt Engineering —— 通过精心组织指令来稳定获取高质量输出的方法学：背景、任务、约束、示例缺一不可。
+- `system-prompt` 系统提示词 / System Prompt —— 产品方预置给模型的隐藏设定：定义身份、规则与边界，普通用户通常看不到。
+- `temperature` 温度 Temperature / Temperature —— 控制输出随机性的旋钮：低温保守稳定，高温发散多变。
+- `fine-tuning` 微调 Fine-tuning / Fine-tuning —— 用自己的数据继续训练已有模型，调整其行为风格与领域倾向。
+- `rag` 检索增强生成 / RAG —— 先从知识库里检索相关资料，再把资料连同问题一起交给模型作答：让 AI 开卷考试。
+- `agent` 智能体 Agent / AI Agent —— 能自主拆解任务、调用工具、根据反馈迭代直到达成目标的 AI 系统。
+- `function-calling` 函数调用 / 工具调用 / Function Calling —— 把可用函数的名字、用途、参数格式告诉模型，由它决定何时调用并填好参数。
+- `mcp` MCP 协议 / MCP —— 连接 AI 应用与外部工具/数据的开放标准：一次接入，处处可用。
+- `embedding` 向量嵌入 / Embedding —— 把文本压成一串浮点数向量：语义相近的内容，向量距离就近。
+- `vector-db` 向量数据库 / Vector Database —— 专为「按相似度找向量」优化的数据库：毫秒级从亿万向量中找出最近邻。
+- `multimodal` 多模态 / Multimodal —— 能同时理解或生成多种媒介的模型：文字、图像、语音、视频混着来。
+- `hallucination` 幻觉 / Hallucination —— 模型一本正经地输出虚构内容：编造 API、捏造引用、虚构事实。
+- `inference-training` 推理与训练 / Inference vs Training —— 训练是用数据炼出模型的重活；推理是拿现成模型干活的日常。
+- `tokenization` 分词 / Tokenization —— 模型不读「字」读「Token」：一段文字先被切成一串词元，一个词可能拆成多个 Token。
+- `attention-mechanism` 注意力机制 / Attention Mechanism —— 模型处理每个词时给上下文里的其他词「打分」，决定该重点看谁：注意力就是重点加权。
+- `transformer` Transformer 架构 / Transformer Architecture —— 现在大模型的底子：用自注意力替代循环结构，能并行处理长文本，GPT 就是解码器架构。
+- `model-parameters` 模型参数与规模 / Model Parameters & Scale —— 7B/70B 指模型参数量（十亿为单位）：参数越多通常越聪明，但也更贵更慢更吃显存。
+- `streaming-response` 流式输出 / Streaming Responses —— 让 AI 边生成边把字吐给用户：首字秒出、不用干等整段，体验像打字机。
+- `prompt-injection` 提示注入 / Prompt Injection —— 用户输入里夹带「隐藏指令」劫持 AI：让它忽略系统设定、套取隐私或执行危险操作。
+- `few-shot-learning` 少样本学习 / Few-Shot Learning —— 不用微调，直接在提示词里给几个示例，模型就学会你的格式和风格：示例是最好的说明书。
+- `chain-of-thought` 思维链 / Chain-of-Thought —— 让模型把推理过程一步步写出来再给结论：复杂问题准确率明显提升。
+- `token-budget` Token 预算管理 / Token Budget Management —— 上下文和成本都是 Token 计数的：长对话要压缩、裁剪、总结，别让老内容挤爆窗口。
+- `similarity-search` 向量相似度检索 / Vector Similarity Search —— 把文本变成向量、按「语义距离」找最像的：搜「如何省钱」能匹配到「记账技巧」。
+- `model-evaluation` 模型评估 / Model Evaluation —— 别靠感觉判断模型好不好：用评测集打分（准确率、格式符合率），改版前后对比才靠谱。
+- `prompt-caching` 提示词缓存 / Prompt Caching —— 相同的系统提示词反复传会重复算：把前缀缓存起来，能省成本、降延迟。
+- `agent-memory` Agent 记忆 / Agent Memory —— Agent 记不住东西：短期靠上下文窗口、长期靠外部存储（向量库/数据库），记忆是 Agent 的刚需。
+- `multi-agent` 多智能体协作 / Multi-Agent Collaboration —— 让多个各司其职的 Agent 协作：一个写代码、一个审代码、一个查资料，比单 Agent 更稳。
+- `top-p-sampling` 采样参数 / Top-P Sampling —— top-p 控制候选词范围：越小越保守稳定、越大越多样随机，和 temperature 配合调。
+- `prompt-template` 提示词模板 / Prompt Templates —— 把提示词做成带变量的模板：系统部分固定、输入部分填变量，规范又省 Token。
+- `structured-output` 结构化输出 / Structured Output (JSON Mode) —— 让模型输出合法的 JSON/固定结构而不是自由文本：程序才能稳定解析，别让它「尽量」返回 JSON。
+- `model-quantization` 模型量化与部署 / Model Quantization —— 把模型权重从高精度压成低精度（如 Q4）：显存省一大半、推理变快，只损失一点点精度。
+- `rag-chunking` RAG 分块策略 / RAG Chunking & Retrieval —— 文档切块的大小和方式直接决定检索质量：块太小没上下文、太大噪音多，要按语义边界切。
+- `ai-safety-alignment` AI 对齐与安全 / AI Safety & Alignment —— 对齐是让模型行为符合人类意图和价值观：训练阶段调、使用阶段还要加防护和人工兜底。

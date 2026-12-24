@@ -73,14 +73,14 @@ function load(rel) {
   }
 }
 
-['assets/js/util.js', 'assets/js/store.js', 'assets/js/data/categories.js']
+['assets/js/site.js', 'assets/js/util.js', 'assets/js/store.js', 'assets/js/data/categories.js']
   .concat(fs.readdirSync(path.join(ROOT, 'assets/js/data'))
     .filter(f => /^terms\..+\.js$/.test(f)).sort()
     .map(f => 'assets/js/data/' + f))
   .concat(['assets/js/data/visual-elements.js', 'assets/js/visual-demos.js',
            'assets/js/data/ui-styles.js', 'assets/js/ui-style-demos.js', 'assets/js/data/ui-libs.js',
            'assets/js/visuals.js', 'assets/js/anims.js', 'assets/js/data.js', 'assets/js/search.js',
-           'assets/js/components.js', 'assets/js/views.js', 'assets/js/router.js', 'assets/js/stats.js'])
+           'assets/js/components.js', 'assets/js/views.js', 'assets/js/router.js'])
   .forEach(load);
 
 let failures = 0;
@@ -277,11 +277,16 @@ try {
   console.log('  FAIL - 库图鉴检查异常: ' + e.message);
 }
 
-/* ---------- 访问统计 ---------- */
-console.log('  --- 访问统计 ---');
-assert(W.STD_STATS && typeof W.STD_STATS.fmt === 'function', '访问计数模块已挂载');
-assert(W.STD_STATS.fmt(2459) === '2,459', '计数千分位格式化正常');
-assert(W.STD_STATS.fmt(0) === '0' && W.STD_STATS.fmt(undefined) === '0', '计数空值安全返回 0');
+/* ---------- 站点品牌与合规（fork 后新增的守护断言） ---------- */
+console.log('  --- 站点品牌与署名 ---');
+const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+assert(indexHtml.includes('JargonBuster 术语手册'), 'index.html 已替换为本站品牌名');
+assert(!/ewri\.site|bilibili\.com|jianshu\.com/.test(indexHtml), 'index.html 不含上游作者的个人站点外链');
+assert(!/assets\/js\/(stats|feedback)\.js/.test(indexHtml), 'index.html 未引入已移除的统计 / 反馈脚本');
+assert(indexHtml.includes('Shrbuz (2026)') && indexHtml.includes('CC BY-SA 4.0'), 'index.html 保留上游署名与 CC BY-SA 4.0 许可声明');
+assert(W.STD_SITE && W.STD_SITE.name, 'site.js 品牌配置已加载');
+assert(W.STD_VIEWS.home().title === W.STD_SITE.name, '首页标题取自 site.js');
+assert(W.STD_VIEWS.about().html.includes('CC BY-SA 4.0'), '关于页含许可与署名说明');
 
 /* ---------- 应用启动链路（加载 main 并真实执行 boot） ---------- */
 console.log('  --- 启动链路 ---');

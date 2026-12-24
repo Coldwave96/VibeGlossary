@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'tools/**'
+      - 'terms.json'
+      - 'llms.txt'
+      - 'llms-full.txt'
+      - '.github/workflows/deploy.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 词条数据校验
+        run: node tools/validate.js
+
+      - name: 运行时冒烟测试
+        run: node tools/smoke.js
+
+      - name: 生成 Agent 数据并检查是否已提交
+        run: |
+          node tools/export-agent.js
+          if ! git diff --quiet -- terms.json llms.txt llms-full.txt; then
+            echo "::error::terms.json / llms.txt / llms-full.txt 与词条数据不一致，请本地执行 node tools/export-agent.js 后一并提交"
+            git --no-pager diff --stat -- terms.json llms.txt llms-full.txt
+            exit 1
+          fi
+
+      - name: 上传站点产物（PR 不部署）
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
