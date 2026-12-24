@@ -1,0 +1,185 @@
+name: Sync Upstream Content (Plan B)
+
+on:
+  schedule:
+    # 每月 1 日 UTC 02:00（北京时间 10:00）
+    - cron: '0 2 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出本站仓库
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 拉取上游 main（方案 B 白名单）
+        id: fetch_sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git remote add upstream https://github.com/Shrbuz/JargonBuster.git || git remote set-url upstream https://github.com/Shrbuz/JargonBuster.git
+          git fetch --depth=1 upstream main
+
+          UPSTREAM_SHA=$(git rev-parse --short upstream/main)
+          UPSTREAM_MSG=$(git log -1 --format=%s upstream/main)
+          echo "upstream_sha=${UPSTREAM_SHA}" >> "$GITHUB_OUTPUT"
+          echo "upstream_msg=${UPSTREAM_MSG}" >> "$GITHUB_OUTPUT"
+
+          # 1) 仅同步 index.html 已加载的 upstream terms.*.js，避免误拉未注册分类文件
+          UPSTREAM_TERMS=$(git ls-tree --name-only upstream/main assets/js/data/ | grep -E '^terms\..+\.js$' | sort || true)
+          UNREGISTERED=""
+          for f in $UPSTREAM_TERMS; do
+            base=$(basename "$f")
+            if grep -q "assets/js/data/${base}" index.html; then
+              git checkout upstream/main -- "assets/js/data/${base}"
+            else
+              UNREGISTERED="${UNREGISTERED}- \`assets/js/data/${base}\`\n"
+            fi
+          done
+          printf "%b" "$UNREGISTERED" > /tmp/unregistered_terms.txt
+
+          # 2) 同步图解动画与三大图鉴数据/演示层（方案 B）
+          ALLOWLIST=(
+            "assets/js/data/visual-elements.js"
+            "assets/js/data/ui-styles.js"
+            "assets/js/data/ui-libs.js"
+            "assets/js/visuals.js"
+            "assets/js/anims.js"
+            "assets/js/visual-demos.js"
+            "assets/js/ui-style-demos.js"
+            "assets/css/anims.css"
+            "assets/css/visual-page.css"
+            "assets/css/ui-extra.css"
+          )
+          for p in "${ALLOWLIST[@]}"; do
+            if git cat-file -e "upstream/main:${p}" 2>/dev/null; then
+              git checkout upstream/main -- "$p"
+            fi
+          done
+
+          # 3) 自动恢复 visual-demos.js 中的两处本站品牌文案
+          node -e '
+            const fs = require("fs");
+            const p = "assets/js/visual-demos.js";
+            let s = fs.readFileSync(p, "utf8");
+            s = s.replaceAll("标准术语，一个技术用语学习站。", "VibeGlossary，一个技术用语学习站。");
+            s = s.replaceAll("<i class=\"vd-fav-ico\">标</i><span>标准术语 · 技术规范用语学习手册</span>", "<i class=\"vd-fav-ico\">V</i><span>VibeGlossary · 技术规范用语学习站</span>");
+            fs.writeFileSync(p, s, "utf8");
+          '
+
+          if git diff --quiet; then
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            echo "上游白名单内容无变更。"
+          else
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+            git diff --stat > /tmp/sync_diffstat.txt
+          fi
+
+      - name: 重新导出并执行容错校验
+        if: steps.fetch_sync.outputs.has_changes == 'true'
+        id: check
+        run: |
+          node tools/export-agent.js
+
+          set +e
+          node tools/validate.js > /tmp/validate_out.txt 2>&1
+          VAL_CODE=$?
+          node tools/smoke.js > /tmp/smoke_out.txt 2>&1
+          SMOKE_CODE=$?
+          set -e
+
+          echo "val_code=${VAL_CODE}" >> "$GITHUB_OUTPUT"
+          echo "smoke_code=${SMOKE_CODE}" >> "$GITHUB_OUTPUT"
+
+          if [ "$VAL_CODE" -eq 0 ] && [ "$SMOKE_CODE" -eq 0 ]; then
+            echo "all_ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "all_ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 推送同步分支并创建或更新 PR
+        if: steps.fetch_sync.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_SHA: ${{ steps.fetch_sync.outputs.upstream_sha }}
+          UPSTREAM_MSG: ${{ steps.fetch_sync.outputs.upstream_msg }}
+          VAL_CODE: ${{ steps.check.outputs.val_code }}
+          SMOKE_CODE: ${{ steps.check.outputs.smoke_code }}
+          ALL_OK: ${{ steps.check.outputs.all_ok }}
+        run: |
+          BRANCH="sync/upstream-content"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "chore(sync): 同步上游内容与图鉴 (${UPSTREAM_SHA})"
+          git push --force origin "$BRANCH"
+
+          if [ "$ALL_OK" = "true" ]; then
+            PR_TITLE="chore(sync): 每月同步上游词条与图鉴 (${UPSTREAM_SHA})"
+            STATUS_LINE="✅ **自动校验全部通过**（\`validate.js\` 与 \`smoke.js\` 均为 0）"
+          else
+            PR_TITLE="[需处理] chore(sync): 每月同步上游词条与图鉴 (${UPSTREAM_SHA})"
+            STATUS_LINE="⚠️ **部分校验未通过**（\`validate.js\`: exit ${VAL_CODE}，\`smoke.js\`: exit ${SMOKE_CODE}）—— 请在合并前排查下方输出"
+          fi
+
+          UNREG=""
+          if [ -s /tmp/unregistered_terms.txt ]; then
+            UNREG=$'\n### ⚠️ 上游新增但尚未在 index.html 注册的词条文件\n'"$(cat /tmp/unregistered_terms.txt)"$'\n如需接入，请同步更新 `index.html` 与 `assets/js/data/categories.js`。\n'
+          fi
+
+          DIFFSTAT=$(cat /tmp/sync_diffstat.txt)
+          VAL_TAIL=$(tail -n 35 /tmp/validate_out.txt)
+          SMOKE_TAIL=$(tail -n 35 /tmp/smoke_out.txt)
+
+          cat > /tmp/pr_body.md <<EOF
+          本 PR 由 \`.github/workflows/sync-upstream.yml\`（方案 B：词条 + 图解动画 + 三大图鉴数据/演示层）自动生成。
+
+          - **上游来源**：\`Shrbuz/JargonBuster@main\` (\`${UPSTREAM_SHA}\`)
+          - **上游最新提交**：${UPSTREAM_MSG}
+          - **校验状态**：${STATUS_LINE}
+          - **保留隔离层**：未触碰 \`index.html\`、\`assets/js/views.js\`、\`main.js\`、\`router.js\`、\`search.js\`、\`store.js\`、\`data.js\`、\`site.js\`、\`custom.terms.js\`、\`custom.overrides.js\`、\`theme-vibe.css\`、\`vibe-ext.css\`。
+          ${UNREG}
+          ### 变更文件统计（上游同步部分）
+          \`\`\`text
+          ${DIFFSTAT}
+          \`\`\`
+
+          ### validate.js 输出摘要（exit ${VAL_CODE}）
+          \`\`\`text
+          ${VAL_TAIL}
+          \`\`\`
+
+          ### smoke.js 输出摘要（exit ${SMOKE_CODE}）
+          \`\`\`text
+          ${SMOKE_TAIL}
+          \`\`\`
+
+          ### 合并前核对清单
+          - [ ] 若 \`validate.js\` 报错重名 ID，请在 \`custom.terms.js\` 中决定保留或重命名
+          - [ ] 若有 \`visual-demos.js\` / \`ui-style-demos.js\` 改动，抽查品牌文案未被覆盖
+          - [ ] 确认 PR 上的 \`Deploy to GitHub Pages\` 检查为绿色后合并
+          EOF
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$PR_TITLE" --body-file /tmp/pr_body.md
+            echo "已更新现有 PR #${EXISTING_PR}"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body-file /tmp/pr_body.md
+          fi

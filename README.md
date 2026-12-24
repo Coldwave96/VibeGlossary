@@ -106,19 +106,24 @@ VibeGlossary/
 
 ## 同步上游更新
 
+### 方式一：每月自动同步 PR（推荐，已配置）
+
+仓库内置 [`.github/workflows/sync-upstream.yml`](.github/workflows/sync-upstream.yml)，每月 1 日（北京时间 10:00）自动从 `Shrbuz/JargonBuster` 拉取**方案 B 白名单**内容并提 PR 到 `main`（也可在 Actions 页面点 **Run workflow** 手动触发）：
+
+- **自动同步**：`assets/js/data/terms.*.js`（仅限 `index.html` 已注册的分类文件）、`visual-elements.js`、`ui-styles.js`、`ui-libs.js`、`visuals.js`、`anims.js`、`visual-demos.js`（自动恢复两处本站品牌文案）、`ui-style-demos.js`、`anims.css`、`visual-page.css`、`ui-extra.css`；
+- **绝不触碰**：`index.html`、`views.js`、`main.js`、`router.js`、`search.js`、`store.js`、`data.js`、`site.js`、`custom.terms.js`、`custom.overrides.js`、`theme-vibe.css`、`vibe-ext.css`；
+- **自动校验**：重算 `terms.json` / `galleries.json` / `llms.txt` / `llms-full.txt`，并把 `validate.js` / `smoke.js` 输出写进 PR 正文。若有重名 ID 或上游新增分类文件，标题会标 `[需处理]`。
+
+> 首次启用前，需在 GitHub 仓库 **Settings → Actions → General → Workflow permissions** 勾选 **Allow GitHub Actions to create and approve pull requests**。
+
+### 方式二：手动合并
+
 ```bash
 git fetch upstream
 git merge upstream/main        # 或 git rebase upstream/main
 ```
 
-预期冲突点只有四处，按「保留本站品牌 + 接受上游内容」处理：
-
-- `index.html`：页脚与品牌块（保留本站版本，注意**不要**把上游的 `feedback.js` / `stats.js` / 个人外链带回来）
-- `assets/js/views.js`：标题后缀已改为 `SITE.short`，上游若改了标题文案需手工合并
-- `assets/js/visual-demos.js`：两处示例文案已改成「VibeGlossary」
-- `tools/smoke.js`：本仓库删掉了「访问统计」断言块，并新增了品牌/署名断言块
-
-合并后必须重跑三条命令，并 `git add terms.json llms.txt llms-full.txt`。
+预期冲突点集中在 `index.html`、`assets/js/views.js`、`assets/js/visual-demos.js`（两处示例文案为「VibeGlossary」）与 `tools/smoke.js`。合并后必须重跑 `validate.js`、`smoke.js`、`export-agent.js`，并提交生成的 `terms.json` / `galleries.json` / `llms.txt` / `llms-full.txt`。
 
 ## 许可与署名
 

@@ -131,9 +131,9 @@ try {
   const VG = W.STD_VISUAL_GROUPS || [];
   const VD = W.STD_VISUAL_DEMOS || {};
   const allItems = VG.flatMap(g => g.items);
-  assert(VG.length === 10, '图鉴分组 = 10（实际 ' + VG.length + '）');
+  assert(VG.length >= 10, '图鉴分组 >= 10（实际 ' + VG.length + '）');
   assert(['layout', 'effects', 'motion'].every(id => VG.some(g => g.id === id)), '新增布局/视觉技法/动效三组已注册');
-  assert(allItems.length === 74, '图鉴元素 = 74（实际 ' + allItems.length + '）');
+  assert(allItems.length >= 74, '图鉴元素 >= 74（实际 ' + allItems.length + '）');
   const noDemo = allItems.filter(it => typeof VD[it.demo] !== 'function');
   assert(noDemo.length === 0, '每个元素都有呈现效果示例' + (noDemo.length ? '（缺失: ' + noDemo.map(i => i.id).join(',') + '）' : ''));
   const badItem = allItems.find(it => !it.name || !it.en || !it.desc || !it.id);
@@ -175,8 +175,8 @@ console.log('  --- UI 风格图鉴 ---');
 try {
   const ST = W.STD_UI_STYLES || [];
   const SD = W.STD_STYLE_DEMOS || {};
-  assert(ST.length === 18, '风格条目 = 18（实际 ' + ST.length + '）');
-  assert(new Set(ST.map(s => s.id)).size === 18, '风格 id 全部唯一');
+  assert(ST.length >= 18, '风格条目 >= 18（实际 ' + ST.length + '）');
+  assert(new Set(ST.map(s => s.id)).size === ST.length, '风格 id 全部唯一');
   const noStl = ST.filter(s => typeof SD[s.demo] !== 'function');
   assert(noStl.length === 0, '每个风格都有小样' + (noStl.length ? '（缺失: ' + noStl.map(s => s.demo).join(',') + '）' : ''));
   const badTalk = ST.filter(s => !s.aiTalk || !s.aiTalk.good || s.aiTalk.good.length < 2 || !s.aiTalk.bad || s.aiTalk.bad.length < 1);
@@ -186,7 +186,7 @@ try {
 
   const sIdx = W.STD_VIEWS.styles();
   assert(sIdx.html.includes('UI 风格图鉴'), '风格列表页可渲染');
-  assert((sIdx.html.match(/class="sty-card"/g) || []).length === 18, '风格列表页渲染 18 张卡片');
+  assert((sIdx.html.match(/class="sty-card"/g) || []).length === ST.length, '风格列表页渲染全部 ' + ST.length + ' 张卡片');
   const glass = W.STD_VIEWS.style('glassmorphism');
   assert(glass && glass.html.includes('stl-kit') && glass.html.includes('backdrop-filter'), '玻璃拟态详情页含小样与代码要点');
   assert(glass.html.includes('data-copy'), '风格详情页 AI 句式带复制按钮');
@@ -216,8 +216,8 @@ try {
   const LB = W.STD_UI_LIBS || [];
   const FACETS = W.STD_UI_LIB_FACETS || {};
   const FILTER = W.STD_UI_LIB_FILTER;
-  assert(LB.length === 19, '库条目 = 19（实际 ' + LB.length + '）');
-  assert(new Set(LB.map(l => l.id)).size === 19, '库 id 全部唯一');
+  assert(LB.length >= 19, '库条目 >= 19（实际 ' + LB.length + '）');
+  assert(new Set(LB.map(l => l.id)).size === LB.length, '库 id 全部唯一');
   const styleIds = new Set((W.STD_UI_STYLES || []).map(s => s.id));
   const badRef = LB.filter(l => !styleIds.has(l.styleRef));
   assert(badRef.length === 0, '每个库 styleRef 都指向已有风格' + (badRef.length ? '（缺失: ' + badRef.map(l => l.id).join(',') + '）' : ''));
@@ -238,11 +238,11 @@ try {
   assert(FILTER({ scene: ['data'], pricing: ['free'] }).map(l => l.id).join(',') === 'ant-design', '组合筛选 数据密集 × 免费 → 仅 Ant Design');
   assert(FILTER({ eco: ['react'], scene: ['infra'] }).length === 4, '组合筛选 React × 基础设施 → 4 个');
   assert(FILTER({ tags: ['大厂出品'] }).length === 3, '筛选标签=大厂出品 → 3 个');
-  assert(FILTER({}).length === 19, '空筛选条件 → 全量 19 个');
+  assert(FILTER({}).length === LB.length, '空筛选条件 → 全量 ' + LB.length + ' 个');
 
   const lIdx = W.STD_VIEWS.libs();
   assert(lIdx.html.includes('UI 库图鉴'), '库列表页可渲染');
-  assert((lIdx.html.match(/class="lib-card"/g) || []).length === 19, '库列表页渲染 19 张卡片');
+  assert((lIdx.html.match(/class="lib-card"/g) || []).length === LB.length, '库列表页渲染全部 ' + LB.length + ' 张卡片');
   assert(lIdx.html.includes('data-lib-grid') && lIdx.html.includes('lib-filter'), '库列表页含筛选面板与结果容器');
   const shadcn = W.STD_VIEWS.lib('shadcn-ui');
   assert(shadcn && shadcn.html.includes('stl-kit'), 'shadcn 详情页含风格小样');
@@ -254,9 +254,11 @@ try {
   assert(W.STD_VIEWS.lib('nope') === null, '未知库安全返回空');
 
   /* 小样差异化：库名标题 + 品牌色 + 线框皮肤 */
-  assert((lIdx.html.match(/stl--wireframe/g) || []).length === 5, '5 个无样式库使用线框皮肤');
+  const wireframeCount = LB.filter(l => l.skin === 'wireframe').length;
+  const minimalismCount = LB.filter(l => (l.skin || l.styleRef) === 'minimalism').length;
+  assert(wireframeCount >= 5 && (lIdx.html.match(/stl--wireframe/g) || []).length === wireframeCount, wireframeCount + ' 个无样式库使用线框皮肤');
   assert(lIdx.html.includes('--lib-accent') && lIdx.html.includes('stl-kit--lib'), '库小样注入品牌色令牌与库标题');
-  assert(lIdx.html.split('stl--minimalism').length - 1 === 3, '极简皮肤仅 3 库（shadcn/Naive/Arco）');
+  assert(minimalismCount >= 3 && lIdx.html.split('stl--minimalism').length - 1 === minimalismCount, '极简皮肤与数据一致（' + minimalismCount + ' 库）');
   const chakra = W.STD_VIEWS.lib('chakra-ui');
   assert(chakra && chakra.html.includes('#/styles/claymorphism'), 'Chakra 详情链接黏土拟态风格详解');
   assert(W.STD_VIEWS.lib('arco-design').html.includes('#/styles/minimalism'), 'Arco 详情链接极简主义风格详解');
@@ -417,9 +419,11 @@ try {
 
   // 并排对比按钮与备份条
   const styleListHtml = W.STD_VIEWS.styles().html;
-  assert((styleListHtml.match(/data-cmp-id="/g) || []).length === 18, '风格列表含 18 个并排对比按钮');
+  const styleTotal = (W.STD_UI_STYLES || []).length;
+  assert((styleListHtml.match(/data-cmp-id="/g) || []).length === styleTotal, '风格列表含 ' + styleTotal + ' 个并排对比按钮');
   const libListHtml = W.STD_VIEWS.libs().html;
-  assert((libListHtml.match(/data-cmp-id="/g) || []).length === 19, '库列表含 19 个并排对比按钮');
+  const libTotal = (W.STD_UI_LIBS || []).length;
+  assert((libListHtml.match(/data-cmp-id="/g) || []).length === libTotal, '库列表含 ' + libTotal + ' 个并排对比按钮');
   const favViewHtml = W.STD_VIEWS.favs().html;
   assert(favViewHtml.includes('storeExportBtn') && favViewHtml.includes('storeImportInput'), '收藏页含 JSON 备份导出/导入控件');
 
