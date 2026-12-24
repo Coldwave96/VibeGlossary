@@ -7,12 +7,12 @@
   'use strict';
 
   W.STD_SITE = {
-    name: 'JargonBuster 术语手册',
-    short: '术语手册',
-    brandEn: 'JargonBuster · Standard Term',
+    name: 'VibeGlossary',
+    short: 'VibeGlossary',
+    brandEn: 'VibeGlossary · Standard Term',
     tagline: '把技术黑话讲成人话',
     url: 'https://terms.110910.xyz',
-    repo: 'https://github.com/Coldwave96/vibe-glossary',
+    repo: 'https://github.com/Coldwave96/VibeGlossary',
     upstream: 'https://github.com/Shrbuz/JargonBuster',
     upstreamAuthor: 'Shrbuz (2026)'
   };

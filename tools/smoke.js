@@ -280,7 +280,7 @@ try {
 /* ---------- 站点品牌与合规（fork 后新增的守护断言） ---------- */
 console.log('  --- 站点品牌与署名 ---');
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-assert(indexHtml.includes('JargonBuster 术语手册'), 'index.html 已替换为本站品牌名');
+assert(indexHtml.includes('VibeGlossary'), 'index.html 已替换为本站品牌名');
 assert(!/ewri\.site|bilibili\.com|jianshu\.com/.test(indexHtml), 'index.html 不含上游作者的个人站点外链');
 assert(!/assets\/js\/(stats|feedback)\.js/.test(indexHtml), 'index.html 未引入已移除的统计 / 反馈脚本');
 assert(indexHtml.includes('Shrbuz (2026)') && indexHtml.includes('CC BY-SA 4.0'), 'index.html 保留上游署名与 CC BY-SA 4.0 许可声明');

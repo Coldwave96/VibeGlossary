@@ -1,6 +1,6 @@
 # AGENTS.md — 给编程智能体的仓库约定
 
-本仓库是 `Shrbuz/JargonBuster` 的 Fork：**纯静态、零依赖、零构建**。所有词条都在 `assets/js/data/terms.*.js`，页面由 `assets/js/views.js` 在浏览器里渲染。
+本仓库（VibeGlossary）是 `Shrbuz/JargonBuster` 的 Fork：**纯静态、零依赖、零构建**。所有词条都在 `assets/js/data/terms.*.js`，页面由 `assets/js/views.js` 在浏览器里渲染。
 
 ## 目录速览
 
@@ -69,7 +69,7 @@ node tools/export-agent.js    # 生成的文件要一并提交，否则 CI 的 d
 
 ## 品牌与署名改动时的连带项
 
-改 `site.js` 的 `name` 后，必须同步 `index.html` 的静态品牌块**和** `tools/smoke.js` 里 `'JargonBuster 术语手册'` 这条断言，否则 CI 会红。
+改 `site.js` 的 `name` 后，必须同步 `index.html` 的静态品牌块**和** `tools/smoke.js` 里 `'VibeGlossary'` 这条断言，否则 CI 会红。
 
 ## 许可
 

@@ -1,4 +1,4 @@
-# JargonBuster 术语手册
+# VibeGlossary
 
 > 把技术黑话讲成人话
 > 共 466 条词条，10 个分类。内容许可 CC BY-SA 4.0，署名 Shrbuz (2026)。

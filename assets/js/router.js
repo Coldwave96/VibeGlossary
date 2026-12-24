@@ -84,7 +84,7 @@
       container.innerHTML = view.html;
       // 先注入再挂载，mount 内可安全查询子元素
       if (typeof view.mount === 'function') view.mount(container);
-      document.title = view.title || (W.STD_SITE && W.STD_SITE.name) || 'JargonBuster';
+      document.title = view.title || (W.STD_SITE && W.STD_SITE.name) || 'VibeGlossary';
       W.scrollTo(0, 0);
       if (typeof onNavigated === 'function') onNavigated(route);
     }

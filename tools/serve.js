@@ -54,7 +54,7 @@ http.createServer(function (req, res) {
   });
 }).listen(PORT, '127.0.0.1', function () {
   console.log('');
-  console.log('  JargonBuster 术语手册 · 本地预览已启动');
+  console.log('  VibeGlossary · 本地预览已启动');
   console.log('  ➜  http://localhost:' + PORT);
   console.log('  按 Ctrl+C 停止');
 });

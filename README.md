@@ -1,4 +1,4 @@
-# JargonBuster 术语手册 · Standard Term（Fork）
+# VibeGlossary · Standard Term（Fork）
 
 把技术黑话讲成人话。**466 条技术术语 / 10 大分类 / 74 个前端元素图鉴 / UI 风格与 UI 库图鉴 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
 
@@ -8,7 +8,7 @@
 
 | 项 | 上游 | 本仓库 |
 | --- | --- | --- |
-| 品牌 | 浆果 · 标准术语网 / StandardTerm | JargonBuster 术语手册（`assets/js/site.js` 集中配置） |
+| 品牌 | 浆果 · 标准术语网 / StandardTerm | VibeGlossary（`assets/js/site.js` 集中配置） |
 | 部署 | 任选静态托管，附 Nginx / 宝塔脚本 | 只用 GitHub Pages + GitHub Actions，推送即校验并部署 |
 | 访问统计 | 自托管 `/feedback/stats`（需服务端进程） | 已移除，纯静态无后端依赖 |
 | 反馈表单 | 右下角悬浮按钮，POST `/feedback/` | 已移除（无服务端时形同死链） |
@@ -37,7 +37,7 @@ node tools/export-agent.js    # 重新生成 terms.json / llms.txt / llms-full.t
 ## 目录结构
 
 ```text
-vibe-glossary/
+VibeGlossary/
 ├── index.html                      # 唯一页面（hash 路由 #/t/<id>、#/c/<cat>、#/visuals ...）
 ├── assets/
 │   ├── css/                        # tokens / base / views / detail / visual-page / ui-extra / anims
@@ -68,17 +68,17 @@ vibe-glossary/
 
 1. `assets/js/site.js`：`name`、`short`、`brandEn`、`url`、`repo`。
 2. `index.html`：`<title>`、`meta description`、`.brand-name` / `.brand-sub`、页脚文字与仓库链接。
-3. `tools/smoke.js` 的「站点品牌与署名」断言：把 `'JargonBuster 术语手册'` 换成新品牌名。
+3. `tools/smoke.js` 的「站点品牌与署名」断言：把 `'VibeGlossary'` 换成新品牌名。
 4. 若换仓库地址：`.github/workflows/deploy.yml` 无需改（全用相对路径），只需改 `site.js` 的 `repo` 与 `index.html` 页脚。
 
 > 署名断言（`Shrbuz (2026)` + `CC BY-SA 4.0`）**不要删**——这是内容许可的硬性要求，CI 会拦。
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 新建公开仓库（建议 `vibe-glossary`），把本目录推上去：
+1. 在 GitHub 新建公开仓库（建议 `VibeGlossary`），把本目录推上去：
    ```bash
    git add -A && git commit -m "chore: fork 改造（品牌、Actions 部署、Agent 导出）"
-   git remote add origin https://github.com/<用户名>/vibe-glossary.git
+   git remote add origin https://github.com/<用户名>/VibeGlossary.git
    git push -u origin main
    ```
    > 本仓库的 `upstream` 远程已指向 `Shrbuz/JargonBuster`，`origin` 留给你自己的仓库。
@@ -99,7 +99,7 @@ git merge upstream/main        # 或 git rebase upstream/main
 
 - `index.html`：页脚与品牌块（保留本站版本，注意**不要**把上游的 `feedback.js` / `stats.js` / 个人外链带回来）
 - `assets/js/views.js`：标题后缀已改为 `SITE.short`，上游若改了标题文案需手工合并
-- `assets/js/visual-demos.js`：两处示例文案已改成「术语手册」
+- `assets/js/visual-demos.js`：两处示例文案已改成「VibeGlossary」
 - `tools/smoke.js`：本仓库删掉了「访问统计」断言块，并新增了品牌/署名断言块
 
 合并后必须重跑三条命令，并 `git add terms.json llms.txt llms-full.txt`。

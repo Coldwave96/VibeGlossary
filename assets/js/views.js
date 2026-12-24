@@ -8,7 +8,7 @@
 
   var esc = W.STD_UTIL.esc, ICONS = W.STD_UTIL.ICONS;
   var C = W.STD_COMPONENTS, STORE = W.STD_STORE;
-  var SITE = W.STD_SITE || { name: 'JargonBuster 术语手册', short: '术语手册' };
+  var SITE = W.STD_SITE || { name: 'VibeGlossary', short: 'VibeGlossary' };
 
   var LEVEL_ORDER = { core: 0, common: 1, advanced: 2 };
 

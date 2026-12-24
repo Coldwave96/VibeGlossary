@@ -38,7 +38,7 @@ fs.readdirSync(DATA_DIR)
   .sort()
   .forEach(f => loadFile('assets/js/data/' + f));
 
-const SITE = W.STD_SITE || { name: 'JargonBuster 术语手册', short: '术语手册', tagline: '', repo: '', upstream: '' };
+const SITE = W.STD_SITE || { name: 'VibeGlossary', short: 'VibeGlossary', tagline: '', repo: '', upstream: '' };
 const CATS = Array.isArray(W.STD_CATEGORIES) ? W.STD_CATEGORIES : [];
 const TERMS = W.STD_TERMS || [];
 

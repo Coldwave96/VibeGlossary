@@ -136,7 +136,7 @@
   D['textarea'] = function () {
     return '<div class="vd-field">' +
       '<label>项目简介</label>' +
-      '<textarea class="vd-textarea" rows="3" placeholder="一两句话介绍这个项目…">术语手册，一个技术用语学习站。</textarea>' +
+      '<textarea class="vd-textarea" rows="3" placeholder="一两句话介绍这个项目…">VibeGlossary，一个技术用语学习站。</textarea>' +
       '<p class="vd-help" style="text-align:right">16 / 200</p>' +
     '</div>';
   };
@@ -636,7 +636,7 @@
   D['favicon'] = function () {
     var globe = ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>');
     return '<div class="vd-fav">' +
-      '<div class="vd-fav-tab is-active"><i class="vd-fav-ico">术</i><span>术语手册 · 技术规范用语学习站</span><em>' + I.x + '</em></div>' +
+      '<div class="vd-fav-tab is-active"><i class="vd-fav-ico">V</i><span>VibeGlossary · 技术规范用语学习站</span><em>' + I.x + '</em></div>' +
       '<div class="vd-fav-tab"><i class="vd-fav-ico is-none">' + globe + '</i><span>没配 favicon 的网站</span><em>' + I.x + '</em></div>' +
     '</div>' +
     '<p class="vd-help" style="margin-top:8px">标签页左边的小方块就是它 · 没有它只剩一枚灰色地球</p>';
