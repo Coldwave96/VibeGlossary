@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="assets/css/visual-page.css" />
   <link rel="stylesheet" href="assets/css/ui-extra.css" />
   <link rel="stylesheet" href="assets/css/anims.css" />
+  <link rel="stylesheet" href="assets/css/custom-gallery.css" />
   <link rel="stylesheet" href="assets/css/vibe-ext.css" />
 </head>
 <body>
@@ -126,8 +127,6 @@
   <script defer src="assets/js/data/terms.engineering.js"></script>
   <script defer src="assets/js/data/terms.architecture.js"></script>
   <script defer src="assets/js/data/terms.ai.js"></script>
-  <script defer src="assets/js/data/custom.terms.js"></script>
-  <script defer src="assets/js/data/custom.overrides.js"></script>
 
   <!-- 前端可视化标准术语：数据与呈现效果注册表 -->
   <script defer src="assets/js/data/visual-elements.js"></script>
@@ -144,6 +143,16 @@
   <script defer src="assets/js/visuals.js"></script>
   <script defer src="assets/js/anims.js"></script>
 
+  <!-- VibeGlossary 零冲突自定义扩展区（上游自动同步永不触碰） -->
+  <script defer src="assets/js/custom/registry.js"></script>
+  <script defer src="assets/js/data/custom.terms.js"></script>
+  <script defer src="assets/js/data/custom.overrides.js"></script>
+  <script defer src="assets/js/custom/visual-elements.js"></script>
+  <script defer src="assets/js/custom/ui-styles.js"></script>
+  <script defer src="assets/js/custom/ui-libs.js"></script>
+  <script defer src="assets/js/custom/visuals.js"></script>
+  <script defer src="assets/js/custom/anims.js"></script>
+
   <!-- 应用 -->
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/util.js"></script>
@@ -155,8 +164,5 @@
   <script defer src="assets/js/views.js"></script>
   <script defer src="assets/js/router.js"></script>
   <script defer src="assets/js/main.js"></script>
-
-  <!-- modern-screenshot：图鉴导出 PNG 用（支持 color-mix/oklch 等现代CSS） -->
-  <script defer src="assets/js/vendor/modern-screenshot.min.js"></script>
 </body>
 </html>

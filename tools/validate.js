@@ -7,64 +7,55 @@
  */
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'assets', 'js', 'data');
-
-function loadFile(relPath, fakeWindow) {
-  const abs = path.join(ROOT, relPath);
-  if (!fs.existsSync(abs)) {
-    return false;
-  }
-  const code = fs.readFileSync(abs, 'utf8');
-  // eslint-disable-next-line no-new-func
-  new Function('window', 'localStorage', 'document', code)(fakeWindow, {}, {});
-  return true;
-}
+const runtime = require('./runtime');
 
 const problems = [];
 const warns = [];
 function err(msg) { problems.push(msg); }
 function warn(msg) { warns.push(msg); }
 
-/* ---------- 加载数据 ---------- */
+/* ---------- 加载数据（统一走 tools/runtime.js，与 index.html 顺序一致） ---------- */
 
-const W = {
-  STD_TERMS: [],
-  STD_CATEGORIES: null,
-  STD_VISUALS: null,
-  STD_ANIMS: null,
-  STD_VISUAL_GROUPS: [],
-  STD_UI_STYLES: [],
-  STD_UI_LIBS: [],
-  STD_UI_LIB_FACETS: null
-};
+const W = runtime.loadRuntime({ includeDemos: true, includeSite: false });
+const extMeta = W.STD_EXT && W.STD_EXT.meta ? W.STD_EXT.meta : null;
+const upstreamCount = extMeta ? extMeta.upstream.terms : W.STD_TERMS.length;
+const customCount = extMeta ? extMeta.custom.terms.length : 0;
 
-if (!loadFile('assets/js/data/categories.js', W)) err('categories.js 缺失或语法错误');
-loadFile('assets/js/visuals.js', W);
-loadFile('assets/js/anims.js', W);
-loadFile('assets/js/data/visual-elements.js', W);
-loadFile('assets/js/data/ui-styles.js', W);
-loadFile('assets/js/data/ui-libs.js', W);
+const cats = Array.isArray(W.STD_CATEGORIES) ? W.STD_CATEGORIES : [];
+if (!cats.length) {
+  err('categories.js 缺失、语法错误或 STD_CATEGORIES 为空');
+}
 
-const termFiles = fs.readdirSync(DATA_DIR)
-  .filter(f => /^terms\..+\.js$/.test(f))
-  .sort();
-termFiles.forEach(f => loadFile('assets/js/data/' + f, W));
-const upstreamCount = W.STD_TERMS.length;
-loadFile('assets/js/data/custom.terms.js', W);
-const customCount = W.STD_TERMS.length - upstreamCount;
-loadFile('assets/js/data/custom.overrides.js', W);
-if (typeof W.STD_APPLY_OVERRIDES === 'function' && W.STD_TERM_OVERRIDES) {
-  W.STD_APPLY_OVERRIDES(W.STD_TERMS, W.STD_TERM_OVERRIDES);
+/* ---------- 通用校验助手 ---------- */
+
+const RE_MD_BOLD = /\*\*/;
+const RE_EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+
+function checkForbiddenText(label, values) {
+  const textBlob = JSON.stringify(values || '');
+  if (textBlob.includes('`')) err(label + ' 文本中含反引号，违反内容规范');
+  if (RE_MD_BOLD.test(textBlob)) warn(label + ' 文本疑似含 Markdown 粗体符号 **');
+  if (RE_EMOJI.test(textBlob)) warn(label + ' 文本疑似含 emoji');
+}
+
+function checkVisualSpec(label, v) {
+  if (!['svg', 'anim', 'img'].includes(v.kind)) {
+    err(label + ' visual.kind 非法: ' + v.kind);
+  } else if (v.kind === 'svg') {
+    if (!v.id || !W.STD_VISUALS || !W.STD_VISUALS[v.id]) {
+      err(label + ' SVG 图解未注册: ' + v.id + '（需加入 assets/js/visuals.js 或 custom/visuals.js）');
+    }
+  } else if (v.kind === 'anim') {
+    if (!v.id || !W.STD_ANIMS || !W.STD_ANIMS[v.id]) {
+      err(label + ' 动画未注册: ' + v.id + '（需加入 assets/js/anims.js 或 custom/anims.js）');
+    }
+  } else if (v.kind === 'img') {
+    if (!v.pending && !v.src) err(label + ' img 图示需要 src 或声明 pending:true');
+  }
 }
 
 /* ---------- 分类检查 ---------- */
 
-const cats = Array.isArray(W.STD_CATEGORIES) ? W.STD_CATEGORIES : [];
-if (!cats.length) err('STD_CATEGORIES 为空');
 const catIds = new Set();
 cats.forEach(c => {
   ['id', 'name', 'en', 'desc', 'icon', 'color'].forEach(k => {
@@ -113,42 +104,22 @@ terms.forEach((t, i) => {
 
   if (!t.talk || !Array.isArray(t.talk.good) || !t.talk.good.length) err(label + ' talk.good 至少 1 条');
   if (!t.talk || !Array.isArray(t.talk.bad) || !t.talk.bad.length ||
-      typeof t.talk.bad[0].say !== 'string') err(label + ' talk.bad 至少 1 条且含 say/why');
+      t.talk.bad.some(b => !b || typeof b.say !== 'string' || !b.say.trim() || typeof b.why !== 'string' || !b.why.trim())) {
+    err(label + ' talk.bad 至少 1 条且每条须含非空 say/why');
+  }
 
   if (!Array.isArray(t.misconceptions) || t.misconceptions.length < 1) err(label + ' misconceptions 至少 1 条');
 
   if (!Array.isArray(t.related) || t.related.length === 0) {
     warn(label + ' 未设置 related 相关词条');
-  } else {
-    t.related.forEach(r => {
-      if (!ids.has(r) && r !== t.id) {
-        // 引用可能来自其他文件（已全部加载后再复查一遍在下方统一做）
-      }
-    });
   }
 
   if ('visual' in t && t.visual) {
-    const v = t.visual;
-    if (!['svg', 'anim', 'img'].includes(v.kind)) {
-      err(label + ' visual.kind 非法: ' + v.kind);
-    } else if (v.kind === 'svg') {
-      if (!v.id || !W.STD_VISUALS || !W.STD_VISUALS[v.id]) {
-        err(label + ' SVG 图解未注册: ' + v.id + '（需加入 assets/js/visuals.js）');
-      }
-    } else if (v.kind === 'anim') {
-      if (!v.id || !W.STD_ANIMS || !W.STD_ANIMS[v.id]) {
-        err(label + ' 动画未注册: ' + v.id + '（需加入 assets/js/anims.js）');
-      }
-    } else if (v.kind === 'img') {
-      if (!v.pending && !v.src) err(label + ' img 图示需要 src 或声明 pending:true');
-    }
+    checkVisualSpec(label, t.visual);
   }
 
   // 禁用模式检查：反引号 / Markdown 粗体 / emoji 粗查
-  const textBlob = JSON.stringify([t.summary, t.plain, t.analogy, t.talk, t.misconceptions] || '');
-  if (textBlob.includes('`')) err(label + ' 文本中含反引号，违反内容规范');
-  if (/\*\*/.test(textBlob)) warn(label + ' 文本疑似含 Markdown 粗体符号 **');
-  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(textBlob)) warn(label + ' 文本疑似含 emoji');
+  checkForbiddenText(label, [t.summary, t.plain, t.analogy, t.talk, t.misconceptions]);
 });
 
 // related 二次复查（所有文件加载完毕后）
@@ -159,19 +130,27 @@ terms.forEach(t => {
   if ((t.related || []).includes(t.id)) err('[' + t.id + '] related 包含自身');
 });
 
+/* ---------- 扩展命名空间与防冲突检查 ---------- */
+if (extMeta) {
+  extMeta.missingPrefix.forEach(item => err('[ext:prefix] 自定义扩展未以 vg- 开头: ' + item));
+  extMeta.duplicates.forEach(item => err('[ext:dup] 自定义扩展 ID 重复或冲突: ' + item));
+  extMeta.termConflicts.forEach(tid => warn('[ext:term-overlap] 自定义词条与上游同 ID（已保留自定义版）: ' + tid));
+  extMeta.semanticOverlaps.forEach(msg => warn('[ext:semantic-overlap] ' + msg + '（vg- 已隔离不报错，可按需去重）'));
+}
+
 /* ---------- 覆写补丁检查 ---------- */
 const overrides = W.STD_TERM_OVERRIDES || {};
 Object.keys(overrides).forEach(tid => {
-  if (!ids.has(tid)) err('[override:' + tid + '] 覆写目标词条不存在');
+  const ovLabel = '[override:' + tid + ']';
+  if (!ids.has(tid)) err(ovLabel + ' 覆写目标词条不存在');
   const ov = overrides[tid] || {};
-  const blob = JSON.stringify([ov.summary || '', ov.appendAliases || [], ov.appendGood || []]);
-  if (blob.includes('`')) err('[override:' + tid + '] 文本中含反引号，违反内容规范');
-  if (/\*\*/.test(blob)) warn('[override:' + tid + '] 文本疑似含 Markdown 粗体符号 **');
-  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(blob)) warn('[override:' + tid + '] 文本疑似含 emoji');
+  checkForbiddenText(ovLabel, [ov.summary || '', ov.appendAliases || [], ov.appendGood || []]);
+  if (ov.visual) checkVisualSpec(ovLabel, ov.visual);
 });
 
 /* ---------- 前端元素图鉴检查 ---------- */
 const visualGroups = Array.isArray(W.STD_VISUAL_GROUPS) ? W.STD_VISUAL_GROUPS : [];
+const visualDemos = W.STD_VISUAL_DEMOS || {};
 const visualKeySet = new Set();
 const visualItemIds = new Set();
 let visualItemCount = 0;
@@ -186,6 +165,9 @@ visualGroups.forEach(g => {
     if (!it.id || !it.name || !it.en || !it.desc || !it.demo) {
       err('[visual:' + key + '] 缺少必填字段 (id/name/en/desc/demo)');
     }
+    if (it.demo && typeof visualDemos[it.demo] !== 'function') {
+      err('[visual:' + key + '] demo 未注册: ' + it.demo);
+    }
     if (visualItemIds.has(it.id)) err('[visual:' + key + '] 元素 ID 重复: ' + it.id);
     visualItemIds.add(it.id);
     visualKeySet.add(key);
@@ -197,10 +179,14 @@ visualGroups.forEach(g => {
 
 /* ---------- UI 风格图鉴检查 ---------- */
 const uiStyles = Array.isArray(W.STD_UI_STYLES) ? W.STD_UI_STYLES : [];
+const styleDemos = W.STD_STYLE_DEMOS || {};
 const styleIds = new Set();
 uiStyles.forEach(s => {
   if (!s.id || !s.name || !s.en || !s.era || !s.cssHint || !s.summary || !Array.isArray(s.features)) {
     err('[style:' + (s && s.id || '?') + '] 缺少必填字段');
+  }
+  if (!s.demo || typeof styleDemos[s.demo] !== 'function') {
+    err('[style:' + (s && s.id || '?') + '] 小样 demo 未注册: ' + (s && s.demo));
   }
   if (styleIds.has(s.id)) err('[style:' + s.id + '] ID 重复');
   styleIds.add(s.id);
@@ -254,7 +240,7 @@ const VW = Object.assign({}, W, {
   STD_STORE: {},
   STD_SITE: { name: 'VibeGlossary', short: 'VibeGlossary' }
 });
-loadFile('assets/js/views.js', VW);
+runtime.loadScript(VW, 'assets/js/views.js');
 const paths = Array.isArray(VW.STD_PATHS) ? VW.STD_PATHS : [];
 paths.forEach(p => {
   if (!p.id || !p.name || !Array.isArray(p.steps) || !p.steps.length) {
@@ -268,17 +254,22 @@ paths.forEach(p => {
 
 /* ---------- 输出 ---------- */
 
+const svgCount = Object.keys(W.STD_VISUALS || {}).length;
+const animCount = Object.keys(W.STD_ANIMS || {}).length;
 console.log('');
 console.log('standard-term 数据校验');
 console.log('='.repeat(46));
 console.log('分类数: ' + cats.length + '   词条总数: ' + terms.length + '（上游 ' + upstreamCount + ' + 扩展 ' + customCount + '）');
 console.log('图鉴: ' + visualGroups.length + ' 组 / ' + visualItemCount + ' 元素 · ' +
-  uiStyles.length + ' 风格 · ' + uiLibs.length + ' 组件库 · ' + paths.length + ' 条学习路线');
+  uiStyles.length + ' 风格 · ' + uiLibs.length + ' 组件库 · ' + svgCount + ' SVG · ' + animCount + ' 动画 · ' + paths.length + ' 路线');
+if (extMeta) {
+  console.log('扩展(vg-): ' + extMeta.custom.visualGroups.length + ' 组 / ' + extMeta.custom.visualItems.length +
+    ' 元素 · ' + extMeta.custom.uiStyles.length + ' 风格 · ' + extMeta.custom.uiLibs.length +
+    ' 组件库 · ' + extMeta.custom.visuals.length + ' SVG · ' + extMeta.custom.anims.length + ' 动画');
+}
 cats.forEach(c => {
   console.log('  ' + String(CAT_COUNT[c.id] || 0).padStart(3) + '  ' + c.name + ' (' + c.id + ')');
 });
-const orphan = Object.keys(CAT_COUNT).filter(k => !catIds.has(k));
-orphan.forEach(k => err('存在未知分类的词条: cat=' + k));
 
 if (warns.length) {
   console.log('\n警告 ' + warns.length + ' 条：');

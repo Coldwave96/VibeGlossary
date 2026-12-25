@@ -8,10 +8,10 @@
     "contentLicense": "CC BY-SA 4.0（署名：Shrbuz (2026)）"
   },
   "counts": {
-    "visualGroups": 10,
-    "visualElements": 74,
-    "uiStyles": 18,
-    "uiLibs": 19
+    "visualGroups": 11,
+    "visualElements": 76,
+    "uiStyles": 19,
+    "uiLibs": 20
   },
   "visualGroups": [
     {
@@ -945,6 +945,39 @@
           "term": null
         }
       ]
+    },
+    {
+      "id": "vg-ai-ui",
+      "name": "AI 交互",
+      "en": "AI Interaction",
+      "desc": "生成式 AI 产品里高频出现的专属界面构件：输入栏、思考链折叠区等，拿着规范名称让 AI 搭对话界面一次到位。",
+      "items": [
+        {
+          "id": "vg-prompt-bar",
+          "name": "提示词输入栏",
+          "en": "Prompt Bar / Composer",
+          "aliases": [
+            "对话框输入栏",
+            "AI 输入框",
+            "Composer",
+            "指令输入框"
+          ],
+          "desc": "AI 产品核心输入控件：多行自适应文本域搭配附件、@引用、模式切换与发送/停止按钮。常见约束是 Enter 发送、Shift+Enter 换行，生成中切换为停止按钮。",
+          "term": "prompt-engineering"
+        },
+        {
+          "id": "vg-thinking-trace",
+          "name": "思考过程折叠块",
+          "en": "Thinking Trace",
+          "aliases": [
+            "推理折叠区",
+            "Thought Process",
+            "思考链展示"
+          ],
+          "desc": "用于收纳推理模型中间思考步骤的可折叠面板：流式生成时展开或显示动态耗时，完成后自动收起只突出最终结论，避免冗长推导淹没正文。",
+          "term": "reasoning-model"
+        }
+      ]
     }
   ],
   "uiStyles": [
@@ -1673,6 +1706,48 @@
         "memphis",
         "y2k",
         "neubrutalism"
+      ]
+    },
+    {
+      "id": "vg-linear-dark",
+      "name": "Linear 极夜精致风",
+      "en": "Linear Dark Craft",
+      "aliases": [
+        "Linear 风",
+        "开发者暗黑风",
+        "极夜微光风",
+        "Craft Dark"
+      ],
+      "era": "2021–",
+      "represents": [
+        "Linear",
+        "Raycast",
+        "Vercel Dashboard"
+      ],
+      "features": [
+        "深邃蓝灰分层底色（避免纯黑 #000）",
+        "1px 极细半透明白边框勾勒轮廓",
+        "克制的顶部微弱冷光与内高光",
+        "高信息密度 + 精致等宽数字对齐"
+      ],
+      "cssHint": "深蓝灰底 #0b0e14 + 卡片 #121722 + border: 1px solid rgba(255,255,255,.08) + 顶部径向微光渐变",
+      "summary": "当代开发者工具最受欢迎的暗色美学：低对比层次底色、1px 细边与克制靛青微光，信息密而不乱。",
+      "aiTalk": {
+        "good": [
+          "采用 Linear 极夜精致风：背景用深蓝灰 #0b0e14，卡片 #121722 配 1px rgba(255,255,255,0.08) 细边，顶部叠加微弱靛青径向高光，不要铺大面积霓虹发光",
+          "表单控件和列表行保持紧凑高度与等宽数字对齐，聚焦态只亮一圈柔和靛青细环"
+        ],
+        "bad": [
+          {
+            "say": "做个炫酷的暗黑科技风界面",
+            "why": "含糊的「暗黑科技」容易让 AI 堆砌纯黑背景配高饱和荧光紫和粗发光边框，阅读体验和专业质感都会大幅下降"
+          }
+        ]
+      },
+      "related": [
+        "minimalism",
+        "dark-mode",
+        "glassmorphism"
       ]
     }
   ],
@@ -2490,6 +2565,52 @@
           {
             "say": "Arco React 版的组件 API 照搬到 Vue 版",
             "why": "@arco-design/web-react 与 web-vue 由不同团队维护，属性命名有差异；示例要分开写"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-ant-design-x",
+      "name": "Ant Design X",
+      "aliases": [
+        "AntD X",
+        "antd-x",
+        "AI 对话组件库"
+      ],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "saas",
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "AI 对话、智能体工作台",
+      "designLanguage": "RICH AI 交互范式",
+      "tags": [
+        "AI 原生",
+        "对话组件",
+        "大厂出品",
+        "中文友好"
+      ],
+      "site": "https://x.ant.design",
+      "summary": "蚂蚁开源的 AI 原生组件体系，内置气泡消息、提示词栏、思考过程与流式请求工具。",
+      "note": "基于 Ant Design 设计语言，专注于生成式 AI 对话与 Agent 协作界面。",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "AI 对话页使用 Ant Design X：用 Bubble.List 渲染流式消息、Sender 做提示词输入栏、ThoughtChain 展示推理步骤，主题复用 antd ConfigProvider token",
+          "搭配 useXAgent 和 useXChat 管理会话消息与流式中断，不要手写复杂的消息数组合并逻辑"
+        ],
+        "bad": [
+          {
+            "say": "直接用普通 Ant Design 的 List 和 Input 手搓一个 ChatGPT 界面",
+            "why": "普通中后台表单组件缺少流式滚动锁定、思考链折叠、停止生成与附件栏等 AI 交互模式，从头补齐细节极易返工"
           }
         ]
       }

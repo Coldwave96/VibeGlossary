@@ -7,7 +7,7 @@
  *   llms-full.txt   全量正文纯文本（含图鉴），适合直接放进上下文
  *
  * 为什么需要它：本站是 hash 路由的单页静态站（#/t/<id>），词条页没有独立 URL，
- * 爬虫与 Agent 无法逐页抓取；这三个文件是机器读取内容的唯一入口。
+ * 爬虫与 Agent 无法逐页抓取；这四个文件是机器读取内容的唯一入口。
  *
  * 注意：生成的文本派生自词条内容（CC BY-SA 4.0），随内容一同以 CC BY-SA 4.0 发布。
  */
@@ -16,43 +16,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'assets', 'js', 'data');
+const runtime = require('./runtime');
+const ROOT = runtime.ROOT;
 
-/* ---------- 加载浏览器端数据脚本（与 tools/validate.js 同一套做法） ---------- */
+/* ---------- 加载浏览器端数据脚本（统一走 tools/runtime.js，自动包含 vg- 扩展） ---------- */
 
-const W = {
-  STD_TERMS: [],
-  STD_CATEGORIES: null,
-  STD_SITE: null,
-  STD_VISUAL_GROUPS: [],
-  STD_UI_STYLES: [],
-  STD_UI_LIBS: []
-};
-
-function loadFile(relPath) {
-  const abs = path.join(ROOT, relPath);
-  if (!fs.existsSync(abs)) return false;
-  const code = fs.readFileSync(abs, 'utf8');
-  // eslint-disable-next-line no-new-func
-  new Function('window', 'localStorage', 'document', code)(W, {}, {});
-  return true;
-}
-
-loadFile('assets/js/site.js');
-loadFile('assets/js/data/categories.js');
-fs.readdirSync(DATA_DIR)
-  .filter(f => /^terms\..+\.js$/.test(f))
-  .sort()
-  .forEach(f => loadFile('assets/js/data/' + f));
-loadFile('assets/js/data/custom.terms.js');
-loadFile('assets/js/data/custom.overrides.js');
-if (typeof W.STD_APPLY_OVERRIDES === 'function' && W.STD_TERM_OVERRIDES) {
-  W.STD_APPLY_OVERRIDES(W.STD_TERMS, W.STD_TERM_OVERRIDES);
-}
-loadFile('assets/js/data/visual-elements.js');
-loadFile('assets/js/data/ui-styles.js');
-loadFile('assets/js/data/ui-libs.js');
+const W = runtime.loadRuntime({ includeDemos: false, includeSite: true });
 
 const SITE = W.STD_SITE || { name: 'VibeGlossary', short: 'VibeGlossary', tagline: '', repo: '', upstream: '' };
 const CATS = Array.isArray(W.STD_CATEGORIES) ? W.STD_CATEGORIES : [];
@@ -71,17 +40,38 @@ const byCat = new Map();
 CATS.forEach(c => byCat.set(c.id, []));
 TERMS.forEach(t => { if (byCat.has(t.cat)) byCat.get(t.cat).push(t); });
 
+/* ---------- 公共站点元信息与话术渲染助手 ---------- */
+
+const siteMeta = {
+  name: SITE.name,
+  tagline: SITE.tagline,
+  url: SITE.url || '',
+  repo: SITE.repo || '',
+  upstream: SITE.upstream || '',
+  contentLicense: 'CC BY-SA 4.0（署名：' + (SITE.upstreamAuthor || 'Shrbuz (2026)') + '）'
+};
+
+function appendTalkLines(out, talk, blankBetween) {
+  if (!talk) return;
+  if ((talk.good || []).length) {
+    out.push('怎么对 AI 说 —— 准确说法：');
+    talk.good.forEach(g => out.push('- ' + g));
+    if (blankBetween) out.push('');
+  }
+  if ((talk.bad || []).length) {
+    out.push('怎么对 AI 说 —— 含糊说法与问题：');
+    talk.bad.forEach(b => {
+      out.push('- 说法：' + b.say);
+      out.push('  问题：' + b.why);
+    });
+    if (blankBetween) out.push('');
+  }
+}
+
 /* ---------- terms.json ---------- */
 
 const json = {
-  site: {
-    name: SITE.name,
-    tagline: SITE.tagline,
-    url: SITE.url || '',
-    repo: SITE.repo || '',
-    upstream: SITE.upstream || '',
-    contentLicense: 'CC BY-SA 4.0（署名：' + (SITE.upstreamAuthor || 'Shrbuz (2026)') + '）'
-  },
+  site: siteMeta,
   count: TERMS.length,
   categories: CATS.map(c => ({ id: c.id, name: c.name, en: c.en, desc: c.desc })),
   terms: TERMS.map(t => ({
@@ -109,14 +99,7 @@ fs.writeFileSync(path.join(ROOT, 'terms.json'), JSON.stringify(json, null, 2) + 
 /* ---------- galleries.json ---------- */
 
 const galleriesJson = {
-  site: {
-    name: SITE.name,
-    tagline: SITE.tagline,
-    url: SITE.url || '',
-    repo: SITE.repo || '',
-    upstream: SITE.upstream || '',
-    contentLicense: 'CC BY-SA 4.0（署名：' + (SITE.upstreamAuthor || 'Shrbuz (2026)') + '）'
-  },
+  site: siteMeta,
   counts: {
     visualGroups: VISUAL_GROUPS.length,
     visualElements: VISUAL_TOTAL,
@@ -277,15 +260,7 @@ CATS.forEach(c => {
     full.push('');
     full.push('生活类比：' + t.analogy);
     full.push('');
-    full.push('怎么对 AI 说 —— 准确说法：');
-    (t.talk.good || []).forEach(g => full.push('- ' + g));
-    full.push('');
-    full.push('怎么对 AI 说 —— 含糊说法与问题：');
-    (t.talk.bad || []).forEach(b => {
-      full.push('- 说法：' + b.say);
-      full.push('  问题：' + b.why);
-    });
-    full.push('');
+    appendTalkLines(full, t.talk, true);
     if ((t.misconceptions || []).length) {
       full.push('常见误解：');
       t.misconceptions.forEach(m => full.push('- ' + m));
@@ -321,17 +296,7 @@ UI_STYLES.forEach(s => {
   full.push('简介：' + (s.summary || ''));
   if ((s.features || []).length) full.push('特征：' + s.features.join('；'));
   if (s.cssHint) full.push('CSS 要点：' + s.cssHint);
-  if (s.aiTalk && (s.aiTalk.good || []).length) {
-    full.push('怎么对 AI 说 —— 准确说法：');
-    s.aiTalk.good.forEach(g => full.push('- ' + g));
-  }
-  if (s.aiTalk && (s.aiTalk.bad || []).length) {
-    full.push('怎么对 AI 说 —— 含糊说法与问题：');
-    s.aiTalk.bad.forEach(b => {
-      full.push('- 说法：' + b.say);
-      full.push('  问题：' + b.why);
-    });
-  }
+  appendTalkLines(full, s.aiTalk, false);
   full.push('');
   full.push('---');
   full.push('');
@@ -345,17 +310,7 @@ UI_LIBS.forEach(l => {
   full.push('生态：' + (l.ecosystems || []).join(' / ') + '　收费：' + l.pricing + '　适用场景：' + l.scenario);
   full.push('设计语言：' + (l.designLanguage || ''));
   full.push('简介：' + (l.summary || ''));
-  if (l.aiTalk && (l.aiTalk.good || []).length) {
-    full.push('怎么对 AI 说 —— 准确说法：');
-    l.aiTalk.good.forEach(g => full.push('- ' + g));
-  }
-  if (l.aiTalk && (l.aiTalk.bad || []).length) {
-    full.push('怎么对 AI 说 —— 含糊说法与问题：');
-    l.aiTalk.bad.forEach(b => {
-      full.push('- 说法：' + b.say);
-      full.push('  问题：' + b.why);
-    });
-  }
+  appendTalkLines(full, l.aiTalk, false);
   full.push('');
   full.push('---');
   full.push('');

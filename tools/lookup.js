@@ -10,49 +10,7 @@
  */
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-
-const ROOT = path.resolve(__dirname, '..');
-const DATA_DIR = path.join(ROOT, 'assets', 'js', 'data');
-
-/* ---------- 加载数据与搜索引擎 ---------- */
-
-function loadRuntime() {
-  const W = {
-    STD_TERMS: [],
-    STD_CATEGORIES: null,
-    STD_SITE: null,
-    STD_VISUAL_GROUPS: [],
-    STD_UI_STYLES: [],
-    STD_UI_LIBS: []
-  };
-
-  function loadFile(relPath) {
-    const abs = path.join(ROOT, relPath);
-    if (!fs.existsSync(abs)) return;
-    const code = fs.readFileSync(abs, 'utf8');
-    // eslint-disable-next-line no-new-func
-    new Function('window', 'localStorage', 'document', code)(W, {}, {});
-  }
-
-  loadFile('assets/js/site.js');
-  loadFile('assets/js/util.js');
-  loadFile('assets/js/data/categories.js');
-  fs.readdirSync(DATA_DIR)
-    .filter(f => /^terms\..+\.js$/.test(f))
-    .sort()
-    .forEach(f => loadFile('assets/js/data/' + f));
-  loadFile('assets/js/data/custom.terms.js');
-  loadFile('assets/js/data/custom.overrides.js');
-  loadFile('assets/js/data/visual-elements.js');
-  loadFile('assets/js/data/ui-styles.js');
-  loadFile('assets/js/data/ui-libs.js');
-  loadFile('assets/js/data.js');
-  loadFile('assets/js/search.js');
-
-  return W;
-}
+const runtime = require('./runtime');
 
 /* ---------- 参数解析 ---------- */
 
@@ -105,30 +63,30 @@ function firstGood(item) {
   return g.length ? g[0] : '';
 }
 
-function findById(W, id, preferType) {
+function buildIdIndex(W) {
+  const visual = new Map();
+  (W.STD_VISUAL_GROUPS || []).forEach(g => {
+    const groupInfo = { id: g.id, name: g.name, en: g.en };
+    (g.items || []).forEach(it => {
+      if (it && it.id && !visual.has(it.id)) {
+        visual.set(it.id, Object.assign({}, it, { group: groupInfo }));
+      }
+    });
+  });
+  const style = new Map((W.STD_UI_STYLES || []).map(s => [s.id, s]));
+  const lib = new Map((W.STD_UI_LIBS || []).map(l => [l.id, l]));
+  return { term: W.STD_DATA.termMap, visual, style, lib };
+}
+
+function findById(index, id, preferType) {
   const order = preferType && preferType !== 'all'
     ? [preferType]
     : ['lib', 'style', 'visual', 'term'];
 
-  const visualItems = [];
-  (W.STD_VISUAL_GROUPS || []).forEach(g => {
-    (g.items || []).forEach(it => visualItems.push({ group: g, item: it }));
-  });
-
   for (const kind of order) {
-    if (kind === 'term') {
-      const t = W.STD_DATA.termMap.get(id);
-      if (t) return { type: 'term', id: t.id, data: t };
-    } else if (kind === 'visual') {
-      const hit = visualItems.find(x => x.item.id === id);
-      if (hit) return { type: 'visual', id: hit.item.id, data: Object.assign({}, hit.item, { group: { id: hit.group.id, name: hit.group.name, en: hit.group.en } }) };
-    } else if (kind === 'style') {
-      const s = (W.STD_UI_STYLES || []).find(x => x.id === id);
-      if (s) return { type: 'style', id: s.id, data: s };
-    } else if (kind === 'lib') {
-      const l = (W.STD_UI_LIBS || []).find(x => x.id === id);
-      if (l) return { type: 'lib', id: l.id, data: l };
-    }
+    const map = index[kind];
+    const hit = map && map.get(id);
+    if (hit) return { type: kind, id: hit.id, data: hit };
   }
   return null;
 }
@@ -265,11 +223,12 @@ function main() {
     process.exit(1);
   }
 
-  const W = loadRuntime();
+  const W = runtime.loadRuntime({ includeDemos: false, includeSite: true, includeAppCore: true });
 
   // 模式 1：--id 精确查询
   if (opts.id) {
-    const rec = findById(W, opts.id, opts.type);
+    const index = buildIdIndex(W);
+    const rec = findById(index, opts.id, opts.type);
     if (!rec) {
       console.error('未找到 ID：' + opts.id);
       process.exit(1);
@@ -281,10 +240,11 @@ function main() {
 
   // 模式 2：--prompt 组合输出
   if (opts.prompt) {
+    const index = buildIdIndex(W);
     const ids = opts.prompt.split(',').map(s => s.trim()).filter(Boolean);
     const libs = [], styles = [], visuals = [], terms = [], missing = [];
     ids.forEach(id => {
-      const rec = findById(W, id, 'all');
+      const rec = findById(index, id, 'all');
       if (!rec) { missing.push(id); return; }
       if (rec.type === 'lib') libs.push(rec);
       else if (rec.type === 'style') styles.push(rec);
@@ -311,11 +271,12 @@ function main() {
 
   // 模式 3：关键词检索
   const query = opts.queryParts.join(' ').trim();
+  const want = kind => opts.type === 'all' || opts.type === kind;
   const res = W.STD_SEARCH.searchAll(query, {
-    terms: opts.type === 'all' || opts.type === 'term' ? opts.limit : 0,
-    visuals: opts.type === 'all' || opts.type === 'visual' ? opts.limit : 0,
-    styles: opts.type === 'all' || opts.type === 'style' ? opts.limit : 0,
-    libs: opts.type === 'all' || opts.type === 'lib' ? opts.limit : 0
+    terms: want('term') ? opts.limit : 0,
+    visuals: want('visual') ? opts.limit : 0,
+    styles: want('style') ? opts.limit : 0,
+    libs: want('lib') ? opts.limit : 0
   });
 
   if (opts.json) {
@@ -323,10 +284,10 @@ function main() {
       query,
       type: opts.type,
       counts: {
-        terms: opts.type === 'all' || opts.type === 'term' ? res.counts.terms : 0,
-        visuals: opts.type === 'all' || opts.type === 'visual' ? res.counts.visuals : 0,
-        styles: opts.type === 'all' || opts.type === 'style' ? res.counts.styles : 0,
-        libs: opts.type === 'all' || opts.type === 'lib' ? res.counts.libs : 0
+        terms: res.counts.terms,
+        visuals: res.counts.visuals,
+        styles: res.counts.styles,
+        libs: res.counts.libs
       },
       results: {
         terms: res.terms.map(r => ({

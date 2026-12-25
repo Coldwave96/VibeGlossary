@@ -18,6 +18,33 @@
   var catMap = new Map(cats.map(function (c) { return [c.id, c]; }));
   var termMap = new Map(terms.map(function (t) { return [t.id, t]; }));
 
+  /* 预构建分类索引、分类内位置、计数与统计（避免渲染期 O(N) 重复扫描） */
+  var termsByCat = new Map();
+  var termIndexInCat = new Map();
+  var cachedCounts = {};
+  cats.forEach(function (c) {
+    termsByCat.set(c.id, []);
+    cachedCounts[c.id] = 0;
+  });
+
+  var svgCount = 0, animCount = 0, imgCount = 0;
+  terms.forEach(function (t) {
+    if (!t) return;
+    var bucket = termsByCat.get(t.cat);
+    if (bucket) {
+      termIndexInCat.set(t.id, bucket.length);
+      bucket.push(t);
+      cachedCounts[t.cat]++;
+    }
+    var v = t.visual;
+    if (v) {
+      if (v.kind === 'svg') svgCount++;
+      else if (v.kind === 'anim') animCount++;
+      else if (v.kind === 'img' && !v.pending && v.src) imgCount++;
+    }
+  });
+  var cachedStats = { terms: terms.length, cats: cats.length, svg: svgCount, anim: animCount, img: imgCount };
+
   /* 运行时双向反向关联索引：消除单向引用断层 */
   var backlinksMap = new Map();
   terms.forEach(function (t) {
@@ -26,45 +53,23 @@
       if (!targetId || targetId === t.id || !termMap.has(targetId)) return;
       var list = backlinksMap.get(targetId);
       if (!list) { list = []; backlinksMap.set(targetId, list); }
-      if (list.indexOf(t) === -1) list.push(t);
+      if (list[list.length - 1] !== t) list.push(t);
     });
   });
 
   function getCategory(catId) { return catMap.get(catId) || null; }
 
   function termsOf(catId) {
-    return terms.filter(function (t) { return t.cat === catId; });
+    return termsByCat.get(catId) || [];
   }
 
   function catCounts() {
-    var m = {};
-    cats.forEach(function (c) { m[c.id] = 0; });
-    terms.forEach(function (t) { if (m[t.cat] != null) m[t.cat]++; });
-    return m;
-  }
-
-  /** 全站标签 → 数量，按数量降序 */
-  function allTags() {
-    var m = {};
-    terms.forEach(function (t) {
-      (t.tags || []).forEach(function (tag) { m[tag] = (m[tag] || 0) + 1; });
-    });
-    return Object.keys(m)
-      .map(function (k) { return { tag: k, count: m[k] }; })
-      .sort(function (a, b) { return b.count - a.count; });
+    return Object.assign({}, cachedCounts);
   }
 
   /** 站点统计：词条数 / 图示数 / 动画数 */
   function stats() {
-    var svg = 0, anim = 0, img = 0;
-    terms.forEach(function (t) {
-      var v = t.visual;
-      if (!v) return;
-      if (v.kind === 'svg') svg++;
-      else if (v.kind === 'anim') anim++;
-      else if (v.kind === 'img' && !v.pending && v.src) img++;
-    });
-    return { terms: terms.length, cats: cats.length, svg: svg, anim: anim, img: img };
+    return Object.assign({}, cachedStats);
   }
 
   /** 每日一词：按日期稳定取词，当天所有人相同 */
@@ -101,10 +106,10 @@
     return out.slice(0, 6);
   }
 
-  /** 同分类内的前后词条（用于详情页翻页） */
+  /** 同分类内的前后词条（用于详情页翻页，O(1) 索引查询） */
   function neighborsOf(term) {
     var list = termsOf(term.cat);
-    var i = list.findIndex(function (t) { return t.id === term.id; });
+    var i = termIndexInCat.has(term.id) ? termIndexInCat.get(term.id) : -1;
     return {
       prev: i > 0 ? list[i - 1] : null,
       next: i >= 0 && i < list.length - 1 ? list[i + 1] : null,
@@ -143,7 +148,6 @@
     getCategory: getCategory,
     termsOf: termsOf,
     catCounts: catCounts,
-    allTags: allTags,
     stats: stats,
     dailyTerm: dailyTerm,
     backlinksOf: backlinksOf,

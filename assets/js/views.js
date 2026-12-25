@@ -68,6 +68,67 @@
     }
   }
 
+  function bindFavToggle(btn, toggleFn) {
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var on = toggleFn();
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('span').textContent = on ? '已收藏' : '收藏';
+      syncSidebar();
+      W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
+    });
+  }
+
+  function renderTalkBlock(talk) {
+    if (!talk || (!talk.good && !talk.bad)) return '';
+    return '' +
+      '<h2 class="section-label">怎么对 AI 说</h2>' +
+      '<div class="talk-wrap">' +
+        (talk.good && talk.good.length
+          ? '<div class="talk-col talk-good"><h4>' + ICONS.check + '这样说，AI 秒懂</h4><ul class="talk-list">' +
+            talk.good.map(talkItemGood).join('') + '</ul></div>'
+          : '') +
+        (talk.bad && talk.bad.length
+          ? '<div class="talk-col talk-bad"><h4>' + ICONS.cross + '别说成这样</h4><ul class="talk-list">' +
+            talk.bad.map(talkItemBad).join('') + '</ul></div>'
+          : '') +
+      '</div>';
+  }
+
+  function countLearned(list) {
+    var n = 0;
+    for (var i = 0; i < list.length; i++) {
+      if (STORE.isLearned(list[i].id)) n++;
+    }
+    return n;
+  }
+
+  /* 惰性构建图鉴索引（消除详情页/风格关联的重复全量扫描） */
+  var _visualIndexes = null;
+  function getVisualIndexes() {
+    var groups = W.STD_VISUAL_GROUPS || [];
+    if (_visualIndexes && _visualIndexes.src === groups && _visualIndexes.len === groups.length) {
+      return _visualIndexes;
+    }
+    var byGroup = new Map();
+    var byTerm = new Map();
+    var byKey = new Map();
+    groups.forEach(function (g) {
+      byGroup.set(g.id, g);
+      (g.items || []).forEach(function (it) {
+        var entry = { group: g, item: it };
+        byKey.set(g.id + '/' + it.id, entry);
+        if (it.term) {
+          var arr = byTerm.get(it.term);
+          if (!arr) { arr = []; byTerm.set(it.term, arr); }
+          arr.push(entry);
+        }
+      });
+    });
+    _visualIndexes = { src: groups, len: groups.length, byGroup: byGroup, byTerm: byTerm, byKey: byKey };
+    return _visualIndexes;
+  }
+
   /* 分类小图标（几何描边，统一 20px） */
   var CAT_ICONS = {
     basics: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
@@ -131,9 +192,8 @@
 
     html += '<h2 class="section-label">分类浏览</h2><div class="cat-grid">';
     D.cats.forEach(function (cat) {
-      var total = counts[cat.id] || 0;
-      var learned = D.termsOf(cat.id).filter(function (t) { return STORE.isLearned(t.id); }).length;
-      html += C.catCard(cat, total, learned);
+      var list = D.termsOf(cat.id);
+      html += C.catCard(cat, counts[cat.id] || 0, countLearned(list));
     });
     html += '</div>';
 
@@ -204,8 +264,8 @@
 
   function sortTerms(list) {
     return list.slice().sort(function (a, b) {
-      var d = (LEVEL_ORDER[a.level] ?? 1) - (LEVEL_ORDER[b.level] ?? 1);
-      return d !== 0 ? d : 0; // 同级保持数据文件顺序
+      return (LEVEL_ORDER[a.level] != null ? LEVEL_ORDER[a.level] : 1) -
+             (LEVEL_ORDER[b.level] != null ? LEVEL_ORDER[b.level] : 1);
     });
   }
 
@@ -219,14 +279,14 @@
     terms.forEach(function (t) { (t.tags || []).forEach(function (tag) { tagsMap[tag] = true; }); });
     var tags = Object.keys(tagsMap);
 
-    var learned = terms.filter(function (t) { return STORE.isLearned(t.id); }).length;
+    var learned = countLearned(terms);
 
     var html =
       '<nav class="breadcrumb" aria-label="面包屑">' +
         '<a href="#/">首页</a><span class="sep">/</span><span class="here">' + esc(cat.name) + '</span>' +
       '</nav>' +
       '<header class="cat-hero" style="--cat-color:' + esc(cat.color) + '">' +
-        '<span class="cat-hero-icon">' + (CAT_ICONS[cat.icon] || CAT_ICONS.book) + '</span>' +
+        '<span class="cat-hero-icon">' + (CAT_ICONS[cat.icon] || ICONS.book || '') + '</span>' +
         '<div>' +
           '<h1 class="page-title cat-hero-name">' + esc(cat.name) + '<span>' + esc(cat.en) + ' · ' + terms.length + ' 词条</span></h1>' +
           '<p class="cat-hero-desc">' + esc(cat.desc) + '</p>' +
@@ -315,6 +375,12 @@
         if (countEl) countEl.textContent = '当前显示 ' + shown.length + ' / ' + terms.length + ' 条';
       }
 
+      var FILTER_GROUPS = [
+        { cls: '.level-filter', attr: 'data-level', key: 'level' },
+        { cls: '.status-filter', attr: 'data-status', key: 'status' },
+        { cls: '.tag-filter', attr: 'data-tag', key: 'tag' }
+      ];
+
       function onPanelClick(e) {
         var toggleBtn = e.target.closest('.cat-tags-toggle');
         if (toggleBtn) {
@@ -330,28 +396,15 @@
           }
           return;
         }
-        var levelBtn = e.target.closest('.level-filter');
-        if (levelBtn) {
-          panel.querySelectorAll('.level-filter').forEach(function (b) { b.classList.remove('is-active'); });
-          levelBtn.classList.add('is-active');
-          state.level = levelBtn.getAttribute('data-level') || '';
+        for (var i = 0; i < FILTER_GROUPS.length; i++) {
+          var fg = FILTER_GROUPS[i];
+          var btn = e.target.closest(fg.cls);
+          if (!btn) continue;
+          panel.querySelectorAll(fg.cls).forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state[fg.key] = btn.getAttribute(fg.attr) || '';
           applyFilters();
           return;
-        }
-        var statusBtn = e.target.closest('.status-filter');
-        if (statusBtn) {
-          panel.querySelectorAll('.status-filter').forEach(function (b) { b.classList.remove('is-active'); });
-          statusBtn.classList.add('is-active');
-          state.status = statusBtn.getAttribute('data-status') || '';
-          applyFilters();
-          return;
-        }
-        var tagBtn = e.target.closest('.tag-filter');
-        if (tagBtn) {
-          panel.querySelectorAll('.tag-filter').forEach(function (b) { b.classList.remove('is-active'); });
-          tagBtn.classList.add('is-active');
-          state.tag = tagBtn.getAttribute('data-tag') || '';
-          applyFilters();
         }
       }
 
@@ -387,12 +440,7 @@
     var cat = D.getCategory(t.cat);
     var nb = D.neighborsOf(t);
     var related = D.relatedOf(t);
-    var visuals = [];
-    if (W.STD_VISUAL_GROUPS) {
-      W.STD_VISUAL_GROUPS.forEach(function (g) {
-        g.items.forEach(function (it) { if (it.term === id) visuals.push({ group: g, item: it }); });
-      });
-    }
+    var visuals = getVisualIndexes().byTerm.get(id) || [];
 
     var html =
       '<nav class="breadcrumb" aria-label="面包屑">' +
@@ -445,19 +493,7 @@
           '<p class="analogy-body">' + esc(t.analogy) + '</p></div>'
         : '') +
 
-      ((t.talk && (t.talk.good || t.talk.bad))
-        ? '<h2 class="section-label">怎么对 AI 说</h2>' +
-          '<div class="talk-wrap">' +
-            (t.talk.good && t.talk.good.length
-              ? '<div class="talk-col talk-good"><h4>' + ICONS.check + '这样说，AI 秒懂</h4><ul class="talk-list">' +
-                t.talk.good.map(talkItemGood).join('') + '</ul></div>'
-              : '') +
-            (t.talk.bad && t.talk.bad.length
-              ? '<div class="talk-col talk-bad"><h4>' + ICONS.cross + '别说成这样</h4><ul class="talk-list">' +
-                t.talk.bad.map(talkItemBad).join('') + '</ul></div>'
-              : '') +
-          '</div>'
-        : '') +
+      renderTalkBlock(t.talk) +
 
       ((t.misconceptions && t.misconceptions.length)
         ? '<h2 class="section-label">常见误解</h2>' +
@@ -491,13 +527,7 @@
 
       /* 收藏 / 掌握 */
       var favBtn = root.querySelector('.act-fav');
-      if (favBtn) favBtn.addEventListener('click', function () {
-        var on = STORE.toggleFav(id);
-        favBtn.setAttribute('aria-pressed', String(on));
-        favBtn.querySelector('span').textContent = on ? '已收藏' : '收藏';
-        syncSidebar();
-        W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
-      });
+      bindFavToggle(favBtn, function () { return STORE.toggleFav(id); });
       var learnBtn = root.querySelector('.act-learned');
       if (learnBtn) learnBtn.addEventListener('click', function () {
         var on = STORE.toggleLearned(id);
@@ -540,39 +570,37 @@
 
   /* ================= 搜索结果页 ================= */
 
+  function renderMatchSection(title, list, renderItem) {
+    if (!list.length) return '';
+    return '<h2 class="group-title">' + title + '<span class="n">' + list.length + '</span></h2>' +
+      '<div class="vs-match-list">' + list.map(renderItem).join('') + '</div>';
+  }
+
   function renderSearchPage(query) {
     var D = W.STD_DATA;
-    var results = W.STD_SEARCH.search(query);
-    var vres = W.STD_SEARCH.searchVisuals ? W.STD_SEARCH.searchVisuals(query) : [];
-    var sres = W.STD_SEARCH.searchStyles ? W.STD_SEARCH.searchStyles(query) : [];
-    var lres = W.STD_SEARCH.searchLibs ? W.STD_SEARCH.searchLibs(query) : [];
+    var S = W.STD_SEARCH;
+    var tokens = S.tokenize(query);
+    var results = S.search(query);
+    var vres = S.searchVisuals(query);
+    var sres = S.searchStyles(query);
+    var lres = S.searchLibs(query);
 
-    function visualSection(list) {
-      return '<h2 class="group-title">前端元素图鉴<span class="n">' + list.length + '</span></h2>' +
-        '<div class="vs-match-list">' + list.map(function (r) {
-          return '<a class="vs-match" href="#/visuals/' + encodeURIComponent(r.group.id) + '/' + encodeURIComponent(r.item.id) + '">' +
-            W.STD_SEARCH.highlight(r.item.name, query) +
-            '<span class="g">' + esc(r.group.name) + ' · ' + esc(r.item.en) + '</span></a>';
-        }).join('') + '</div>';
-    }
-
-    function styleSection(list) {
-      return '<h2 class="group-title">UI 风格图鉴<span class="n">' + list.length + '</span></h2>' +
-        '<div class="vs-match-list">' + list.map(function (r) {
-          return '<a class="vs-match" href="#/styles/' + encodeURIComponent(r.style.id) + '">' +
-            W.STD_SEARCH.highlight(r.style.name, query) +
-            '<span class="g">' + esc(r.style.en) + '</span></a>';
-        }).join('') + '</div>';
-    }
-
-    function libSection(list) {
-      return '<h2 class="group-title">UI 库图鉴<span class="n">' + list.length + '</span></h2>' +
-        '<div class="vs-match-list">' + list.map(function (r) {
-          return '<a class="vs-match" href="#/libs/' + encodeURIComponent(r.lib.id) + '">' +
-            W.STD_SEARCH.highlight(r.lib.name, query) +
-            '<span class="g">' + esc(r.lib.scenario) + '</span></a>';
-        }).join('') + '</div>';
-    }
+    var extraSections =
+      renderMatchSection('前端元素图鉴', vres, function (r) {
+        return '<a class="vs-match" href="#/visuals/' + encodeURIComponent(r.group.id) + '/' + encodeURIComponent(r.item.id) + '">' +
+          S.highlight(r.item.name, tokens) +
+          '<span class="g">' + esc(r.group.name) + ' · ' + esc(r.item.en) + '</span></a>';
+      }) +
+      renderMatchSection('UI 风格图鉴', sres, function (r) {
+        return '<a class="vs-match" href="#/styles/' + encodeURIComponent(r.style.id) + '">' +
+          S.highlight(r.style.name, tokens) +
+          '<span class="g">' + esc(r.style.en) + '</span></a>';
+      }) +
+      renderMatchSection('UI 库图鉴', lres, function (r) {
+        return '<a class="vs-match" href="#/libs/' + encodeURIComponent(r.lib.id) + '">' +
+          S.highlight(r.lib.name, tokens) +
+          '<span class="g">' + esc(r.lib.scenario) + '</span></a>';
+      });
 
     var html =
       '<header class="page-head">' +
@@ -584,17 +612,14 @@
       '</header>';
 
     if (!results.length) {
-      var sugg = W.STD_SEARCH.suggestions(6);
+      var sugg = S.suggestions(6);
       html +=
         '<div class="empty-state">' +
           '<h3>没有找到相关词条</h3>' +
           '<p>换个关键词试试？比如中文、English 或标签名。</p>' +
           '<a class="btn btn-primary" href="#/">返回首页</a>' +
-        '</div>';
-      if (vres.length) html += visualSection(vres);
-      if (sres.length) html += styleSection(sres);
-      if (lres.length) html += libSection(lres);
-      html +=
+        '</div>' +
+        extraSections +
         '<h2 class="section-label">不如先看看这些</h2>' +
         '<div class="term-grid">' + sugg.map(function (t) { return C.termCard(t); }).join('') + '</div>';
       return { title: '搜索 ' + query + ' · ' + SITE.short, html: html, mount: null };
@@ -611,9 +636,7 @@
         '<div class="term-grid">' + list.map(function (t) { return C.termCard(t, query); }).join('') + '</div>';
     });
 
-    if (vres.length) html += visualSection(vres);
-    if (sres.length) html += styleSection(sres);
-    if (lres.length) html += libSection(lres);
+    html += extraSections;
 
     return { title: '搜索 ' + query + ' · ' + SITE.short, html: html, mount: null };
   }
@@ -625,10 +648,10 @@
     var termIds = STORE.getFavs().filter(function (id) { return D.termMap.has(id); });
     var terms = termIds.map(function (id) { return D.termMap.get(id); });
 
-    var styleIds = STORE.getFavStyles ? STORE.getFavStyles() : [];
+    var styleIds = STORE.getFavStyles();
     var styles = styleIds.map(function (id) { return styleById(id); }).filter(Boolean);
 
-    var libIds = STORE.getFavLibs ? STORE.getFavLibs() : [];
+    var libIds = STORE.getFavLibs();
     var libs = libIds.map(function (id) { return libById(id); }).filter(Boolean);
 
     var totalCount = terms.length + styles.length + libs.length;
@@ -827,8 +850,7 @@
 
       function onClick(e) {
         if (e.target.closest('#storeExportBtn')) {
-          var data = STORE.exportData ? STORE.exportData() : null;
-          if (!data) return;
+          var data = STORE.exportData();
           var jsonStr = JSON.stringify(data, null, 2);
           var d = new Date();
           var ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
@@ -854,8 +876,8 @@
           var kind = unfav.getAttribute('data-unfav-kind');
           var uid = unfav.getAttribute('data-unfav-id');
           if (kind === 'term') STORE.toggleFav(uid);
-          else if (kind === 'style' && STORE.toggleFavStyle) STORE.toggleFavStyle(uid);
-          else if (kind === 'lib' && STORE.toggleFavLib) STORE.toggleFavLib(uid);
+          else if (kind === 'style') STORE.toggleFavStyle(uid);
+          else if (kind === 'lib') STORE.toggleFavLib(uid);
           syncSidebar();
           W.STD_UTIL.toast('已取消收藏');
           W.STD_ROUTER.refresh();
@@ -932,8 +954,7 @@
 
   function renderVisualGroup(groupId, itemId) {
     var groups = W.STD_VISUAL_GROUPS || [];
-    var group = null;
-    groups.forEach(function (g) { if (g.id === groupId) group = g; });
+    var group = getVisualIndexes().byGroup.get(groupId) || null;
     if (!group) return null;
 
     var DEMOS = W.STD_VISUAL_DEMOS || {};
@@ -1032,8 +1053,10 @@
       }
 
       // 直链进入（#/visuals/:group/:item）：
+      // 先校验 itemId 是否属于当前分组，避免无效 hash 触发非法 CSS 选择器异常；
       // 路由在 mount 之后还会 scrollTo(0,0)，必须等它执行完再滚到目标（双 rAF 兜底）
-      if (itemId) {
+      var hasItem = itemId && group.items.some(function (it) { return it.id === itemId; });
+      if (hasItem) {
         var t = root.querySelector('#vs-' + itemId);
         if (t) {
           var jump = function () {
@@ -1060,9 +1083,12 @@
         sections.forEach(function (s) { io.observe(s); });
       }
 
-      // 导出为图片：点击角标按钮，把 .vs-stage 纯容器导出为 PNG
-      root.querySelectorAll('.vs-export').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
+      // 导出为图片：事件委托在 .vs-main 上，把 .vs-stage 纯容器导出为 PNG
+      var vsMain = root.querySelector('.vs-main');
+      if (vsMain) {
+        vsMain.addEventListener('click', function (e) {
+          var btn = e.target.closest('.vs-export');
+          if (!btn) return;
           e.preventDefault();
           e.stopPropagation();
           var stage = btn.closest('.vs-stage');
@@ -1070,7 +1096,7 @@
           var name = btn.getAttribute('data-name') || 'component';
           W.STD_EXPORT.nodeToPng(stage, SITE.short + '-' + name + '.png');
         });
-      });
+      }
 
       return function () {
         if (io) io.disconnect();
@@ -1306,15 +1332,8 @@
         return;
       }
       if (r.indexOf('visual:') === 0) {
-        var seg = r.slice(7).split('/');
-        var g = null, it = null;
-        (W.STD_VISUAL_GROUPS || []).forEach(function (grp) {
-          if (grp.id === seg[0]) {
-            g = grp;
-            grp.items.forEach(function (x) { if (x.id === seg[1]) it = x; });
-          }
-        });
-        if (g && it) visuals.push({ group: g, item: it });
+        var hit = getVisualIndexes().byKey.get(r.slice(7));
+        if (hit) visuals.push(hit);
         return;
       }
       if (r === s.id) return; // 不自链
@@ -1347,8 +1366,8 @@
           (s.represents || []).map(function (r) { return '<span class="sty-rep">' + esc(r) + '</span>'; }).join('') +
         '</div>' +
         '<div class="term-actions">' +
-          '<button type="button" class="btn btn-small act-fav-style" aria-pressed="' + (STORE.isFavStyle ? STORE.isFavStyle(id) : false) + '">' +
-            ICONS.star + '<span>' + (STORE.isFavStyle && STORE.isFavStyle(id) ? '已收藏' : '收藏') + '</span></button>' +
+          '<button type="button" class="btn btn-small act-fav-style" aria-pressed="' + STORE.isFavStyle(id) + '">' +
+            ICONS.star + '<span>' + (STORE.isFavStyle(id) ? '已收藏' : '收藏') + '</span></button>' +
           '<button type="button" class="btn btn-small act-copy-ai" data-copy="' + esc(formatStylePrompt(s)) + '">' +
             ICONS.copy + '<span>复制给 AI</span></button>' +
         '</div>' +
@@ -1364,17 +1383,7 @@
       '<h2 class="section-label">代码要点</h2>' +
       '<pre class="sty-css">' + esc(s.cssHint) + '</pre>' +
 
-      '<h2 class="section-label">怎么对 AI 说</h2>' +
-      '<div class="talk-wrap">' +
-        ((s.aiTalk && s.aiTalk.good && s.aiTalk.good.length)
-          ? '<div class="talk-col talk-good"><h4>' + ICONS.check + '这样说，AI 秒懂</h4><ul class="talk-list">' +
-            s.aiTalk.good.map(talkItemGood).join('') + '</ul></div>'
-          : '') +
-        ((s.aiTalk && s.aiTalk.bad && s.aiTalk.bad.length)
-          ? '<div class="talk-col talk-bad"><h4>' + ICONS.cross + '别说成这样</h4><ul class="talk-list">' +
-            s.aiTalk.bad.map(talkItemBad).join('') + '</ul></div>'
-          : '') +
-      '</div>';
+      renderTalkBlock(s.aiTalk);
 
     if (rel.styles.length || rel.terms.length || rel.visuals.length) {
       html += '<h2 class="section-label">相关内容</h2><div class="sty-related">';
@@ -1395,16 +1404,7 @@
 
     var mount = function (root) {
       bindCopyHandler(root);
-      var favBtn = root.querySelector('.act-fav-style');
-      if (favBtn && STORE.toggleFavStyle) {
-        favBtn.addEventListener('click', function () {
-          var on = STORE.toggleFavStyle(id);
-          favBtn.setAttribute('aria-pressed', String(on));
-          favBtn.querySelector('span').textContent = on ? '已收藏' : '收藏';
-          syncSidebar();
-          W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
-        });
-      }
+      bindFavToggle(root.querySelector('.act-fav-style'), function () { return STORE.toggleFavStyle(id); });
     };
 
     return { title: s.name + ' · UI 风格图鉴 · ' + SITE.short, html: html, mount: mount };
@@ -1413,13 +1413,6 @@
   /* ================= UI 库图鉴 ================= */
 
   var LIB_PRICING_LABEL = { free: '免费', freemium: '免费 + 付费' };
-
-  /* 复制按钮统一挂载：容器持久存在，只绑定一次，避免监听器叠加 */
-  function makeCopyMount() {
-    return function (root) {
-      bindCopyHandler(root);
-    };
-  }
 
   var _libMap = null;
   function libById(id) {
@@ -1585,8 +1578,8 @@
         '</div>' +
         (l.note ? '<p class="lib-note">※ ' + esc(l.note) + '</p>' : '') +
         '<div class="term-actions">' +
-          '<button type="button" class="btn btn-small act-fav-lib" aria-pressed="' + (STORE.isFavLib ? STORE.isFavLib(id) : false) + '">' +
-            ICONS.star + '<span>' + (STORE.isFavLib && STORE.isFavLib(id) ? '已收藏' : '收藏') + '</span></button>' +
+          '<button type="button" class="btn btn-small act-fav-lib" aria-pressed="' + STORE.isFavLib(id) + '">' +
+            ICONS.star + '<span>' + (STORE.isFavLib(id) ? '已收藏' : '收藏') + '</span></button>' +
           '<button type="button" class="btn btn-small act-copy-ai" data-copy="' + esc(formatLibPrompt(l)) + '">' +
             ICONS.copy + '<span>复制给 AI</span></button>' +
         '</div>' +
@@ -1609,17 +1602,7 @@
         '<div class="lib-info-row"><span class="lib-info-key">官网</span><span><a class="lib-site-link" href="' + esc(l.site) + '" target="_blank" rel="noopener">' + esc(l.site.replace(/^https?:\/\//, '')) + ' ↗</a></span></div>' +
       '</div>' +
 
-      '<h2 class="section-label">怎么对 AI 说</h2>' +
-      '<div class="talk-wrap">' +
-        ((l.aiTalk && l.aiTalk.good && l.aiTalk.good.length)
-          ? '<div class="talk-col talk-good"><h4>' + ICONS.check + '这样说，AI 秒懂</h4><ul class="talk-list">' +
-            l.aiTalk.good.map(talkItemGood).join('') + '</ul></div>'
-          : '') +
-        ((l.aiTalk && l.aiTalk.bad && l.aiTalk.bad.length)
-          ? '<div class="talk-col talk-bad"><h4>' + ICONS.cross + '别说成这样</h4><ul class="talk-list">' +
-            l.aiTalk.bad.map(talkItemBad).join('') + '</ul></div>'
-          : '') +
-      '</div>' +
+      renderTalkBlock(l.aiTalk) +
 
       (st
         ? '<h2 class="section-label">相关内容</h2><div class="sty-related">' +
@@ -1629,16 +1612,7 @@
 
     var mount = function (root) {
       bindCopyHandler(root);
-      var favBtn = root.querySelector('.act-fav-lib');
-      if (favBtn && STORE.toggleFavLib) {
-        favBtn.addEventListener('click', function () {
-          var on = STORE.toggleFavLib(id);
-          favBtn.setAttribute('aria-pressed', String(on));
-          favBtn.querySelector('span').textContent = on ? '已收藏' : '收藏';
-          syncSidebar();
-          W.STD_UTIL.toast(on ? '已加入收藏' : '已取消收藏');
-        });
-      }
+      bindFavToggle(root.querySelector('.act-fav-lib'), function () { return STORE.toggleFavLib(id); });
     };
 
     return { title: l.name + ' · UI 库图鉴 · ' + SITE.short, html: html, mount: mount };

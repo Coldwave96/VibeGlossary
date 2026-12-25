@@ -38,8 +38,11 @@ http.createServer(function (req, res) {
   }
   if (pathname === '/') pathname = '/index.html';
 
-  const file = path.normalize(path.join(ROOT, pathname));
-  if (!file.startsWith(ROOT)) { res.writeHead(403); return res.end('Forbidden'); }
+  const file = path.resolve(ROOT, '.' + pathname);
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) {
+    res.writeHead(403);
+    return res.end('Forbidden');
+  }
 
   fs.readFile(file, function (err, buf) {
     if (err) {

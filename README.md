@@ -1,6 +1,6 @@
 # VibeGlossary
 
-把技术黑话讲成人话。**520 条技术术语（上游 466 + 原创扩展 54）/ 10 大分类 / 74 个前端元素图鉴 / 18 种 UI 风格 / 19 个 UI 组件库 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
+把技术黑话讲成人话。**520 条技术术语（上游 466 + 原创扩展 54）/ 10 大分类 / 11 组 76 个前端元素 / 19 种 UI 风格 / 20 个 UI 组件库 / 28 张 SVG 图解 / 21 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
 
 本仓库基于 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster) 二次开发，保留上游全部词条与图解，并做了面向「个人长期维护 + 给 AI Agent 直接消费」的改造。
 
@@ -51,21 +51,23 @@ node tools/lookup.js --prompt shadcn-ui,glassmorphism,modal # 组装可粘贴的
 VibeGlossary/
 ├── index.html                      # 唯一页面（hash 路由 #/t/<id>、#/c/<cat>、#/visuals ...）
 ├── assets/
-│   ├── css/                        # tokens / theme-vibe / base / views / detail / visual-page / ui-extra / anims / vibe-ext
+│   ├── css/                        # tokens / theme-vibe / base / views / detail / visual-page / ui-extra / anims / custom-gallery / vibe-ext
 │   └── js/
 │       ├── site.js                 # ★ 站点品牌配置（名称、标语、仓库地址）
 │       ├── data/categories.js      # 10 个分类
 │       ├── data/terms.*.js         # 上游 10 个词条文件（466 条，保持原样便于合并上游）
 │       ├── data/custom.terms.js    # ★ 本站原创扩展词条（54 条：AI 工程 / 现代前端 / 产品 / 安全与架构）
-│       ├── data/custom.overrides.js # ★ 上游词条非侵入式覆写补丁（追加 talk.good / aliases）
-│       ├── data/visual-elements.js # 前端元素图鉴数据
-│       ├── data/ui-styles.js|ui-libs.js  # UI 风格 / UI 库图鉴数据
-│       ├── visuals.js|anims.js     # 27 张 SVG 图解 / 20 个动画注册表
-│       ├── visual-demos.js|ui-style-demos.js  # 图鉴呈现效果注册表
+│       ├── data/custom.overrides.js # ★ 上游与扩展词条非侵入式覆写补丁（talk.good / aliases / visual）
+│       ├── data/visual-elements.js # 上游前端元素图鉴数据
+│       ├── data/ui-styles.js|ui-libs.js  # 上游 UI 风格 / UI 库图鉴数据
+│       ├── custom/                 # ★ 零冲突 vg- 命名空间扩展区（registry / 元素 / 风格 / 库 / SVG / 动画）
+│       ├── visuals.js|anims.js     # 上游 27 张 SVG 图解 / 20 个动画注册表
+│       ├── visual-demos.js|ui-style-demos.js  # 上游图鉴呈现效果注册表
 │       ├── export.js               # 图鉴导出 PNG（依赖 vendor/modern-screenshot）
 │       └── router / views / components / search / data / store / main ...
 ├── tools/
-│   ├── validate.js                 # 数据校验（零依赖）
+│   ├── runtime.js                  # ★ 统一 Node 运行时加载器（validate / smoke / export / lookup 共用）
+│   ├── validate.js                 # 数据与扩展命名空间校验（零依赖）
 │   ├── smoke.js                    # 运行时冒烟（零依赖，Node 内模拟 DOM）
 │   ├── export-agent.js             # 生成 terms.json / galleries.json / llms.txt / llms-full.txt
 │   ├── lookup.js                   # 零依赖按需检索 CLI（供 Agent 与终端调用）

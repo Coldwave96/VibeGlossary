@@ -96,6 +96,12 @@
   font-weight: 600;
 }
 
+/* 长分类列表首屏外卡片跳过离屏布局与绘制（仅作用于第 13 张起，避免影响首屏） */
+#catTermGrid > .term-card:nth-child(n+13) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 142px;
+}
+
 /* ---------- 收藏页 AI 需求上下文组装台 ---------- */
 
 .fav-prompt-bar {

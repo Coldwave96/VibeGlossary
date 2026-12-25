@@ -20,7 +20,6 @@ ul, ol { padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; padding: 0; }
 a { color: var(--accent-strong); text-decoration: none; }
-[data-theme="dark"] a { color: var(--accent-strong); }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 :focus-visible {
@@ -306,15 +305,6 @@ code {
   border-left-color: var(--accent);
   color: var(--accent-strong);
   font-weight: 600;
-}
-[data-theme="dark"] .side-link.active { color: var(--accent-strong); }
-
-.side-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-full);
-  flex-shrink: 0;
-  background: var(--dot, var(--muted));
 }
 /* 侧边栏分类专属图标 */
 .side-ico {

@@ -1,0 +1,248 @@
+/* ============================================================
+   custom-gallery.css · VibeGlossary 自定义图鉴 / 风格 / 动画样式
+   全部使用 vg- 命名空间隔离（.vd-vg-* / .stl--vg-* / .st-vg-*），
+   加载于上游 ui-extra.css / anims.css 之后，零改动上游样式。
+   ============================================================ */
+
+/* ---------- 1. 前端元素图鉴：AI 交互（vg-ai-ui） ---------- */
+
+.vd-vg-prompt {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-1);
+}
+.vd-vg-prompt-ctx {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vd-vg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+}
+.vd-vg-chip svg { width: 11px; height: 11px; }
+.vd-vg-prompt-input {
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.vd-vg-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.vd-vg-prompt-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.vd-vg-tool-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.vd-vg-tool-hint {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vd-vg-send-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.vd-vg-send-btn svg { width: 12px; height: 12px; }
+
+.vd-vg-think {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.vd-vg-think-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+.vd-vg-think-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ok);
+}
+.vd-vg-think-meta {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.vd-vg-think-chev {
+  margin-left: auto;
+  color: var(--muted);
+  display: inline-flex;
+}
+.vd-vg-think-steps {
+  margin: 0;
+  padding-left: 16px;
+  list-style: decimal;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  border-left: 2px solid var(--accent-soft);
+}
+.vd-vg-think-ans {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ---------- 2. UI 风格皮肤：Linear 极夜精致风（.stl--vg-linear-dark） ---------- */
+
+.stl--vg-linear-dark {
+  background:
+    radial-gradient(120% 90% at 50% -15%, rgba(110, 142, 251, 0.24), transparent 58%),
+    #0b0e14;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.stl--vg-linear-dark .stl-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)), #121722;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #e6ecf8;
+}
+.stl--vg-linear-dark .stl-title {
+  color: #f4f6fb;
+  letter-spacing: -0.01em;
+}
+.stl--vg-linear-dark .stl-text {
+  color: #96a3bf;
+}
+.stl--vg-linear-dark .stl-input {
+  background: #0d111a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6ecf8;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.stl--vg-linear-dark .stl-input::placeholder {
+  color: #6b7690;
+}
+.stl--vg-linear-dark .stl-btn-primary {
+  background: linear-gradient(180deg, #6e8efb, #4f6ef7);
+  color: #ffffff;
+  border-color: rgba(143, 168, 255, 0.45);
+  box-shadow: 0 2px 10px rgba(79, 110, 247, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.stl--vg-linear-dark .stl-btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e8;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 3. 概念动画：工具调用循环（.st-vg-tool-loop） ---------- */
+
+.st-vg-tool-loop .a-node {
+  width: 142px;
+  min-height: 58px;
+  z-index: 2;
+  opacity: 0.7;
+  transition: transform 0.2s;
+}
+.st-vg-tool-loop .vtl-n1 { left: 10%; top: 14%; animation: vg-loop-pulse1 var(--T) ease-in-out infinite; }
+.st-vg-tool-loop .vtl-n2 { right: 10%; top: 14%; animation: vg-loop-pulse2 var(--T) ease-in-out infinite; }
+.st-vg-tool-loop .vtl-n3 { right: 10%; bottom: 20%; animation: vg-loop-pulse3 var(--T) ease-in-out infinite; }
+.st-vg-tool-loop .vtl-n4 { left: 10%; bottom: 20%; animation: vg-loop-pulse4 var(--T) ease-in-out infinite; }
+
+.st-vg-tool-loop .vtl-ring {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 25%;
+  bottom: 31%;
+  border: 2px dashed color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  border-radius: 18px;
+  z-index: 1;
+}
+.st-vg-tool-loop .vtl-runner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+  z-index: 3;
+  animation: vg-loop-orbit var(--T) linear infinite;
+}
+.st-vg-tool-loop .vtl-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@keyframes vg-loop-orbit {
+  0%, 100% { left: calc(22% - 6px); top: calc(25% - 6px); }
+  25%      { left: calc(78% - 6px); top: calc(25% - 6px); }
+  50%      { left: calc(78% - 6px); top: calc(69% - 6px); }
+  75%      { left: calc(22% - 6px); top: calc(69% - 6px); }
+}
+@keyframes vg-loop-pulse1 {
+  0%, 22% { opacity: 1; transform: scale(1.04); }
+  28%, 100% { opacity: 0.72; transform: scale(1); }
+}
+@keyframes vg-loop-pulse2 {
+  0%, 20%, 50%, 100% { opacity: 0.72; transform: scale(1); }
+  25%, 45% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes vg-loop-pulse3 {
+  0%, 45%, 75%, 100% { opacity: 0.72; transform: scale(1); }
+  50%, 70% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes vg-loop-pulse4 {
+  0%, 70%, 98% { opacity: 0.72; transform: scale(1); }
+  75%, 93% { opacity: 1; transform: scale(1.04); }
+}

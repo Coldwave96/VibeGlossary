@@ -90,6 +90,22 @@
       appendGood: [
         '快速切换筛选条件时，使用 AbortController 或递增请求序号丢弃过期响应，避免旧数据覆盖新结果。'
       ]
+    },
+
+    /* ---------- 图解与动画非侵入式挂载示例 ---------- */
+    'agent-harness': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-agent-harness',
+        caption: 'Agent Harness：宿主外壳与原始模型的职责分层'
+      }
+    },
+    'tool-use-loop': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-tool-use-loop',
+        caption: '工具调用循环：思考 → 调工具 → 观察 → 收敛'
+      }
     }
   };
 
@@ -115,6 +131,9 @@
         ov.appendGood.forEach(function (g) {
           if (g && t.talk.good.indexOf(g) === -1) t.talk.good.push(g);
         });
+      }
+      if (ov.visual && typeof ov.visual === 'object') {
+        t.visual = ov.visual;
       }
     });
   };

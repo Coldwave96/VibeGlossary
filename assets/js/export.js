@@ -1,7 +1,7 @@
 /* ============================================================
    export.js · DOM 节点导出为 PNG
    把任意 DOM 元素（如可视化容器的 .vs-stage）绘制为 PNG 并触发下载。
-   首选 modern-screenshot（已在页面加载，支持 backdrop-filter / color-mix /
+   首选 modern-screenshot（按需懒加载，支持 backdrop-filter / color-mix /
    CSS filter 等现代特性，渲染一致性远优于手写 SVG foreignObject）；
    不可用时回退到内置克隆方案（深度克隆 + 内联样式 + 伪元素物化 →
    SVG foreignObject → canvas）。
@@ -12,34 +12,56 @@
 
   function isEl(n) { return n && n.nodeType === 1; }
 
-  /* ---------- 方案 A：modern-screenshot（首选） ---------- */
-  function captureWithModernScreenshot(node, opts) {
-    if (!W.modernScreenshot || !W.modernScreenshot.domToCanvas) return Promise.resolve(null);
-    var scale = opts.scale || 2;
-    // 导出前隐藏标记为 data-export-exclude 的节点（如导出按钮本身）
-    var excluded = node.querySelectorAll('[data-export-exclude]');
-    var prevDisplay = [];
-    excluded.forEach(function (n) {
-      prevDisplay.push(n.style.display);
-      n.style.display = 'none';
+  /* ---------- 方案 A：modern-screenshot（按需加载，首选） ---------- */
+  var msLoadPromise = null;
+  function ensureModernScreenshot() {
+    if (W.modernScreenshot && W.modernScreenshot.domToCanvas) return Promise.resolve(W.modernScreenshot);
+    if (msLoadPromise) return msLoadPromise;
+    if (!W.document || !W.document.head) return Promise.resolve(null);
+    msLoadPromise = new Promise(function (resolve) {
+      var s = W.document.createElement('script');
+      s.src = 'assets/js/vendor/modern-screenshot.min.js';
+      s.onload = function () {
+        resolve(W.modernScreenshot && W.modernScreenshot.domToCanvas ? W.modernScreenshot : null);
+      };
+      s.onerror = function () {
+        msLoadPromise = null;
+        resolve(null);
+      };
+      W.document.head.appendChild(s);
     });
-    function restore() {
-      excluded.forEach(function (n, i) {
-        if (prevDisplay[i]) n.style.display = prevDisplay[i];
-        else n.style.removeProperty('display');
+    return msLoadPromise;
+  }
+
+  function captureWithModernScreenshot(node, opts) {
+    return ensureModernScreenshot().then(function (ms) {
+      if (!ms) return null;
+      var scale = opts.scale || 2;
+      // 导出前隐藏标记为 data-export-exclude 的节点（如导出按钮本身）
+      var excluded = node.querySelectorAll('[data-export-exclude]');
+      var prevDisplay = [];
+      excluded.forEach(function (n) {
+        prevDisplay.push(n.style.display);
+        n.style.display = 'none';
       });
-    }
-    return W.modernScreenshot.domToCanvas(node, {
-      scale: scale,
-      backgroundColor: null,
-      debug: false
-    }).then(function (canvas) {
-      restore();
-      return canvas.toDataURL(opts.format || 'image/png', opts.quality != null ? opts.quality : 0.92);
-    }).catch(function (e) {
-      console.warn('[export] modern-screenshot 失败，回退内置方案:', e);
-      restore();
-      return null;
+      function restore() {
+        excluded.forEach(function (n, i) {
+          if (prevDisplay[i]) n.style.display = prevDisplay[i];
+          else n.style.removeProperty('display');
+        });
+      }
+      return ms.domToCanvas(node, {
+        scale: scale,
+        backgroundColor: null,
+        debug: false
+      }).then(function (canvas) {
+        restore();
+        return canvas.toDataURL(opts.format || 'image/png', opts.quality != null ? opts.quality : 0.92);
+      }).catch(function (e) {
+        console.warn('[export] modern-screenshot 失败，回退内置方案:', e);
+        restore();
+        return null;
+      });
     });
   }
 
@@ -132,21 +154,12 @@
   function captureWithClone(node, opts) {
     var format = opts.format || 'image/png';
     var quality = opts.quality != null ? opts.quality : 0.92;
-    var maxWidth = opts.maxWidth || 0;
-    var maxHeight = opts.maxHeight || 0;
-    var scale = opts.scale || 2;
+    var scale = Math.min(3, Math.max(0.2, opts.scale || 2));
     return new Promise(function (resolve, reject) {
       if (!node) { reject(new Error('node 为空')); return; }
       var rect = node.getBoundingClientRect();
       var w = Math.max(1, Math.round(rect.width));
       var h = Math.max(1, Math.round(rect.height));
-      if (opts.fullPage) {
-        w = Math.max(w, Math.round(node.scrollWidth || w));
-        h = Math.max(h, Math.round(node.scrollHeight || h));
-      }
-      if (maxHeight > 0 && h > maxHeight) h = maxHeight;
-      if (maxWidth > 0 && w * scale > maxWidth) scale = maxWidth / w;
-      scale = Math.min(3, Math.max(0.2, scale));
 
       var clone = buildClone(node);
       var existingStyle = clone.getAttribute('style') || '';

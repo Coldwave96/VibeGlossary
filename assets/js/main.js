@@ -44,7 +44,9 @@
     if (!sidebar) return;
     var counts = D.catCounts();
     var totalLearned = W.STD_STORE.learnedCount();
-    var favCount = W.STD_STORE.totalFavCount ? W.STD_STORE.totalFavCount() : W.STD_STORE.getFavs().length;
+    var favCount = W.STD_STORE.totalFavCount();
+    var CI = W.STD_UTIL.CAT_ICONS || {};
+    var fallbackIcon = W.STD_UTIL.ICONS.book || '';
 
     var html =
       '<p class="side-label">个人</p><nav class="side-list">' +
@@ -67,11 +69,10 @@
       '<p class="side-label" style="margin-top:var(--s5)">分类导航</p><nav class="side-list">';
 
     D.cats.forEach(function (cat) {
-      var CI = W.STD_UTIL.CAT_ICONS || {};
       html +=
         '<a class="side-link' + (activeKey === 'c:' + cat.id ? ' active' : '') +
         '" href="#/c/' + encodeURIComponent(cat.id) + '" style="--dot:' + esc(cat.color) + '">' +
-          '<span class="side-ico">' + (CI[cat.icon] || CI.book || '') + '</span>' + esc(cat.name) +
+          '<span class="side-ico">' + (CI[cat.icon] || fallbackIcon) + '</span>' + esc(cat.name) +
           '<span class="side-count">' + (counts[cat.id] || 0) + '</span>' +
         '</a>';
     });
@@ -113,8 +114,11 @@
 
   /* ---------------- 搜索下拉 ---------------- */
 
+  var searchInputEl = null;
+  var searchPopEl = null;
+
   function renderPop(res, query) {
-    var pop = document.getElementById('searchPop');
+    var pop = searchPopEl || document.getElementById('searchPop');
     if (!pop) return;
     if (!query) { closePop(); return; }
 
@@ -196,18 +200,19 @@
       pop.innerHTML = parts.join('');
     }
     pop.classList.add('open');
-    document.getElementById('searchInput').setAttribute('aria-expanded', 'true');
+    var input = searchInputEl || document.getElementById('searchInput');
+    if (input) input.setAttribute('aria-expanded', 'true');
   }
 
   function closePop() {
-    var pop = document.getElementById('searchPop');
+    var pop = searchPopEl || document.getElementById('searchPop');
     if (pop) pop.classList.remove('open');
-    var input = document.getElementById('searchInput');
+    var input = searchInputEl || document.getElementById('searchInput');
     if (input) input.setAttribute('aria-expanded', 'false');
   }
 
   function moveActive(dir) {
-    var pop = document.getElementById('searchPop');
+    var pop = searchPopEl || document.getElementById('searchPop');
     if (!pop || !pop.classList.contains('open')) return -1;
     var items = Array.prototype.slice.call(pop.querySelectorAll('.search-item'));
     if (!items.length) return -1;
@@ -221,6 +226,10 @@
 
   function initSearch() {
     var input = document.getElementById('searchInput');
+    var pop = document.getElementById('searchPop');
+    searchInputEl = input;
+    searchPopEl = pop;
+    if (!input) return;
 
     var onType = debounce(function () {
       var q = input.value.trim();
@@ -231,7 +240,6 @@
     input.addEventListener('input', onType);
 
     input.addEventListener('keydown', function (e) {
-      var pop = document.getElementById('searchPop');
       var open = pop && pop.classList.contains('open');
 
       if (e.key === 'ArrowDown') { e.preventDefault(); moveActive(1); }
@@ -256,7 +264,6 @@
     });
 
     /* 点击选择结果 */
-    var pop = document.getElementById('searchPop');
     if (pop) {
       pop.addEventListener('mousedown', function (e) {
         var item = e.target.closest('.search-item');
@@ -301,7 +308,9 @@
     initDrawer();
     initSearch();
 
-    if (W.STD_DATA && W.STD_DATA.validate) {
+    var loc = W.location || {};
+    var isLocal = loc.protocol === 'file:' || loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
+    if (isLocal && W.STD_DATA && W.STD_DATA.validate) {
       var problems = W.STD_DATA.validate();
       if (problems.length) {
         console.warn('[standard-term] 数据完整性问题 ' + problems.length + ' 条：');

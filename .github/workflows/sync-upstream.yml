@@ -153,7 +153,7 @@ jobs:
           - **上游来源**：\`Shrbuz/JargonBuster@main\` (\`${UPSTREAM_SHA}\`)
           - **上游最新提交**：${UPSTREAM_MSG}
           - **校验状态**：${STATUS_LINE}
-          - **保留隔离层**：未触碰 \`index.html\`、\`assets/js/views.js\`、\`main.js\`、\`router.js\`、\`search.js\`、\`store.js\`、\`data.js\`、\`site.js\`、\`custom.terms.js\`、\`custom.overrides.js\`、\`theme-vibe.css\`、\`vibe-ext.css\`。
+          - **保留隔离层**：未触碰 \`index.html\`、\`assets/js/views.js\`、\`main.js\`、\`router.js\`、\`search.js\`、\`store.js\`、\`data.js\`、\`site.js\`、\`custom.terms.js\`、\`custom.overrides.js\`、\`assets/js/custom/*\`、\`theme-vibe.css\`、\`custom-gallery.css\`、\`vibe-ext.css\`。
           ${UNREG}
           ### 变更文件统计（上游同步部分）
           \`\`\`text

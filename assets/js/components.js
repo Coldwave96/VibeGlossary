@@ -20,18 +20,21 @@
 
   /** 词条卡（分类页 / 搜索结果）；query 用于高亮 */
   function termCard(t, query) {
-    var hl = W.STD_SEARCH.highlight;
+    var tokens = query ? W.STD_SEARCH.tokenize(query) : null;
+    var fmt = tokens && tokens.length
+      ? function (s) { return W.STD_SEARCH.highlight(s, tokens); }
+      : esc;
     return '' +
       '<a class="term-card" href="#/t/' + encodeURIComponent(t.id) + '">' +
         '<div class="term-card-top">' +
-          '<span class="zh">' + hl(t.zh, query) + '</span>' +
-          '<span class="en">' + hl(t.en, query) + '</span>' +
+          '<span class="zh">' + fmt(t.zh) + '</span>' +
+          '<span class="en">' + fmt(t.en) + '</span>' +
           levelBadge(t.level) +
         '</div>' +
-        '<p class="term-card-summary">' + hl(t.summary, query) + '</p>' +
+        '<p class="term-card-summary">' + fmt(t.summary) + '</p>' +
         '<div class="term-card-foot">' +
           (t.tags || []).slice(0, 3).map(function (tag) {
-            return '<span class="tag-mini">' + hl(tag, query) + '</span>';
+            return '<span class="tag-mini">' + fmt(tag) + '</span>';
           }).join('') +
         '</div>' +
       '</a>';
@@ -99,7 +102,7 @@
       var def = W.STD_ANIMS && W.STD_ANIMS[v.id];
       var stageInner =
         '<div class="anim-stage-wrap">' +
-          '<div class="anim-stage" data-anim="' + esc(v.id) + '" data-stage-class="' + esc((def && def.stageClass) || '') + '">' +
+          '<div class="anim-stage" data-anim="' + esc(v.id) + '">' +
           '</div>' +
         '</div>';
       return '' +
@@ -182,7 +185,6 @@
     miniTermCard: miniTermCard,
     catCard: catCard,
     mediaHtml: mediaHtml,
-    mountMedia: mountMedia,
-    pendingFig: pendingFig
+    mountMedia: mountMedia
   };
 })(window);

@@ -6,8 +6,7 @@
 (function (W) {
   'use strict';
 
-  W.STD_TERMS = W.STD_TERMS || [];
-  W.STD_TERMS.push(
+  var CUSTOM_TERMS = [
 
   {
     id: 'vibe-coding',
@@ -1637,5 +1636,12 @@
     related: ['rbac', 'sharding', 'database-constraints', 'stateless']
   }
 
-  );
+  ];
+
+  if (W.STD_EXT && typeof W.STD_EXT.registerTerms === 'function') {
+    W.STD_EXT.registerTerms(CUSTOM_TERMS);
+  } else {
+    W.STD_TERMS = W.STD_TERMS || [];
+    Array.prototype.push.apply(W.STD_TERMS, CUSTOM_TERMS);
+  }
 })(window);

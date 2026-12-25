@@ -8,6 +8,10 @@
 
   var VIEWS = null; // 延迟取，避免加载顺序问题
 
+  function safeDecode(s) {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+
   function parseHash() {
     var h = W.location.hash.replace(/^#\/?/, '');
     var parts = h.split('/').filter(Boolean);
@@ -16,14 +20,14 @@
     switch (parts[0]) {
       case 'c':
         return parts[1]
-          ? { name: 'category', id: decodeURIComponent(parts[1]) }
+          ? { name: 'category', id: safeDecode(parts[1]) }
           : { name: 'home' };
       case 't':
         return parts[1]
-          ? { name: 'term', id: decodeURIComponent(parts[1]) }
+          ? { name: 'term', id: safeDecode(parts[1]) }
           : { name: 'home' };
       case 's':
-        var q = decodeURIComponent(parts.slice(1).join('/'));
+        var q = safeDecode(parts.slice(1).join('/'));
         return { name: 'search', q: q };
       case 'about':
         return { name: 'about' };
@@ -33,19 +37,19 @@
         if (parts[2]) {
           return {
             name: 'visualGroup',
-            group: decodeURIComponent(parts[1]),
-            item: decodeURIComponent(parts[2])
+            group: safeDecode(parts[1]),
+            item: safeDecode(parts[2])
           };
         }
-        if (parts[1]) return { name: 'visualGroup', group: decodeURIComponent(parts[1]) };
+        if (parts[1]) return { name: 'visualGroup', group: safeDecode(parts[1]) };
         return { name: 'visualIndex' };
       case 'styles':
         return parts[1]
-          ? { name: 'styleDetail', id: decodeURIComponent(parts[1]) }
+          ? { name: 'styleDetail', id: safeDecode(parts[1]) }
           : { name: 'styleIndex' };
       case 'libs':
         return parts[1]
-          ? { name: 'libDetail', id: decodeURIComponent(parts[1]) }
+          ? { name: 'libDetail', id: safeDecode(parts[1]) }
           : { name: 'libIndex' };
       default:
         return { name: 'notfound' };

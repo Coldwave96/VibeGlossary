@@ -1,6 +1,6 @@
 # VibeGlossary
 
-> 把技术黑话讲成人话。共 520 条技术术语、74 个前端元素、18 种 UI 风格、19 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
+> 把技术黑话讲成人话。共 520 条技术术语、76 个前端元素、19 种 UI 风格、20 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
 
 ## 机器可读接口
 
@@ -688,6 +688,11 @@
 - `entrance-animation` 入场动画 / Entrance Animation（别名：进场动画 / 浮现动画 / 入场动效）
 - `pulse-animation` 脉冲动画 / Pulse Animation（别名：呼吸灯 / 呼吸点 / 脉冲点）
 
+### AI 交互 / AI Interaction（2 项）
+
+- `vg-prompt-bar` 提示词输入栏 / Prompt Bar / Composer（别名：对话框输入栏 / AI 输入框 / Composer / 指令输入框）
+- `vg-thinking-trace` 思考过程折叠块 / Thinking Trace（别名：推理折叠区 / Thought Process / 思考链展示）
+
 ## UI 风格图鉴索引
 
 - `skeuomorphism` 拟物化 / Skeuomorphism —— 把屏幕控件画成现实物件的模样：按钮像按键、记事本像皮面本。信息直觉好，但视觉噪音大，后被扁平化取代。
@@ -708,6 +713,7 @@
 - `memphis` 孟菲斯 / Memphis —— 反功能主义的快乐设计：波浪线、圆点、撞色贴纸散满画面。转化型活动页的气氛担当，日常产品页慎用。
 - `y2k` Y2K / 千禧复古 / Y2K —— 千禧年前后对「未来」的想象：铬金属、糖果色、气泡造型。品牌联名与潮流营销页的复古老客气。
 - `acid-design` 酸性设计 / Acid Graphics —— 刺激、锋利、带一点危险感：荧光色 + 液态铬 + 扭曲字。海报式营销页的风格武器，正文与表单区要主动降躁。
+- `vg-linear-dark` Linear 极夜精致风 / Linear Dark Craft —— 当代开发者工具最受欢迎的暗色美学：低对比层次底色、1px 细边与克制靛青微光，信息密而不乱。
 
 ## UI 库图鉴索引
 
@@ -730,3 +736,4 @@
 - `daisyui` daisyUI（全框架（Tailwind 插件））—— Tailwind 的语义化组件类插件：btn/card 一个类名出成品样式，补齐 TW 没有预设组件的短板。
 - `tdesign` TDesign（React / Vue / 小程序）—— 腾讯开源的企业级设计体系，React / Vue / 小程序多端实现齐全。
 - `arco-design` ArcoDesign（React / Vue）—— 字节跳动开源的企业级设计系统，设计资源（图标 / 插画 / Sketch 件）齐全。
+- `vg-ant-design-x` Ant Design X（React）—— 蚂蚁开源的 AI 原生组件体系，内置气泡消息、提示词栏、思考过程与流式请求工具。
