@@ -1,6 +1,6 @@
 # VibeGlossary
 
-把技术黑话讲成人话。**476 条技术术语（上游 466 + 原创扩展 10）/ 10 大分类 / 74 个前端元素图鉴 / 18 种 UI 风格 / 19 个 UI 组件库 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
+把技术黑话讲成人话。**520 条技术术语（上游 466 + 原创扩展 54）/ 10 大分类 / 74 个前端元素图鉴 / 18 种 UI 风格 / 19 个 UI 组件库 / 27 张 SVG 图解 / 20 个动画**，纯静态、零依赖、零构建，`git pull` 或双击 `index.html` 就能用。
 
 本仓库基于 [Shrbuz/JargonBuster](https://github.com/Shrbuz/JargonBuster) 二次开发，保留上游全部词条与图解，并做了面向「个人长期维护 + 给 AI Agent 直接消费」的改造。
 
@@ -56,7 +56,7 @@ VibeGlossary/
 │       ├── site.js                 # ★ 站点品牌配置（名称、标语、仓库地址）
 │       ├── data/categories.js      # 10 个分类
 │       ├── data/terms.*.js         # 上游 10 个词条文件（466 条，保持原样便于合并上游）
-│       ├── data/custom.terms.js    # ★ 本站原创扩展词条（10 条 Vibe Coding / AI 工程词条）
+│       ├── data/custom.terms.js    # ★ 本站原创扩展词条（54 条：AI 工程 / 现代前端 / 产品 / 安全与架构）
 │       ├── data/custom.overrides.js # ★ 上游词条非侵入式覆写补丁（追加 talk.good / aliases）
 │       ├── data/visual-elements.js # 前端元素图鉴数据
 │       ├── data/ui-styles.js|ui-libs.js  # UI 风格 / UI 库图鉴数据

@@ -392,6 +392,13 @@ try {
   console.log('  --- 第二批升级回归断言 ---');
   assert(['vibe-coding', 'context-engineering', 'agent-skills', 'git-worktree', 'subagent']
     .every(id => W.STD_DATA.termMap.has(id)), '自定义扩展词条已全部注册');
+  assert(W.STD_DATA.terms.length >= 520, '词条总数 >= 520（实际 ' + W.STD_DATA.terms.length + '）');
+  assert(['agent-harness', 'context-rot', 'focus-trap', 'optimistic-ui', 'cta', 'crud', 'xss', 'rbac', 'soft-delete', 'monorepo']
+    .every(id => W.STD_DATA.termMap.has(id)), '两轮新增 44 条代表词条已全部注册');
+  assert(W.STD_SEARCH.search('焦点陷阱').some(r => r.term.id === 'focus-trap') &&
+         W.STD_SEARCH.search('迎合偏差').some(r => r.term.id === 'sycophancy') &&
+         W.STD_SEARCH.search('XSS').some(r => r.term.id === 'xss'),
+         '两轮新增词条中英文检索命中');
   assert(W.STD_SEARCH.search('上下文工程').some(r => r.term.id === 'context-engineering'), '搜索「上下文工程」命中扩展词条');
   assert(['llm', 'mcp', 'component'].every(id => W.STD_DATA.termMap.get(id).talk.good.length >= 2),
     'custom.overrides.js 已为 llm / mcp / component 补厚 talk.good');

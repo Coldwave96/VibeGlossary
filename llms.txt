@@ -1,6 +1,6 @@
 # VibeGlossary
 
-> 把技术黑话讲成人话。共 476 条技术术语、74 个前端元素、18 种 UI 风格、19 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
+> 把技术黑话讲成人话。共 520 条技术术语、74 个前端元素、18 种 UI 风格、19 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
 
 ## 机器可读接口
 
@@ -21,14 +21,14 @@
 
 - `basics` 编程基础（36 条）
 - `dsa` 数据结构与算法（35 条）
-- `frontend` 前端（150 条）
-- `backend` 后端（38 条）
-- `database` 数据库（34 条）
-- `network` 网络协议（35 条）
+- `frontend` 前端（165 条）
+- `backend` 后端（42 条）
+- `database` 数据库（35 条）
+- `network` 网络协议（38 条）
 - `git` Git 协作（33 条）
-- `engineering` 工程实践（37 条）
-- `architecture` 架构设计（34 条）
-- `ai` AI 与大模型（44 条）
+- `engineering` 工程实践（42 条）
+- `architecture` 架构设计（36 条）
+- `ai` AI 与大模型（58 条）
 
 ## 词条索引
 
@@ -261,6 +261,21 @@
 - `accent-color` 强调色 / Accent Color —— 界面里出现最频繁、代表品牌身份的颜色：主按钮、选中态、链接都用它，是整套配色的锚。
 - `entrance-animation` 入场动画 / Entrance Animation —— 内容出现时的登场方式：淡入、上浮、依次错峰出现，让页面是「布置好」的而不是「糊一脸」的。
 - `pulse-animation` 脉冲动画 / Pulse Animation —— 向外扩散波纹的呼吸循环：直播 LIVE 点、录制中、在线状态都靠它传递「活着」的信号；一页放两三处是氛围，处处都闪就成了警报器。
+- `focus-trap` 焦点陷阱 / Focus Trap —— 弹窗或抽屉打开时将键盘 Tab 焦点锁在内部，关闭后把焦点归还给触发元素的机制。
+- `optimistic-ui` 乐观更新 / Optimistic UI —— 在服务端请求返回前先假定成功并立即更新界面，若失败则自动回滚的交互策略。
+- `hydration` 水合 / Hydration —— 浏览器端 JS 接管服务端直出静态 HTML，绑定事件与状态使页面可交互的过程。
+- `design-tokens` 设计令牌 / Design Tokens —— 用统一命名变量存储颜色、间距、字号与圆角等视觉值，支撑换肤与设计一致性。
+- `virtual-list` 虚拟列表 / Virtual List —— 面对海量数据时只渲染视口可见区域内的少数 DOM 节点，保障滚动流畅的技术。
+- `infinite-scroll` 无限滚动 / Infinite Scroll —— 滚动接近列表底部时自动请求并追加下一页数据，省去手动翻页点击的加载模式。
+- `drag-and-drop` 拖拽交互 / Drag and Drop —— 通过按住并移动元素完成排序、跨栏归类或拖入文件上传的直接操作交互。
+- `portal` 传送门渲染 / Portal —— 把弹窗或浮层的逻辑留在原组件树中，但将其真实 DOM 挂载到 body 下的技术。
+- `aria-attributes` ARIA 无障碍属性 / ARIA Attributes —— 为缺少原生语义的界面控件补充角色、状态与可读名称的 HTML 辅助属性集。
+- `safe-area-inset` 移动端安全区 / Safe Area Inset —— 避开刘海、灵动岛、圆角与底部手势指示条，确保核心内容不被遮挡的留白区域。
+- `scroll-snap` 滚动吸附 / Scroll Snap —— 用纯 CSS 让横向画廊或分屏容器在滚动停止后自动对齐到指定卡片位置的技法。
+- `web-worker` Web Worker 后台线程 / Web Worker —— 让浏览器在独立后台线程执行耗时计算，避免阻塞主线程造成页面卡死的机制。
+- `cta` 行动号召按钮 / Call to Action —— 页面中视觉权重最高、用来引导用户完成当前最核心下一步操作的主按钮。
+- `onboarding` 新手引导 / Onboarding —— 帮助新用户在首次进入产品时快速理解价值并完成首个关键动作的引导流程。
+- `user-flow` 用户旅程 / User Flow —— 描述用户从进入入口到达成目标所经过的全部页面、分支与异常状态的连贯路径。
 
 ### 后端 / Backend
 
@@ -302,6 +317,10 @@
 - `api-gateway` API 网关 / API Gateway —— 所有请求先过一道总闸门：统一鉴权、限流、路由、日志，客户端只认一个入口。
 - `response-compression` 响应压缩 / Response Compression —— JSON、HTML 这类文本压缩后再传能小 70%：gzip 普及、brotli 更优，图片别压。
 - `background-job` 后台任务调度 / Background Jobs & Scheduling —— 报表、清理、对账这类任务按 cron 定时跑：注意幂等、重试、分布式下只跑一次。
+- `crud` 增删改查 / CRUD —— 创建、读取、更新、删除四类最基础数据操作的简称，构成多数业务系统的核心骨架。
+- `rbac` 基于角色的权限控制 / Role-Based Access Control —— 通过用户-角色-权限三层映射来集中管理不同身份可访问资源的授权模型。
+- `presigned-url` 预签名直传链接 / Presigned URL —— 由后端签发的限时临时链接，让浏览器在不暴露密钥的前提下直连对象存储读写文件。
+- `audit-log` 审计日志 / Audit Log —— 不可随意篡改的业务操作留痕记录，用于追踪谁在何时对哪条关键数据做了何种改动。
 
 ### 数据库 / Database
 
@@ -339,6 +358,7 @@
 - `database-er-model` ER 建模 / Entity-Relationship Model —— 先画实体和关系再建表：用户下单、订单含商品，1 对多、多对多看清再落库。
 - `database-data-types` 字段类型选择 / Choosing Data Types —— 字段类型选对省空间省麻烦：金额用 decimal 别用 float、短文本用 varchar 别用 text。
 - `database-null-semantics` NULL 语义 / NULL Semantics —— NULL 是「未知」不是「空」：任何比较都是 NULL，WHERE 判断要用 IS NULL。
+- `soft-delete` 软删除 / Soft Delete —— 不从数据库真正移除数据行，而是写入删除标记字段以支持回收恢复与历史追踪。
 
 ### 网络协议 / Network & Protocols
 
@@ -377,6 +397,9 @@
 - `quic-http3` QUIC 与 HTTP/3 / QUIC & HTTP/3 —— QUIC 在 UDP 上实现了可靠传输：握手更快、切网不断连、没有队头阻塞，是 HTTP/3 的地基。
 - `tcp-timeout` 连接与读写超时 / TCP & HTTP Timeouts —— 请求要有超时：连不上等多久、收数据等多久，不设超时会被拖到天荒地老。
 - `url-structure` URL 的组成 / URL Structure —— URL 拆开是 协议+域名+路径+查询参数+锚点：哪一段影响什么，排查和设计都要懂。
+- `xss` 跨站脚本攻击 / Cross-Site Scripting —— 攻击者将恶意脚本注入网页并在其他用户浏览器中执行，从而窃取凭证或篡改界面。
+- `csrf` 跨站请求伪造 / Cross-Site Request Forgery —— 诱导已登录用户访问恶意站点，借其浏览器自动携带 Cookie 冒名发起危险请求。
+- `long-polling` 长轮询 / Long Polling —— 客户端发起请求后由服务端暂存挂起，直到有新数据或超时才响应并立即续发的推送技法。
 
 ### Git 协作 / Git & Collaboration
 
@@ -453,6 +476,11 @@
 - `feature-flag` 功能开关 / Feature Flags —— 代码先上线、功能用开关控制：没写完也能合并、按用户按比例放量、随时一键关掉。
 - `observability` 可观测性 / Observability (Logs/Metrics/Traces) —— 出了事能不能「问出来」靠三支柱：日志看事件、指标看趋势、链路追踪串起一次请求。
 - `spec-driven-dev` 规约驱动开发 / Spec-Driven Development —— 先写清目标、接口契约与验收标准，再以此驱动人工或 AI 编码与验证的开发方式。
+- `prd` 产品需求文档 / Product Requirements Document —— 明确产品目标、用户角色、功能范围、交互规则与验收标准的书面协作契约。
+- `mvp` 最小可行产品 / Minimum Viable Product —— 用最小开发成本跑通核心价值闭环、用于尽快验证真实需求的首个可用版本。
+- `event-tracking` 埋点与事件追踪 / Event Tracking —— 在关键交互位置记录结构化用户行为事件，用于分析使用率与流失环节的做法。
+- `ab-testing` A/B 测试 / A/B Testing —— 将用户随机分流到不同版本方案，用统计指标客观比较哪一版效果更好的实验方法。
+- `monorepo` 单体多包仓库 / Monorepo —— 把前端、后端与共享组件库等多个独立项目放在同一个仓库中协同管理的组织方式。
 
 ### 架构设计 / Architecture & Design
 
@@ -490,6 +518,8 @@
 - `bff` 后端为前端 / BFF (Backend for Frontend) —— 给每个前端（Web/App）配一个专属后端层：按前端需要聚合数据、裁剪字段，前端少调几次接口。
 - `backpressure` 背压 / Backpressure —— 生产速度超过消费速度时，让上游「慢下来」而不是硬撑：拒收、缓冲、降速三选一。
 - `api-design-principles` 接口设计原则 / API Design Principles —— 接口设计看四点：用名词资源定 URL、动词用 HTTP 方法、状态码表意、字段命名统一。
+- `edge-computing` 边缘计算 / Edge Computing —— 将轻量计算逻辑部署在离用户最近的全球边缘节点执行，降低网络往返延迟。
+- `multi-tenancy` 多租户架构 / Multi-Tenancy —— 让同一套软件实例同时服务多个独立组织，并严格隔离各租户数据、配额与配置的架构。
 
 ### AI 与大模型 / AI & LLM
 
@@ -537,6 +567,20 @@
 - `tool-use-loop` 工具调用循环 / Tool-Use Loop —— 智能体反复执行思考、调用工具、观察结果并决定下一步，直到完成任务的运行闭环。
 - `subagent` 子智能体 / Subagent —— 由主智能体派发独立任务与隔离上下文、完成后仅回传摘要结果的辅助智能体。
 - `llms-txt` llms.txt 索引规范 / llms.txt —— 放在站点根目录、以精简 Markdown 向 AI 暴露内容索引与读取入口的约定文件。
+- `agent-harness` 智能体外壳 / Agent Harness —— 包裹在原始大模型外层的宿主程序，负责工具执行、上下文组装与权限控制。
+- `context-compaction` 上下文压缩 / Context Compaction —— 在长对话接近窗口上限时，将历史记录总结为短摘要以腾出空间的有损机制。
+- `context-rot` 上下文腐化 / Context Rot —— 长会话中噪音与旧尝试不断堆积，导致模型推理质量与指令遵循度持续下降。
+- `sycophancy` 迎合偏差 / Sycophancy —— 模型为迎合用户立场而盲目附和、夸赞有缺陷的方案或在反问下改口的现象。
+- `handoff-artifact` 跨会话交接文档 / Handoff Artifact —— 在会话结束前写入磁盘的结构化记录，让新开会话能无噪点接手后续任务。
+- `plan-mode` 规划模式 / Plan Mode —— 先只读调研、澄清疑问并输出方案，获批后才允许修改文件的协作模式。
+- `agent-rules-file` 智能体规则文件 / Agent Rules File —— 存放在仓库中、向编程智能体声明项目架构、禁忌与必跑校验的约定文件。
+- `guardrails` 安全护栏 / Guardrails —— 限制智能体输出与操作边界的多层校验规则、权限拦截与自动门禁机制。
+- `sandboxing` 沙箱隔离 / Sandboxing —— 将代码或智能体的运行限制在隔离环境中，防止误操作波及宿主机与生产系统。
+- `cognitive-debt` 认知债务 / Cognitive Debt —— 代码产出速度远超人类理解速度，导致团队丧失对系统心智模型的隐性债务。
+- `ai-slop` AI 劣质代码 / AI Slop —— 未经审校批量生成的冗余、套娃、缺乏设计一致性的低质量代码或内容。
+- `non-determinism` 非确定性输出 / Non-Determinism —— 相同输入多次调用模型可能产出不同结果的固有特性，需要校验与测试兜底。
+- `llm-as-a-judge` 模型裁判评估 / LLM-as-a-Judge —— 使用大模型依据明确评分量表，对另一模型或系统的输出进行自动评审的方法。
+- `agentic-engineering` 智能体工程 / Agentic Engineering —— 以规约、测试、护栏与人机评审为核心，用智能体交付可维护生产软件的方法论。
 
 ## 前端元素图鉴索引
 
