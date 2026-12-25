@@ -1,6 +1,6 @@
 # VibeGlossary
 
-> 把技术黑话讲成人话。共 520 条技术术语、76 个前端元素、19 种 UI 风格、20 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
+> 把技术黑话讲成人话。共 520 条技术术语、90 个前端元素、26 种 UI 风格、28 个 UI 组件库，含通俗讲解、生活类比与「怎么对 AI 说」的准确与含糊说法。
 
 ## 机器可读接口
 
@@ -584,7 +584,7 @@
 
 ## 前端元素图鉴索引
 
-### 基础 / Basics（8 项）
+### 基础 / Basics（10 项）
 
 - `button` 按钮 / Button（别名：主要按钮 / 次要按钮 / 幽灵按钮）
 - `icon-button` 图标按钮 / Icon Button（别名：方形按钮 / 工具按钮）
@@ -594,8 +594,10 @@
 - `avatar` 头像 / Avatar（别名：用户图 / 首字母头像）
 - `divider` 分割线 / Divider（别名：分隔线 / 区隔线）
 - `accordion` 折叠面板 / Accordion / Collapse（别名：手风琴 / 折叠）
+- `vg-segmented-control` 分段控制器 / Segmented Control（别名：分段切换 / 胶囊切换 / Segmented Tabs）
+- `vg-kbd-shortcut` 快捷键徽标 / Keyboard Shortcut（别名：键帽提示 / Kbd 提示 / Shortcut Hint）
 
-### 表单 / Forms（12 项）
+### 表单 / Forms（15 项）
 
 - `text-input` 文本输入框 / Text Input（别名：输入框 / 文本框）
 - `search-input` 搜索框 / Search Input（别名：搜索栏 / Search Bar / 检索框）
@@ -609,6 +611,9 @@
 - `date-picker` 日期选择器 / Date Picker（别名：日历选择 / 日期控件）
 - `rate` 评分 / Rate / Rating（别名：星级评分 / 打星 / Rating）
 - `input-number` 数字输入框 / Input Number（别名：数字输入 / 步进器 / Stepper）
+- `vg-otp-input` 验证码分格输入 / OTP Input（别名：分格验证码 / PIN 输入框 / One-Time Password）
+- `vg-combobox` 可搜索下拉框 / Combobox（别名：联想选择器 / Autocomplete Select / 可过滤下拉）
+- `vg-color-picker` 取色器 / Color Picker（别名：颜色选择器 / 色板控件 / Swatch Picker）
 
 ### 导航 / Navigation（7 项）
 
@@ -620,7 +625,7 @@
 - `steps` 步骤条 / Steps（别名：流程步骤 / 向导步骤）
 - `tab-bar` 底部标签栏 / Tab Bar（别名：底部导航 / Bottom Navigation / 底部选项卡）
 
-### 数据展示 / Data Display（9 项）
+### 数据展示 / Data Display（11 项）
 
 - `card` 卡片 / Card（别名：内容卡 / 面板）
 - `table` 表格 / Table（别名：数据表格 / 列表格）
@@ -631,6 +636,8 @@
 - `statistic` 数值统计 / Statistic（别名：指标卡 / KPI 数字）
 - `masonry` 瀑布流 / Masonry / Waterfall（别名：瀑布流布局 / 卡片流）
 - `social-proof` 社会证明 / Social Proof（别名：用户评价 / 口碑区 / 信任背书）
+- `vg-kanban-board` 看板列 / Kanban Board（别名：任务看板 / 状态分栏 / Trello 看板）
+- `vg-code-block` 代码展示块 / Code Block（别名：代码块 / 高亮代码框 / Snippet Box）
 
 ### 反馈 / Feedback（9 项）
 
@@ -644,7 +651,7 @@
 - `notification` 通知提醒 / Notification（别名：通知横幅 / 消息通知）
 - `result` 结果页 / Result Page（别名：成功页 / 失败页 / 404 页面）
 
-### 浮层 / Overlays（9 项）
+### 浮层 / Overlays（10 项）
 
 - `overlay` 遮罩层 / Overlay / Scrim（别名：蒙层 / 遮罩 / 幕布）
 - `modal` 模态框 / Modal / Dialog（别名：弹窗 / 对话框）
@@ -655,6 +662,7 @@
 - `marquee` 跑马灯 / Marquee（别名：滚动字幕 / 无缝滚动 / 滚动公告）
 - `bottom-sheet` 底部动作面板 / Bottom Sheet / Action Sheet（别名：底部弹层 / 动作面板 / 半屏弹窗）
 - `command-palette` 命令面板 / Command Palette（别名：快捷指令面板 / Spotlight / 全局搜索 / ⌘K）
+- `vg-context-menu` 右键上下文菜单 / Context Menu（别名：快捷菜单 / 右键菜单 / Right-Click Menu）
 
 ### 媒体 / Media（5 项）
 
@@ -688,10 +696,16 @@
 - `entrance-animation` 入场动画 / Entrance Animation（别名：进场动画 / 浮现动画 / 入场动效）
 - `pulse-animation` 脉冲动画 / Pulse Animation（别名：呼吸灯 / 呼吸点 / 脉冲点）
 
-### AI 交互 / AI Interaction（2 项）
+### AI 交互 / AI Interaction（8 项）
 
 - `vg-prompt-bar` 提示词输入栏 / Prompt Bar / Composer（别名：对话框输入栏 / AI 输入框 / Composer / 指令输入框）
 - `vg-thinking-trace` 思考过程折叠块 / Thinking Trace（别名：推理折叠区 / Thought Process / 思考链展示）
+- `vg-chat-bubble` 对话气泡流 / Chat Bubble Stream（别名：AI 对话气泡 / 消息流 / Streaming Message）
+- `vg-citation-chip` 引用来源角标 / Citation Chip（别名：出处角标 / RAG 引用标签 / Source Chip）
+- `vg-artifact-pane` 侧边产物画布 / Artifact Canvas（别名：Artifacts 分屏 / 代码预览工作区 / Side Canvas）
+- `vg-diff-viewer` 代码差异视图 / Diff Viewer（别名：改动对比 / 红绿 Diff / Inline Diff）
+- `vg-approval-card` 人工审批卡 / Approval Card（别名：HITL 审批 / 确认执行卡 / Human-in-the-Loop）
+- `vg-starter-prompts` 快捷提示卡 / Starter Prompts（别名：开场示例卡 / 推荐指令卡 / Prompt Chips）
 
 ## UI 风格图鉴索引
 
@@ -714,6 +728,13 @@
 - `y2k` Y2K / 千禧复古 / Y2K —— 千禧年前后对「未来」的想象：铬金属、糖果色、气泡造型。品牌联名与潮流营销页的复古老客气。
 - `acid-design` 酸性设计 / Acid Graphics —— 刺激、锋利、带一点危险感：荧光色 + 液态铬 + 扭曲字。海报式营销页的风格武器，正文与表单区要主动降躁。
 - `vg-linear-dark` Linear 极夜精致风 / Linear Dark Craft —— 当代开发者工具最受欢迎的暗色美学：低对比层次底色、1px 细边与克制靛青微光，信息密而不乱。
+- `vg-aurora-mesh` 极光弥散风 / Aurora Mesh —— 像极光一样柔和流动的多色弥散光斑底，叠放干净半透卡片，是 AI 与 SaaS 官网最爱用的氛围感风格。
+- `vg-blueprint-tech` 工程蓝图风 / Blueprint Grid —— 把界面画成精密的建筑与电路蓝图：坐标网格、等宽字与细白线框，一眼传达工程严谨感。
+- `vg-retro-pixel` 复古像素风 / Retro Pixel —— 源自红白机与早期电脑的 8-bit 像素美学：直角、硬边、偏移实体阴影，辨识度拉满且充满玩心。
+- `vg-cyberpunk-hud` 赛博朋克 HUD / Cyberpunk HUD —— 机甲与未来科幻电影里的抬头显示界面：45° 切角、双色霓虹边与细微扫描线，极具冲击力。
+- `vg-paper-ink` 纸墨编辑风 / Paper & Ink —— 还原纸质书刊与杂志的温润阅读感：米白纸底、衬线排版与克制墨线，专为长文与沉淀型产品而生。
+- `vg-hand-drawn` 手绘草图风 / Hand-Drawn Sketch —— 像在白板或方格本上随手画出的草图：不规则墨线、轻快涂鸦感，让原型和教育产品显得平易近人。
+- `vg-tactile-hardware` 微拟物硬件风 / Modern Tactile —— 去掉早期拟物风的繁琐皮革木纹，只保留精密工业设备的哑光质地、微高光与清脆按压手感。
 
 ## UI 库图鉴索引
 
@@ -737,3 +758,11 @@
 - `tdesign` TDesign（React / Vue / 小程序）—— 腾讯开源的企业级设计体系，React / Vue / 小程序多端实现齐全。
 - `arco-design` ArcoDesign（React / Vue）—— 字节跳动开源的企业级设计系统，设计资源（图标 / 插画 / Sketch 件）齐全。
 - `vg-ant-design-x` Ant Design X（React）—— 蚂蚁开源的 AI 原生组件体系，内置气泡消息、提示词栏、思考过程与流式请求工具。
+- `vg-nuxt-ui` Nuxt UI（Vue / Nuxt）—— Nuxt 官方团队维护的 Vue 组件库，基于 Tailwind CSS 与 Reka UI，自动导入、主题高度统一。
+- `vg-magic-ui` Magic UI（React / Next.js）—— 面向落地页与 AI 产品的动效组件集合，风格与 shadcn/ui 无缝衔接，源码复制进项目按需修改。
+- `vg-aceternity-ui` Aceternity UI（React / Next.js）—— 专注高冲击力视觉效果的 React 组件集，内置聚光灯、3D 悬浮卡与视差画廊，基于 Framer Motion。
+- `vg-ark-ui` Ark UI（React / Vue / Solid）—— 基于 Zag.js 状态机驱动的跨框架无头组件库，React、Vue、Solid 共享同一套交互与无障碍逻辑。
+- `vg-bits-ui` Bits UI（Svelte）—— Svelte 生态最主流的无头组件原语库，负责弹窗、下拉、焦点陷阱与无障碍属性，是 shadcn-svelte 的底座。
+- `vg-vant` Vant（Vue / 移动端 H5）—— 有赞开源的轻量移动端组件库，覆盖弹出层、地址选择、商品卡片与下拉刷新，是国内 H5 常见标准。
+- `vg-semi-design` Semi Design（React）—— 抖音前端开源的企业级 React 设计系统，强项在于完善的 Design Token 体系与 Figma D2C 联动能力。
+- `vg-fluent-ui` Fluent UI（React / Web Components）—— 微软官方开源的 Fluent 2 设计系统，兼顾 Office / Windows 桌面级信息密度与亚克力微透材质美学。

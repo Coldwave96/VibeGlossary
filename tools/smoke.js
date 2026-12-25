@@ -213,6 +213,31 @@ try {
   assert(W.STD_SEARCH.searchLibs('腾讯')[0].lib.id === 'tdesign' &&
          W.STD_SEARCH.searchLibs('NextUI').some(r => r.lib.id === 'heroui'),
          'UI 库中文与曾用名检索准确');
+
+  /* 第一波素材扩充回归断言 */
+  const totalVisualItems = VG.reduce((n, g) => n + g.items.length, 0);
+  assert(totalVisualItems >= 90, '前端元素总数 >= 90（实际 ' + totalVisualItems + '）');
+  assert(VG.find(g => g.id === 'vg-ai-ui').items.length === 8, 'vg-ai-ui AI 交互分组含 8 个元素');
+  assert(W.STD_VIEWS.visualGroup('vg-ai-ui').html.includes('vd-vg-diff') &&
+         W.STD_VIEWS.visualGroup('vg-ai-ui').html.includes('vd-vg-approve'),
+         '新增 AI 交互标本可渲染');
+  assert(W.STD_SEARCH.searchVisuals('分段控制器').some(r => r.item.id === 'vg-segmented-control') &&
+         W.STD_SEARCH.searchVisuals('右键上下文菜单').some(r => r.item.id === 'vg-context-menu'),
+         '追加到上游分组的 vg- 元素可搜索命中');
+
+  assert(ST.length >= 26, 'UI 风格总数 >= 26（实际 ' + ST.length + '）');
+  assert(W.STD_VIEWS.style('vg-aurora-mesh').html.includes('stl--vg-aurora-mesh') &&
+         W.STD_VIEWS.style('vg-blueprint-tech').html.includes('stl--vg-blueprint-tech') &&
+         W.STD_VIEWS.style('vg-cyberpunk-hud').html.includes('stl--vg-cyberpunk-hud'),
+         '新增 UI 风格详情与皮肤可渲染');
+  assert(W.STD_SEARCH.searchStyles('极光').some(r => r.style.id === 'vg-aurora-mesh'), '搜索「极光」命中 vg-aurora-mesh');
+
+  assert(LB.length >= 28, 'UI 组件库总数 >= 28（实际 ' + LB.length + '）');
+  assert(FILTER({ eco: ['svelte'] }).some(l => l.id === 'vg-bits-ui'), '新生态筛选桶 svelte 命中 Bits UI');
+  assert(FILTER({ eco: ['mobile'] }).some(l => l.id === 'vg-vant'), '新生态筛选桶 mobile 命中 Vant');
+  assert(FILTER({ scene: ['marketing'] }).some(l => l.id === 'vg-magic-ui') &&
+         FILTER({ scene: ['marketing'] }).some(l => l.id === 'vg-aceternity-ui'),
+         '新场景筛选桶 marketing 命中 Magic UI 与 Aceternity UI');
 } catch (e) {
   failures++;
   console.log('  FAIL - 三大图鉴检查异常: ' + e.message);
@@ -355,6 +380,25 @@ try {
   assert(W.STD_VIEWS.term('agent-harness').html.includes('宿主外壳与原始模型的职责分层') &&
          W.STD_VIEWS.term('tool-use-loop').html.includes('data-anim="vg-tool-use-loop"'),
          '覆写层挂载的自定义 SVG 图解与概念动画渲染正常');
+
+  /* 第二波 SVG 图解与概念动画回归断言 */
+  const statsAll = W.STD_DATA.stats();
+  assert(Object.keys(W.STD_VISUALS).length >= 38 && statsAll.svg >= 38,
+         'SVG 图解总数与词条挂载均 >= 38（实际 ' + statsAll.svg + '）');
+  assert(Object.keys(W.STD_ANIMS).length >= 29 && statsAll.anim >= 29,
+         '概念动画总数与词条挂载均 >= 29（实际 ' + statsAll.anim + '）');
+  assert(['mcp', 'context-rot', 'oauth2', 'xss', 'hydration']
+    .every(id => W.STD_VIEWS.term(id).html.includes('<svg')),
+    '第二波抽检 SVG 词条详情页正常输出内联 SVG');
+  assert([
+    ['debounce-throttle', 'vg-debounce-throttle'],
+    ['optimistic-ui', 'vg-optimistic-ui'],
+    ['virtual-list', 'vg-virtual-list'],
+    ['focus-trap', 'vg-focus-trap'],
+    ['rebase', 'vg-git-rebase'],
+    ['context-compaction', 'vg-context-compaction']
+  ].every(([tid, aid]) => W.STD_VIEWS.term(tid).html.includes('data-anim="' + aid + '"')),
+    '第二波抽检动画词条详情页正确挂载 data-anim');
 } catch (e) {
   failures++;
   console.log('  FAIL - 启动链路异常: ' + e.message);

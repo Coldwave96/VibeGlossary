@@ -9,9 +9,9 @@
   },
   "counts": {
     "visualGroups": 11,
-    "visualElements": 76,
-    "uiStyles": 19,
-    "uiLibs": 20
+    "visualElements": 90,
+    "uiStyles": 26,
+    "uiLibs": 28
   },
   "visualGroups": [
     {
@@ -110,6 +110,30 @@
           ],
           "desc": "点击标题展开/收起内容的面板组，用于把长内容收进短版面，如 FAQ、设置分组。同一时刻展开一项还是多项要约定。",
           "term": "accordion"
+        },
+        {
+          "id": "vg-segmented-control",
+          "name": "分段控制器",
+          "en": "Segmented Control",
+          "aliases": [
+            "分段切换",
+            "胶囊切换",
+            "Segmented Tabs"
+          ],
+          "desc": "把 2~4 个互斥视图或统计口径放进同一个浅底轨道，选中项像白色滑块一样高亮移动。适合「日/周/月」「列表/网格」，与带下划线的 Tabs 形成视觉区分。",
+          "term": "tabs"
+        },
+        {
+          "id": "vg-kbd-shortcut",
+          "name": "快捷键徽标",
+          "en": "Keyboard Shortcut",
+          "aliases": [
+            "键帽提示",
+            "Kbd 提示",
+            "Shortcut Hint"
+          ],
+          "desc": "以微小立体键帽样式（如 Ctrl+K、Esc、/）附着在按钮或菜单右侧，在不占空间的前提下持续教会用户高效键盘路径。",
+          "term": "command-palette"
         }
       ]
     },
@@ -256,6 +280,42 @@
           ],
           "desc": "只能输入数字的输入框，常配 +/- 步进按钮，可限定最小值、最大值与步长。数量、份数等精确取值用它，感受区间用滑块。",
           "term": null
+        },
+        {
+          "id": "vg-otp-input",
+          "name": "验证码分格输入",
+          "en": "OTP Input",
+          "aliases": [
+            "分格验证码",
+            "PIN 输入框",
+            "One-Time Password"
+          ],
+          "desc": "把 4~6 位数字验证码拆成独立等宽方格，支持输入自动跳格、退格回跳、整串粘贴自动分配与当前聚焦格高亮。",
+          "term": "text-input"
+        },
+        {
+          "id": "vg-combobox",
+          "name": "可搜索下拉框",
+          "en": "Combobox",
+          "aliases": [
+            "联想选择器",
+            "Autocomplete Select",
+            "可过滤下拉"
+          ],
+          "desc": "把文本输入与下拉选择合二为一：选项超过 10 个时允许边打字边模糊过滤，支持键盘上下键高亮与回车选中，带已选勾选标记。",
+          "term": "select-dropdown"
+        },
+        {
+          "id": "vg-color-picker",
+          "name": "取色器",
+          "en": "Color Picker",
+          "aliases": [
+            "颜色选择器",
+            "色板控件",
+            "Swatch Picker"
+          ],
+          "desc": "供用户选择主题色或标签色的控件，通常由快捷预设色点、实时预览色块和可编辑的 Hex 十六进制输入框组成。",
+          "term": "primary-color"
         }
       ]
     },
@@ -450,6 +510,30 @@
           ],
           "desc": "用「别人都信它」说服访客的版块族：用户数、客户 Logo 墙、星级与真实好评卡。官网落地页的标配；数字必须真实可查，编出来的信任感塌得更快。",
           "term": null
+        },
+        {
+          "id": "vg-kanban-board",
+          "name": "看板列",
+          "en": "Kanban Board",
+          "aliases": [
+            "任务看板",
+            "状态分栏",
+            "Trello 看板"
+          ],
+          "desc": "按状态（待办 / 进行中 / 已完成）横向分列、纵向堆叠任务卡片的视图，每列标题带计数徽标，常搭配拖拽跨列流转使用。",
+          "term": "drag-and-drop"
+        },
+        {
+          "id": "vg-code-block",
+          "name": "代码展示块",
+          "en": "Code Block",
+          "aliases": [
+            "代码块",
+            "高亮代码框",
+            "Snippet Box"
+          ],
+          "desc": "技术文档与 AI 对话标配容器：顶部标明语言或文件名并配一键复制按钮，正文等宽字体配可选行号，超宽时内部横向滚动不撑破页面。",
+          "term": "typography"
         }
       ]
     },
@@ -671,6 +755,18 @@
           ],
           "desc": "Ctrl/⌘ + K 唤出的全局操作框：输入即过滤页面、动作与设置，方向键选择、回车执行。效率工具、文档站与新式后台的标配入口。",
           "term": null
+        },
+        {
+          "id": "vg-context-menu",
+          "name": "右键上下文菜单",
+          "en": "Context Menu",
+          "aliases": [
+            "快捷菜单",
+            "右键菜单",
+            "Right-Click Menu"
+          ],
+          "desc": "在特定元素上右键（或长按）弹出的精准菜单：按分组用细线分隔，右侧附带快捷键提示，删除等危险操作沉底并用警示色区分。",
+          "term": "dropdown-menu"
         }
       ]
     },
@@ -976,6 +1072,78 @@
           ],
           "desc": "用于收纳推理模型中间思考步骤的可折叠面板：流式生成时展开或显示动态耗时，完成后自动收起只突出最终结论，避免冗长推导淹没正文。",
           "term": "reasoning-model"
+        },
+        {
+          "id": "vg-chat-bubble",
+          "name": "对话气泡流",
+          "en": "Chat Bubble Stream",
+          "aliases": [
+            "AI 对话气泡",
+            "消息流",
+            "Streaming Message"
+          ],
+          "desc": "区分用户与 AI 角色的对话消息容器：用户通常右对齐胶囊底，AI 左对齐铺开支持代码块与表格，流式结束时在底部挂载复制、重新生成、赞踩等操作条。",
+          "term": "streaming-response"
+        },
+        {
+          "id": "vg-citation-chip",
+          "name": "引用来源角标",
+          "en": "Citation Chip",
+          "aliases": [
+            "出处角标",
+            "RAG 引用标签",
+            "Source Chip"
+          ],
+          "desc": "把生成内容锚定到可核验资料的行内编号角标与底部来源列表：点击编号可高亮对应出处片段，是缓解 AI 幻觉、建立用户信任的核心 UI 模式。",
+          "term": "rag"
+        },
+        {
+          "id": "vg-artifact-pane",
+          "name": "侧边产物画布",
+          "en": "Artifact Canvas",
+          "aliases": [
+            "Artifacts 分屏",
+            "代码预览工作区",
+            "Side Canvas"
+          ],
+          "desc": "把长文档、代码或可视化预览从线性聊天流中抽离到右侧独立分屏面板，支持版本切换与单独编辑，避免用户在超长对话里反复向上翻找。",
+          "term": "coding-agent"
+        },
+        {
+          "id": "vg-diff-viewer",
+          "name": "代码差异视图",
+          "en": "Diff Viewer",
+          "aliases": [
+            "改动对比",
+            "红绿 Diff",
+            "Inline Diff"
+          ],
+          "desc": "借鉴 Git 的红删绿增行号对照视图，用于在 AI 修改文件后清晰展示新增与删除行，并支持逐块接受或拒绝而非盲目覆盖整个文件。",
+          "term": "git-diff"
+        },
+        {
+          "id": "vg-approval-card",
+          "name": "人工审批卡",
+          "en": "Approval Card",
+          "aliases": [
+            "HITL 审批",
+            "确认执行卡",
+            "Human-in-the-Loop"
+          ],
+          "desc": "智能体在执行删除、发信、推送等高风险动作前暂停弹出的确认卡：必须展示具体命令或影响预览，并提供明确批准与拒绝按钮，防止盲目连点。",
+          "term": "guardrails"
+        },
+        {
+          "id": "vg-starter-prompts",
+          "name": "快捷提示卡",
+          "en": "Starter Prompts",
+          "aliases": [
+            "开场示例卡",
+            "推荐指令卡",
+            "Prompt Chips"
+          ],
+          "desc": "空会话首屏展示的 2~4 张示例指令卡片，点击即可填入或直接发送，帮用户立刻知道这个 AI 擅长什么、该怎么开口提问。",
+          "term": "onboarding"
         }
       ]
     }
@@ -1748,6 +1916,291 @@
         "minimalism",
         "dark-mode",
         "glassmorphism"
+      ]
+    },
+    {
+      "id": "vg-aurora-mesh",
+      "name": "极光弥散风",
+      "en": "Aurora Mesh",
+      "aliases": [
+        "弥散渐变",
+        "极光背景",
+        "Mesh Gradient"
+      ],
+      "era": "2021–",
+      "represents": [
+        "Stripe",
+        "Vercel",
+        "现代 AI 落地页"
+      ],
+      "features": [
+        "多团低频径向光斑柔和融合",
+        "紫 / 青 / 蓝 / 桃粉冷暖过渡",
+        "前景采用半透亮面卡片承接文字",
+        "自带空间氛围感与呼吸感"
+      ],
+      "cssHint": "多层 radial-gradient 叠加成弥散光斑背景 + 前景半透白/深色面板与 backdrop-filter",
+      "summary": "像极光一样柔和流动的多色弥散光斑底，叠放干净半透卡片，是 AI 与 SaaS 官网最爱用的氛围感风格。",
+      "aiTalk": {
+        "good": [
+          "Hero 背景做极光弥散风：用 3~4 层柔和 radial-gradient（靛蓝 #6366f1、青色 #06b6d4、玫粉 #ec4899，低透明叠加）铺在浅底或深底上，前景放高对比度纯色标题与微透卡片",
+          "限制弥散渐变只在首屏或重点卡片局部出现，正文和表单区域恢复纯色底保证可读性"
+        ],
+        "bad": [
+          {
+            "say": "背景加个花哨的彩虹渐变",
+            "why": "简单的线性彩虹渐变生硬且俗气，容易抢走文字焦点；必须明确多层柔和 radial-gradient 叠加并指定 2~3 个协调色相"
+          }
+        ]
+      },
+      "related": [
+        "glassmorphism",
+        "vg-linear-dark",
+        "gradient"
+      ]
+    },
+    {
+      "id": "vg-blueprint-tech",
+      "name": "工程蓝图风",
+      "en": "Blueprint Grid",
+      "aliases": [
+        "蓝图风",
+        "工程制图风",
+        "CAD 网格风"
+      ],
+      "era": "2020–",
+      "represents": [
+        "开发者基础设施官网",
+        "硬件与架构工具"
+      ],
+      "features": [
+        "经典工程蓝底与细白坐标网格",
+        "十字准星 / 尺寸刻度微装饰",
+        "等宽字体与直锐小圆角",
+        "理性、精密、透明的构造气质"
+      ],
+      "cssHint": "深蓝底 #113a72 + 双向 linear-gradient 1px 细网格 + 等宽字体 + 虚线/实线白色框线",
+      "summary": "把界面画成精密的建筑与电路蓝图：坐标网格、等宽字与细白线框，一眼传达工程严谨感。",
+      "aiTalk": {
+        "good": [
+          "采用工程蓝图风：深蓝底 #113a72 配 20px 细白半透明网格线，卡片用 1px 实线或虚线白框与 2px 小圆角，标题和标注用等宽字体",
+          "按钮用白底蓝字主按钮与白描边透明次按钮，不要添加软阴影和彩色渐变"
+        ],
+        "bad": [
+          {
+            "say": "做得有工程感一点",
+            "why": "工程感过于抽象，AI 可能生成普通灰白后台表格；要点名工程蓝图风、坐标网格、细框线与等宽字"
+          }
+        ]
+      },
+      "related": [
+        "swiss-style",
+        "terminal",
+        "flex-grid"
+      ]
+    },
+    {
+      "id": "vg-retro-pixel",
+      "name": "复古像素风",
+      "en": "Retro Pixel",
+      "aliases": [
+        "像素风",
+        "8-bit 风",
+        "街机像素 UI"
+      ],
+      "era": "1980s–",
+      "represents": [
+        "独立游戏官网",
+        "黑客松活动页",
+        "像素创作工具"
+      ],
+      "features": [
+        "严格 0px 直角无圆角",
+        "粗硬阶梯边框与无模糊偏移阴影",
+        "高对比复古糖果/掌机配色",
+        "方正等宽点阵视觉节奏"
+      ],
+      "cssHint": "border-radius: 0 + 3px 实色粗边框 + box-shadow: 4px 4px 0 #1e1b4b 硬偏移阴影",
+      "summary": "源自红白机与早期电脑的 8-bit 像素美学：直角、硬边、偏移实体阴影，辨识度拉满且充满玩心。",
+      "aiTalk": {
+        "good": [
+          "做成复古像素风：所有卡片、输入框和按钮一律 0px 直角，配 3px 深色实线边框和 4px 4px 0 无模糊硬阴影，按下时按钮向右下位移 2px",
+          "配色选复古街机风（奶油黄底 + 珊瑚红主按钮 + 藏青框线），标题用等宽或像素感字体"
+        ],
+        "bad": [
+          {
+            "say": "加点怀旧游戏感觉",
+            "why": "怀旧游戏涵盖像素、CRT 扫描线、赛博街机等多个方向，不明确直角粗框和硬阴影会产出风格混乱的稿子"
+          }
+        ]
+      },
+      "related": [
+        "y2k",
+        "terminal",
+        "neubrutalism"
+      ]
+    },
+    {
+      "id": "vg-cyberpunk-hud",
+      "name": "赛博朋克 HUD",
+      "en": "Cyberpunk HUD",
+      "aliases": [
+        "科幻仪表风",
+        "HUD 界面",
+        "霓虹机甲风"
+      ],
+      "era": "2019–",
+      "represents": [
+        "电竞赛事页",
+        "科幻数据大屏",
+        "硬件性能监控"
+      ],
+      "features": [
+        "45° 切角多边形边框（clip-path）",
+        "青色与洋红双霓虹强调色",
+        "深邃暗底叠加细微水平扫描线",
+        "高亮状态编号与警示感文案"
+      ],
+      "cssHint": "clip-path polygon 切角 + 深青黑底 #090d16 + #00f0ff / #ff2a85 描边与微弱 text-shadow/box-shadow",
+      "summary": "机甲与未来科幻电影里的抬头显示界面：45° 切角、双色霓虹边与细微扫描线，极具冲击力。",
+      "aiTalk": {
+        "good": [
+          "仪表盘卡片做赛博朋克 HUD 风格：深底 #090d16，用 clip-path 切掉左上和右下角，配 1px 电光青 #00f0ff 边框与洋红 #ff2a85 强调标签",
+          "叠加极低透明度水平扫描线背景，但保证所有数值和正文维持高亮度白色清晰可读"
+        ],
+        "bad": [
+          {
+            "say": "整页铺满发光霓虹文字和闪烁动画",
+            "why": "大面积高饱和发光会让眼睛迅速疲劳且严重拉低文字可读性；霓虹只该用于边框与关键指示点"
+          }
+        ]
+      },
+      "related": [
+        "acid-design",
+        "terminal",
+        "vg-linear-dark"
+      ]
+    },
+    {
+      "id": "vg-paper-ink",
+      "name": "纸墨编辑风",
+      "en": "Paper & Ink",
+      "aliases": [
+        "书页风",
+        "纸质阅读风",
+        "Editorial Serif"
+      ],
+      "era": "长期经典",
+      "represents": [
+        "独立博客",
+        "长文专栏",
+        "知识与写作产品"
+      ],
+      "features": [
+        "温润暖米白纸底与炭黑油墨字",
+        "衬线标题搭配克制细线分隔",
+        "去阴影化、靠留白与版式取胜",
+        "低饱和朱红或墨绿单点强调"
+      ],
+      "cssHint": "暖纸底 #faf6ee + 炭墨字 #231f1a + 细实线 #ddd4c3 + 衬线标题 Georgia/Noto Serif SC",
+      "summary": "还原纸质书刊与杂志的温润阅读感：米白纸底、衬线排版与克制墨线，专为长文与沉淀型产品而生。",
+      "aiTalk": {
+        "good": [
+          "文章页采用纸墨编辑风：背景 #faf6ee 暖米白、正文 #231f1a 炭黑、行高 1.8，标题使用衬线体，卡片去掉阴影只留 1px #ddd4c3 细边框",
+          "全站仅用一个低饱和朱红 #9e2a2b 作为主强调色，链接采用细下划线"
+        ],
+        "bad": [
+          {
+            "say": "做成书本那种古典文艺风",
+            "why": "古典文艺容易被 AI 渲染成羊皮纸纹理和花体字，影响屏显阅读；要给出暖白纯色底、衬线标题和无阴影细线约束"
+          }
+        ]
+      },
+      "related": [
+        "japanese-editorial",
+        "minimalism",
+        "typography"
+      ]
+    },
+    {
+      "id": "vg-hand-drawn",
+      "name": "手绘草图风",
+      "en": "Hand-Drawn Sketch",
+      "aliases": [
+        "草图风",
+        "白板手绘",
+        "Excalidraw 风"
+      ],
+      "era": "2018–",
+      "represents": [
+        "Excalidraw",
+        "教学白板",
+        "早期产品原型工具"
+      ],
+      "features": [
+        "不规则圆角模拟手绘铅笔边框",
+        "微微倾斜的轻松感与虚线点缀",
+        "平涂马克笔高亮色块",
+        "亲切、未完成态、鼓励协作参与"
+      ],
+      "cssHint": "不对称 border-radius（如 255px 15px 225px 15px/15px 225px 15px 255px）+ 2px 炭黑实线 + 3px 实色硬影",
+      "summary": "像在白板或方格本上随手画出的草图：不规则墨线、轻快涂鸦感，让原型和教育产品显得平易近人。",
+      "aiTalk": {
+        "good": [
+          "原型展示卡做手绘草图风：2px 深灰边框配合不规则 border-radius 模拟手绘线框，主按钮叠一层 3px 实体偏移阴影和柔和马克笔淡黄背景",
+          "搭配轻微方格纸底纹，整体轻松友好，不要使用冰冷渐变或玻璃模糊"
+        ],
+        "bad": [
+          {
+            "say": "弄得像小朋友画的一样随意",
+            "why": "没有规范不规则圆角和字号层级会真的显得凌乱难用；应指明 Excalidraw 式可控手绘线框与整齐排版"
+          }
+        ]
+      },
+      "related": [
+        "neubrutalism",
+        "memphis",
+        "3d-illustration"
+      ]
+    },
+    {
+      "id": "vg-tactile-hardware",
+      "name": "微拟物硬件风",
+      "en": "Modern Tactile",
+      "aliases": [
+        "工业硬件风",
+        "精密按键风",
+        "Teenage Engineering 风"
+      ],
+      "era": "2022–",
+      "represents": [
+        "Teenage Engineering",
+        "高端音频与效率工具"
+      ],
+      "features": [
+        "哑光铝合金灰面与精密圆角",
+        "极克制的顶部高光与底部暗边",
+        "橙/红工业指示色点睛",
+        "实体按钮般可按压的触感反馈"
+      ],
+      "cssHint": "浅冷灰渐变外壳 + inset 1px 顶部高光 + 紧凑等宽标签 + 工业橙 #ea580c 主按键与按压位移",
+      "summary": "去掉早期拟物风的繁琐皮革木纹，只保留精密工业设备的哑光质地、微高光与清脆按压手感。",
+      "aiTalk": {
+        "good": [
+          "控制面板采用微拟物硬件风：哑光冷灰面板配 1px 顶部内高光与微弱外投影，主按键用工业橙 #ea580c 带物理下压阴影，标签用大写紧凑等宽字",
+          "整体克制干净，绝不添加皮革、木纹或夸张反光贴图"
+        ],
+        "bad": [
+          {
+            "say": "做得像以前的 iPhone 6 老拟物那样",
+            "why": "过度写实纹理显得过时且视觉噪音极高；现代微拟物只取精密光影与触觉层级，保持界面极简利落"
+          }
+        ]
+      },
+      "related": [
+        "skeuomorphism",
+        "neumorphism",
+        "vg-linear-dark"
       ]
     }
   ],
@@ -2611,6 +3064,373 @@
           {
             "say": "直接用普通 Ant Design 的 List 和 Input 手搓一个 ChatGPT 界面",
             "why": "普通中后台表单组件缺少流式滚动锁定、思考链折叠、停止生成与附件栏等 AI 交互模式，从头补齐细节极易返工"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-nuxt-ui",
+      "name": "Nuxt UI",
+      "aliases": [
+        "nuxt-ui",
+        "NuxtUI"
+      ],
+      "ecosystems": [
+        "Vue",
+        "Nuxt"
+      ],
+      "cats": {
+        "eco": [
+          "vue"
+        ],
+        "scene": [
+          "saas",
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "Vue / Nuxt 全栈应用、官网、后台",
+      "designLanguage": "现代极简 · Tailwind 驱动",
+      "tags": [
+        "热门",
+        "可定制",
+        "Tailwind",
+        "AI 原生"
+      ],
+      "site": "https://ui.nuxt.com",
+      "summary": "Nuxt 官方团队维护的 Vue 组件库，基于 Tailwind CSS 与 Reka UI，自动导入、主题高度统一。",
+      "note": "",
+      "styleRef": "vg-linear-dark",
+      "aiTalk": {
+        "good": [
+          "Nuxt 3 项目使用 Nuxt UI：直接用 UButton、UModal、UTable 等自动导入组件，主题色在 app.config.ts 的 ui 字段里统一覆盖",
+          "表单校验结合 UForm 与 zod Schema，不要额外引入冲突的第三方 CSS 框架"
+        ],
+        "bad": [
+          {
+            "say": "在 Nuxt UI 里到处手写 Element Plus 的属性名",
+            "why": "两套组件体系的 props 与表单校验模型完全不同，混用会导致大量类型与运行时报错"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-magic-ui",
+      "name": "Magic UI",
+      "aliases": [
+        "MagicUI",
+        "动效组件集"
+      ],
+      "ecosystems": [
+        "React",
+        "Next.js"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "marketing",
+          "saas"
+        ]
+      },
+      "pricing": "freemium",
+      "scenario": "AI 落地页、SaaS 营销页、动效展示",
+      "designLanguage": "现代光效 · 微交互动效",
+      "tags": [
+        "源码复制",
+        "Tailwind",
+        "动效强",
+        "AI 原生"
+      ],
+      "site": "https://magicui.design",
+      "summary": "面向落地页与 AI 产品的动效组件集合，风格与 shadcn/ui 无缝衔接，源码复制进项目按需修改。",
+      "note": "免费提供数十个高频动效组件，另有付费 Pro 模板。",
+      "styleRef": "vg-aurora-mesh",
+      "aiTalk": {
+        "good": [
+          "落地页在 shadcn/ui 基础上搭配 Magic UI：用 BentoGrid 呈现卖点、AnimatedBeam 展示数据流连线、ShimmerButton 突出唯一主 CTA",
+          "动效组件仅用于首屏与重点特性区，并尊重 prefers-reduced-motion 无障碍设置"
+        ],
+        "bad": [
+          {
+            "say": "把后台管理表单也全换成炫酷动效组件",
+            "why": "高频业务操作追求稳定清晰，滥用光效与滚动视差会严重干扰录入效率并拖慢低配设备"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-aceternity-ui",
+      "name": "Aceternity UI",
+      "aliases": [
+        "Aceternity",
+        "视觉特效组件"
+      ],
+      "ecosystems": [
+        "React",
+        "Next.js"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "marketing",
+          "saas"
+        ]
+      },
+      "pricing": "freemium",
+      "scenario": "酷炫落地页、产品发布页、创意作品集",
+      "designLanguage": "极夜光影 · 3D 与聚光灯特效",
+      "tags": [
+        "源码复制",
+        "Tailwind",
+        "动效强"
+      ],
+      "site": "https://ui.aceternity.com",
+      "summary": "专注高冲击力视觉效果的 React 组件集，内置聚光灯、3D 悬浮卡与视差画廊，基于 Framer Motion。",
+      "note": "基础组件免费复制使用，高级整页模板为付费。",
+      "styleRef": "vg-linear-dark",
+      "aiTalk": {
+        "good": [
+          "官网首屏参考 Aceternity UI 的 Spotlight 与 BackgroundBeams 效果，依赖 Framer Motion 与 Tailwind CSS 实现，移动端自动降级简化动画",
+          "严格保持首屏只使用 1~2 个视觉焦点特效，正文区域恢复清爽高对比排版"
+        ],
+        "bad": [
+          {
+            "say": "把所有页面卡片都加 3D 旋转和光晕粒子",
+            "why": "满屏重动画会显著拉高 GPU 占用并分散阅读注意力，还会导致移动端卡顿耗电"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-ark-ui",
+      "name": "Ark UI",
+      "aliases": [
+        "ArkUI",
+        "Zag.js"
+      ],
+      "ecosystems": [
+        "React",
+        "Vue",
+        "Solid"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "vue",
+          "all-framework",
+          "headless"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "跨框架设计系统、无头基础组件层",
+      "designLanguage": "无预设样式（状态机驱动）",
+      "tags": [
+        "无头",
+        "可定制",
+        "状态机"
+      ],
+      "site": "https://ark-ui.com",
+      "summary": "基于 Zag.js 状态机驱动的跨框架无头组件库，React、Vue、Solid 共享同一套交互与无障碍逻辑。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "多框架团队设计系统底层选用 Ark UI（@ark-ui/react 或 @ark-ui/vue）：利用统一状态机行为处理 Select、Dialog 与 Tabs 的键盘导航和焦点管理",
+          "外层通过 Tailwind 或自有 Design Tokens 编写皮肤，不修改状态机内部逻辑"
+        ],
+        "bad": [
+          {
+            "say": "直接引入 Ark UI 就期望自带漂亮卡片和按钮样式",
+            "why": "无头库默认零样式，只负责交互和无障碍行为；需要开箱即用美观皮肤应选 Park UI 或 Chakra UI"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-bits-ui",
+      "name": "Bits UI",
+      "aliases": [
+        "BitsUI",
+        "shadcn-svelte 底座"
+      ],
+      "ecosystems": [
+        "Svelte"
+      ],
+      "cats": {
+        "eco": [
+          "svelte",
+          "headless"
+        ],
+        "scene": [
+          "infra"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "Svelte 5 自定义设计系统底层",
+      "designLanguage": "无预设样式（Svelte 无头）",
+      "tags": [
+        "无头",
+        "可定制",
+        "Svelte"
+      ],
+      "site": "https://www.bits-ui.com",
+      "summary": "Svelte 生态最主流的无头组件原语库，负责弹窗、下拉、焦点陷阱与无障碍属性，是 shadcn-svelte 的底座。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "Svelte 5 项目用 Bits UI 作为无头交互底座，Dialog、Popover、Select 的 ARIA 与键盘控制交给库处理，视觉样式用 Tailwind v4 定制",
+          "注意按 Svelte 5 runes 语法使用最新版本文档 API，避免混写旧版 slot 用法"
+        ],
+        "bad": [
+          {
+            "say": "把 Radix UI 的 React 示例直接照抄到 Bits UI 里",
+            "why": "虽然设计理念相似，但 Svelte 模板语法与事件绑定机制不同，必须按 Bits UI 自身 API 编写"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-vant",
+      "name": "Vant",
+      "aliases": [
+        "Vant 4",
+        "有赞 Vant",
+        "移动端 Vue 组件库"
+      ],
+      "ecosystems": [
+        "Vue",
+        "移动端 H5"
+      ],
+      "cats": {
+        "eco": [
+          "vue",
+          "mobile"
+        ],
+        "scene": [
+          "saas"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "移动端 H5、电商小程序、内嵌 WebView",
+      "designLanguage": "轻量移动规范 · 触控友好",
+      "tags": [
+        "中文友好",
+        "移动端",
+        "大厂出品",
+        "轻量"
+      ],
+      "site": "https://vant-ui.github.io/vant",
+      "summary": "有赞开源的轻量移动端组件库，覆盖弹出层、地址选择、商品卡片与下拉刷新，是国内 H5 常见标准。",
+      "note": "",
+      "styleRef": "flat-design",
+      "aiTalk": {
+        "good": [
+          "Vue 3 移动端 H5 使用 Vant 4：开启按需自动引入，配合 ActionSheet、Tabbar、PullRefresh 实现原生感交互，并适配底部 safe-area-inset",
+          "主题色通过 CSS 变量 --van-primary-color 全局覆盖，表单用 van-form 的 rules 做移动端即时提示"
+        ],
+        "bad": [
+          {
+            "say": "用 PC 中后台组件库（如 Element Plus）直接缩放到手机屏",
+            "why": "桌面表格和下拉菜单在触屏上点击区域过小且手势体验差，移动端 H5 应选用 Vant 等移动专用体系"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-semi-design",
+      "name": "Semi Design",
+      "aliases": [
+        "Semi",
+        "抖音 Semi",
+        "semi-ui"
+      ],
+      "ecosystems": [
+        "React"
+      ],
+      "cats": {
+        "eco": [
+          "react"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "企业中后台、复杂业务系统、设计工程化",
+      "designLanguage": "字节抖音规范 · Token 驱动",
+      "tags": [
+        "大厂出品",
+        "中文友好",
+        "可定制",
+        "表格强"
+      ],
+      "site": "https://semi.design",
+      "summary": "抖音前端开源的企业级 React 设计系统，强项在于完善的 Design Token 体系与 Figma D2C 联动能力。",
+      "note": "",
+      "styleRef": "minimalism",
+      "aiTalk": {
+        "good": [
+          "React 后台采用 Semi Design（@douyinfe/semi-ui）：复杂表格用 Table 虚拟滚动与筛选，深浅色切换统一通过 body theme-mode 与语义 Token 控制",
+          "需要高度定制视觉时优先在 Semi Design Token 面板覆盖变量，不要到处写 !important 强改内部类名"
+        ],
+        "bad": [
+          {
+            "say": "把 Arco Design 和 Semi Design 的组件名混在一起写",
+            "why": "两者虽同属字节系，但属于独立团队维护的不同组件库，API 与 Token 命名互不兼容"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vg-fluent-ui",
+      "name": "Fluent UI",
+      "aliases": [
+        "Fluent",
+        "微软 Fluent",
+        "Fluent 2"
+      ],
+      "ecosystems": [
+        "React",
+        "Web Components"
+      ],
+      "cats": {
+        "eco": [
+          "react",
+          "all-framework"
+        ],
+        "scene": [
+          "admin"
+        ]
+      },
+      "pricing": "free",
+      "scenario": "微软生态应用、企业协作后台、桌面工具",
+      "designLanguage": "Fluent 2 · 亚克力材质与克制圆角",
+      "tags": [
+        "大厂出品",
+        "组件最全",
+        "生态成熟"
+      ],
+      "site": "https://react.fluentui.dev",
+      "summary": "微软官方开源的 Fluent 2 设计系统，兼顾 Office / Windows 桌面级信息密度与亚克力微透材质美学。",
+      "note": "",
+      "styleRef": "glassmorphism",
+      "aiTalk": {
+        "good": [
+          "项目采用 Fluent UI React v9（@fluentui/react-components）：外层包 FluentProvider 注入 webLightTheme 或 webDarkTheme，样式使用 makeStyles（Griffel）编写",
+          "遵循 Fluent 2 规范使用内置图标库与紧凑型工具栏间距，对齐企业协作软件体验"
+        ],
+        "bad": [
+          {
+            "say": "混用 Fluent UI v8 和 v9 的导入路径与主题写法",
+            "why": "v8 与 v9 在样式引擎、组件属性和 Provider 结构上差异巨大，混用会导致体积暴涨且主题失效"
           }
         ]
       }

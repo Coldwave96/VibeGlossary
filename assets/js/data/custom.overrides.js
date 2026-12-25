@@ -42,7 +42,12 @@
     'mcp': {
       appendGood: [
         '为该外部服务封装 MCP Tool 时，给每个工具提供清晰的参数 Schema 和错误返回，并默认使用最小只读权限。'
-      ]
+      ],
+      visual: {
+        kind: 'svg',
+        id: 'vg-mcp-architecture',
+        caption: 'MCP 协议拓扑：一个客户端统一连接多类外部工具'
+      }
     },
     'hallucination': {
       appendGood: [
@@ -84,7 +89,12 @@
     'debounce-throttle': {
       appendGood: [
         '搜索框输入联想使用 150ms 防抖避免无效请求，滚动监听与窗口缩放使用节流或 requestAnimationFrame 控制频率。'
-      ]
+      ],
+      visual: {
+        kind: 'anim',
+        id: 'vg-debounce-throttle',
+        caption: '防抖 vs 节流：相同连续输入下的触发节奏对比'
+      }
     },
     'race-condition': {
       appendGood: [
@@ -105,6 +115,122 @@
         kind: 'anim',
         id: 'vg-tool-use-loop',
         caption: '工具调用循环：思考 → 调工具 → 观察 → 收敛'
+      }
+    },
+
+    /* ---------- 第二波 SVG 图解挂载（+9；mcp 已合并于上方） ---------- */
+    'context-rot': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-context-rot',
+        caption: '上下文腐化：有效注意力随噪音堆积衰减，压缩交接可复位'
+      }
+    },
+    'subagent': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-subagent-isolation',
+        caption: '子智能体隔离：重调研留在独立窗口，主会话仅接收精炼摘要'
+      }
+    },
+    'oauth2': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-oauth2-flow',
+        caption: 'OAuth 2.0 授权码模式：前端只碰 Code，后端安全换取 Token'
+      }
+    },
+    'circuit-breaker': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-circuit-breaker',
+        caption: '熔断器三态状态机：闭合 → 断开 → 半开试探'
+      }
+    },
+    'xss': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-xss-vs-csrf',
+        caption: 'XSS 与 CSRF 核心攻击路径与防御对照'
+      }
+    },
+    'git-worktree': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-git-worktree',
+        caption: 'Git Worktree：共享对象库同时检出多个分支并行目录'
+      }
+    },
+    'presigned-url': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-presigned-url',
+        caption: '预签名直传：大文件绕过业务服务器安全直连对象存储'
+      }
+    },
+    'hydration': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-hydration-flow',
+        caption: 'SSR 水合流程：静态 HTML 秒开后由 JS 注水激活交互'
+      }
+    },
+    'multi-tenancy': {
+      visual: {
+        kind: 'svg',
+        id: 'vg-multi-tenancy',
+        caption: '多租户三种数据隔离模型的成本与隔离度权衡'
+      }
+    },
+
+    /* ---------- 第二波概念动画挂载（+7；debounce-throttle 已合并于上方） ---------- */
+    'optimistic-ui': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-optimistic-ui',
+        caption: '乐观更新：先点亮 UI，再静默确认或失败回滚'
+      }
+    },
+    'virtual-list': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-virtual-list',
+        caption: '虚拟列表：视口滑动始终只复用少数 DOM 节点'
+      }
+    },
+    'focus-trap': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-focus-trap',
+        caption: '焦点陷阱：键盘 Tab 焦点锁定在弹窗内闭环'
+      }
+    },
+    'long-polling': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-sse-vs-ws-poll',
+        caption: '长轮询 / SSE / WebSocket 传输方向对比'
+      }
+    },
+    'retry-backoff': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-retry-backoff',
+        caption: '指数退避重试：失败间隔逐次拉长避免重试风暴'
+      }
+    },
+    'rebase': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-git-rebase',
+        caption: 'Git Rebase：把分支提交重放到主干最新基底之后'
+      }
+    },
+    'context-compaction': {
+      visual: {
+        kind: 'anim',
+        id: 'vg-context-compaction',
+        caption: '上下文压缩：将多块旧记录压为精炼摘要释放空间'
       }
     }
   };
